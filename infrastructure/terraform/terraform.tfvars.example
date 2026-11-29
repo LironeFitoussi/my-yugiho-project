@@ -1,5 +1,0 @@
-# Copy to terraform.tfvars (gitignored) only if you need to override defaults.
-# No secrets belong here.
-aws_region  = "eu-central-1"
-table_name  = "yugioh-collection"
-environment = "prod"
