@@ -1,0 +1,103 @@
+import { z } from 'zod';
+import { Card, CardSet, Language, Printing } from './catalog.js';
+
+/** Private, per-user data. */
+
+export const Condition = z.enum([
+  'mint',
+  'near_mint',
+  'excellent',
+  'good',
+  'light_played',
+  'played',
+  'poor',
+]);
+export type Condition = z.infer<typeof Condition>;
+
+export const CONDITION_LABELS: Record<Condition, string> = {
+  mint: 'Mint',
+  near_mint: 'Near Mint',
+  excellent: 'Excellent',
+  good: 'Good',
+  light_played: 'Light Played',
+  played: 'Played',
+  poor: 'Poor',
+};
+
+/**
+ * An aggregated stack of identical copies: same printing, language and condition.
+ * Two Near Mint copies and one Played copy are two lots.
+ */
+export const InventoryLot = z.object({
+  id: z.string(),
+  printingId: z.string(),
+  language: Language,
+  condition: Condition,
+  quantity: z.number().int().positive(),
+});
+export type InventoryLot = z.infer<typeof InventoryLot>;
+
+export const Completion = z.object({
+  owned: z.number().int().nonnegative(),
+  total: z.number().int().nonnegative(),
+  /** 0–100, rounded to two decimals. */
+  percent: z.number().min(0).max(100),
+});
+export type Completion = z.infer<typeof Completion>;
+
+export const TrackedSetSummary = z.object({
+  set: CardSet,
+  completion: Completion,
+});
+export type TrackedSetSummary = z.infer<typeof TrackedSetSummary>;
+
+export const SetDetail = z.object({
+  set: CardSet,
+  completion: Completion,
+});
+export type SetDetail = z.infer<typeof SetDetail>;
+
+/** One row in a set view: an exact printing plus how many copies the user owns of it. */
+export const SetCardEntry = z.object({
+  printing: Printing,
+  card: Card,
+  ownedQuantity: z.number().int().nonnegative(),
+});
+export type SetCardEntry = z.infer<typeof SetCardEntry>;
+
+export const OwnershipFilter = z.enum(['all', 'owned', 'missing']);
+export type OwnershipFilter = z.infer<typeof OwnershipFilter>;
+
+export const SetCardsQuery = z.object({
+  ownership: OwnershipFilter.default('all'),
+  rarity: z.string().optional(),
+  q: z.string().trim().max(100).optional(),
+  sort: z.enum(['code', 'name']).default('code'),
+});
+export type SetCardsQuery = z.infer<typeof SetCardsQuery>;
+
+/** Price provenance. "unknown" is a first-class value: no price is ever invented. */
+export const PriceInfo = z.discriminatedUnion('status', [
+  z.object({ status: z.literal('unknown') }),
+  z.object({
+    status: z.literal('known'),
+    /** Integer minor units (cents / agorot). */
+    amountMinor: z.number().int().nonnegative(),
+    currency: z.enum(['USD', 'EUR', 'ILS']),
+    source: z.string(),
+    observedAt: z.string(),
+    precision: z.enum(['card', 'printing']),
+  }),
+]);
+export type PriceInfo = z.infer<typeof PriceInfo>;
+
+export const CardDetail = z.object({
+  card: Card,
+  printing: Printing,
+  set: CardSet,
+  /** Other printings of the same logical card. */
+  alternatePrintings: z.array(Printing),
+  inventory: z.array(InventoryLot),
+  price: PriceInfo,
+});
+export type CardDetail = z.infer<typeof CardDetail>;

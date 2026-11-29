@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+coverage
+routeTree.gen.ts
+playwright-report
+test-results

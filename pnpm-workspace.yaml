@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+
+# Telemetry only; never needs to run.
+ignoredBuiltDependencies:
+  - '@scarf/scarf'
