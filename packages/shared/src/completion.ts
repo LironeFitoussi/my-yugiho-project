@@ -13,9 +13,13 @@ export function computeCompletion(
   for (const id of ownedCardIds) {
     if (setIds.has(id)) owned.add(id);
   }
-  const total = setIds.size;
-  const percent = total === 0 ? 0 : Math.round((owned.size / total) * 10_000) / 100;
-  return { owned: owned.size, total, percent };
+  return completionFromCounts(owned.size, setIds.size);
+}
+
+/** Builds a Completion from counts already computed elsewhere (e.g. in SQL). */
+export function completionFromCounts(owned: number, total: number): Completion {
+  const percent = total === 0 ? 0 : Math.round((owned / total) * 10_000) / 100;
+  return { owned, total, percent };
 }
 
 export function formatCompletion({ owned, total, percent }: Completion): string {

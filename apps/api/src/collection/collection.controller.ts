@@ -1,5 +1,14 @@
-import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
-import { ApiNotFoundResponse, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query } from '@nestjs/common';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiQuery,
+  ApiTags,
+  ApiUnauthorizedResponse,
+} from '@nestjs/swagger';
 import {
   CardDetail,
   listOf,
@@ -7,17 +16,26 @@ import {
   SetCardEntry,
   SetCardsQuery,
   SetDetail,
+  SetLotQuantityBody,
+  SetLotQuantityResponse,
   TrackedSetSummary,
+  TrackSetBody,
 } from '@ygo/shared';
-// Type-only alias: the schema and its type share a name, and the decorator metadata
-// emitted for a parameter must not point at the Zod schema object.
-import type { SetCardsQuery as SetCardsQueryParams } from '@ygo/shared';
-import { CurrentUser, MockAuthGuard, type AuthenticatedUser } from '../common/auth.js';
+import type { z } from 'zod';
+import type { AuthenticatedUser } from '../auth/auth.guard.js';
+import { CurrentUser } from '../auth/current-user.js';
 import { openApiSchema, ZodValidationPipe } from '../common/zod.js';
 import { CollectionService } from './collection.service.js';
 
+// Local aliases for parameter types. Each Zod schema shares its name with its inferred type,
+// and SWC would otherwise drop the value import or emit the schema as decorator metadata.
+type SetCardsQueryParams = z.infer<typeof SetCardsQuery>;
+type SetLotQuantityInput = z.infer<typeof SetLotQuantityBody>;
+type TrackSetInput = z.infer<typeof TrackSetBody>;
+
 @ApiTags('collection')
-@UseGuards(MockAuthGuard)
+@ApiBearerAuth()
+@ApiUnauthorizedResponse()
 @Controller()
 export class CollectionController {
   constructor(private readonly service: CollectionService) {}
@@ -26,6 +44,36 @@ export class CollectionController {
   @ApiOkResponse({ schema: openApiSchema(listOf(TrackedSetSummary)) })
   trackedSets(@CurrentUser() user: AuthenticatedUser) {
     return this.service.trackedSets(user.id);
+  }
+
+  @Post('me/tracked-sets')
+  @HttpCode(200)
+  @ApiBody({ schema: openApiSchema(TrackSetBody) })
+  @ApiOkResponse({ schema: openApiSchema(SetDetail) })
+  @ApiNotFoundResponse()
+  trackSet(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new ZodValidationPipe(TrackSetBody)) body: TrackSetInput,
+  ) {
+    return this.service.trackSet(user.id, body.setId);
+  }
+
+  @Delete('me/tracked-sets/:setId')
+  @HttpCode(204)
+  @ApiNoContentResponse()
+  async untrackSet(@CurrentUser() user: AuthenticatedUser, @Param('setId') setId: string) {
+    await this.service.untrackSet(user.id, setId);
+  }
+
+  @Put('me/inventory/lots')
+  @ApiBody({ schema: openApiSchema(SetLotQuantityBody) })
+  @ApiOkResponse({ schema: openApiSchema(SetLotQuantityResponse) })
+  @ApiNotFoundResponse()
+  async setLotQuantity(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new ZodValidationPipe(SetLotQuantityBody)) body: SetLotQuantityInput,
+  ) {
+    return { lot: await this.service.setLotQuantity(user.id, body) };
   }
 
   @Get('sets/:setId')

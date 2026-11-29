@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PlaceholderPage } from '@/components/templates/placeholder-page';
 
-export const Route = createFileRoute('/settings')({
+export const Route = createFileRoute('/_authed/scan')({
   component: () => (
     <PlaceholderPage
-      title="Settings"
-      description="Profile, display preferences, privacy, sharing and MCP connections."
+      title="Scan"
+      description="Photograph up to nine cards, review the matches and confirm them into your collection."
     />
   ),
 });

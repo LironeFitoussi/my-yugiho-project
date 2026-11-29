@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "test:e2e": "pnpm --filter @ygo/web test:e2e"
+    "test:e2e": "pnpm --filter @ygo/web test:e2e",
+    "db:start": "bash scripts/dev-postgres.sh"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

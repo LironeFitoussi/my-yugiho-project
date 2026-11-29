@@ -14,7 +14,7 @@ const SetSearch = z.object({
 });
 export type SetSearch = z.infer<typeof SetSearch>;
 
-export const Route = createFileRoute('/sets/$setId/')({
+export const Route = createFileRoute('/_authed/sets/$setId/')({
   validateSearch: SetSearch,
   component: SetPage,
 });

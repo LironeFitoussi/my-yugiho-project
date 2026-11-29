@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { PageHeader } from '@/components/molecules/page-header';
+import { SetListNotice } from '@/components/molecules/set-list-notice';
 import { ErrorState } from '@/components/molecules/state-views';
 import { CardDetailsContent } from '@/components/organisms/card-details-content';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -63,6 +64,7 @@ export function CardPage({
           )
         }
       />
+      {set.source === 'sample' && <SetListNotice set={set} />}
       <CardDetailsContent detail={detail.data} variant="full" />
     </>
   );

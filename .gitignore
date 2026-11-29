@@ -21,3 +21,4 @@ coverage/
 # test output
 playwright-report/
 test-results/
+dist-e2e/

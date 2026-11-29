@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { PageHeader } from '@/components/molecules/page-header';
+import { SetListNotice } from '@/components/molecules/set-list-notice';
 import { EmptyState, ErrorState } from '@/components/molecules/state-views';
 import { SetCarousel } from '@/components/organisms/set-carousel';
 import { Button } from '@/components/ui/button';
@@ -34,7 +35,12 @@ export function CollectionsPage() {
           }
         />
       ) : (
-        <SetCarousel items={trackedSets.data.items} />
+        <>
+          {trackedSets.data.items.some((i) => i.set.source === 'sample') && (
+            <SetListNotice set={{ source: 'sample', listComplete: false, totalCards: 0 }} />
+          )}
+          <SetCarousel items={trackedSets.data.items} />
+        </>
       )}
     </>
   );

@@ -7,7 +7,7 @@ describe('Set page', () => {
     const user = userEvent.setup();
     const { router } = renderApp('/sets/mrd?ownership=missing');
     await screen.findByRole('button', { name: /Summoned Skull/ });
-    expect(requests).toContain('/sets/mrd/cards?ownership=missing&sort=code');
+    expect(requests.map((r) => r.url)).toContain('/sets/mrd/cards?ownership=missing&sort=code');
 
     await user.click(screen.getByRole('radio', { name: 'Table view' }));
     expect(await screen.findByRole('table')).toBeInTheDocument();
@@ -19,12 +19,29 @@ describe('Set page', () => {
     expect(router.state.location.search).toEqual({ ownership: 'missing', view: 'binder' });
   });
 
-  it('remembers the chosen view as the default for the next visit', async () => {
+  it('saves the chosen view to the profile and keeps a local copy', async () => {
     const user = userEvent.setup();
     renderApp('/sets/mrd');
     await screen.findByRole('button', { name: /Summoned Skull/ });
     await user.click(screen.getByRole('radio', { name: 'Table view' }));
     expect(localStorage.getItem('ygo.preferences.cardView')).toBe('table');
+    await waitFor(() =>
+      expect(requests).toContainEqual(
+        expect.objectContaining({ method: 'PATCH', url: '/me/preferences' }),
+      ),
+    );
+  });
+
+  it('stops tracking the set from its header', async () => {
+    const user = userEvent.setup();
+    renderApp('/sets/mrd');
+    const button = await screen.findByRole('button', { name: 'Tracking' });
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    await user.click(button);
+    expect(await screen.findByRole('button', { name: 'Track this set' })).toBeInTheDocument();
+    expect(requests).toContainEqual(
+      expect.objectContaining({ method: 'DELETE', url: '/me/tracked-sets/mrd' }),
+    );
   });
 
   it('marks missing cards in words, not only colour', async () => {

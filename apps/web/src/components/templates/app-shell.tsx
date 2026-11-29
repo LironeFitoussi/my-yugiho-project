@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { EllipsisIcon, InfoIcon } from 'lucide-react';
+import { EllipsisIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -7,18 +7,6 @@ import { NAV_ITEMS } from './nav-items';
 
 const linkBase =
   'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50';
-
-function SampleDataNotice() {
-  return (
-    <div className="flex items-center gap-2 bg-warning px-4 py-2 text-xs text-warning-foreground">
-      <InfoIcon className="size-4 shrink-0" aria-hidden="true" />
-      <p>
-        Sample data for design review. Set lists, codes and rarities are illustrative, and no prices
-        are shown.
-      </p>
-    </div>
-  );
-}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -34,7 +22,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <SampleDataNotice />
       <div className="flex flex-1">
         <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-r p-4 md:flex">
           <Link to="/collections" className="px-3 text-base font-semibold tracking-tight">

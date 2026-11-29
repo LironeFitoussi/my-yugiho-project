@@ -122,9 +122,6 @@ export function CardDetailsContent({
                   <th scope="col" className="py-1 font-medium">
                     Condition
                   </th>
-                  <th scope="col" className="py-1 font-medium">
-                    Language
-                  </th>
                   <th scope="col" className="py-1 text-right font-medium">
                     Quantity
                   </th>
@@ -134,7 +131,6 @@ export function CardDetailsContent({
                 {inventory.map((lot) => (
                   <tr key={lot.id} className="border-t">
                     <td className="py-1.5">{CONDITION_LABELS[lot.condition]}</td>
-                    <td className="py-1.5 uppercase">{lot.language}</td>
                     <td className="py-1.5 text-right tabular-nums">{lot.quantity}</td>
                   </tr>
                 ))}

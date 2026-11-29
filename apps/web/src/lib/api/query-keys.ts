@@ -7,6 +7,7 @@ import type { SetCardsQuery } from '@ygo/shared';
 export const queryKeys = {
   me: {
     all: ['me'] as const,
+    profile: () => [...queryKeys.me.all, 'profile'] as const,
     trackedSets: () => [...queryKeys.me.all, 'tracked-sets'] as const,
     set: (setId: string) => [...queryKeys.me.all, 'sets', setId] as const,
     setCards: (setId: string, query: SetCardsQuery) =>

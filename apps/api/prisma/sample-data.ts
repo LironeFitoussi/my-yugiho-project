@@ -1,20 +1,27 @@
-import type { Card, CardSet, Condition, InventoryLot, Printing, Rarity } from '@ygo/shared';
+import type { Rarity } from '../src/generated/prisma/client.js';
 
 /**
- * SAMPLE DATA for UX development only (phase 1).
+ * SAMPLE catalog for development and tests only.
  *
- * Each set below contains a short hand-picked sample, not the real full set list, and its
- * `totalCards` is the size of that sample. Set codes and rarities are illustrative and have
- * not been verified against the official lists. No prices are included: every price is
- * reported as unknown. Images are null so the UI shows its placeholder (no hotlinking).
- *
- * Phase 2 replaces this module with the real catalog imported into Postgres.
+ * Each set holds a short hand-picked sample, not the real set list, so every set is stored
+ * with listComplete = false. Set codes and rarities are illustrative and unverified, card
+ * text is a placeholder, passcodes are left empty, and there are no prices or images.
+ * The real catalog import replaces this data.
  */
 
-type CardSeed = Omit<Card, 'text'> & { text?: string };
+type CardSeed = {
+  name: string;
+  kind: 'monster' | 'spell' | 'trap';
+  subtype: string;
+  attribute: string | null;
+  race: string | null;
+  level: number | null;
+  atk: number | null;
+  def: number | null;
+};
 
 const monster = (
-  id: string,
+  _ref: string,
   name: string,
   subtype: string,
   attribute: string,
@@ -22,26 +29,23 @@ const monster = (
   level: number,
   atk: number,
   def: number,
-): CardSeed => ({ id, name, kind: 'monster', subtype, attribute, race, level, atk, def });
+): [string, CardSeed] => [
+  _ref,
+  { name, kind: 'monster', subtype, attribute, race, level, atk, def },
+];
 
 const spellTrap = (
-  id: string,
+  _ref: string,
   name: string,
   kind: 'spell' | 'trap',
   subtype: string,
-): CardSeed => ({
-  id,
-  name,
-  kind,
-  subtype,
-  attribute: null,
-  race: null,
-  level: null,
-  atk: null,
-  def: null,
-});
+): [string, CardSeed] => [
+  _ref,
+  { name, kind, subtype, attribute: null, race: null, level: null, atk: null, def: null },
+];
 
-const cardSeeds: CardSeed[] = [
+/** Keyed by a local reference used only to link printings below. */
+export const sampleCards: Array<[string, CardSeed]> = [
   monster('89631139', 'Blue-Eyes White Dragon', 'Normal', 'LIGHT', 'Dragon', 8, 3000, 2500),
   monster('46986414', 'Dark Magician', 'Normal', 'DARK', 'Spellcaster', 7, 2500, 2100),
   monster('91152256', 'Celtic Guardian', 'Normal', 'EARTH', 'Warrior', 4, 1400, 1200),
@@ -74,14 +78,15 @@ const cardSeeds: CardSeed[] = [
   spellTrap('17814387', 'Swords of Revealing Light', 'spell', 'Normal'),
 ];
 
-export const cards: Card[] = cardSeeds.map((c) => ({
-  ...c,
-  text: c.text ?? 'Sample card text. The official text is imported with the real catalog.',
-}));
-
 type PrintingSeed = { cardId: string; code: string; rarity: Rarity };
 
-const setSeeds: Array<Omit<CardSet, 'totalCards' | 'boxArtUrl'> & { printings: PrintingSeed[] }> = [
+export const sampleSets: Array<{
+  id: string;
+  name: string;
+  code: string;
+  releaseYear: number;
+  printings: PrintingSeed[];
+}> = [
   {
     id: 'lob',
     name: 'Legend of Blue Eyes White Dragon (sample)',
@@ -131,49 +136,14 @@ const setSeeds: Array<Omit<CardSet, 'totalCards' | 'boxArtUrl'> & { printings: P
   },
 ];
 
-export const printings: Printing[] = setSeeds.flatMap((set) =>
-  set.printings.map((p) => ({
-    id: `${set.id}-${p.code.toLowerCase()}-${p.rarity}-en`,
-    cardId: p.cardId,
-    setId: set.id,
-    setCode: p.code,
-    rarity: p.rarity,
-    edition: 'unlimited' as const,
-    language: 'en' as const,
-    image: { thumbUrl: null, fullUrl: null },
-  })),
-);
-
-export const sets: CardSet[] = setSeeds.map(({ printings: setPrintings, ...set }) => ({
-  ...set,
-  totalCards: new Set(setPrintings.map((p) => p.cardId)).size,
-  boxArtUrl: null,
-}));
-
-/** The single mock user of phase 1. Phase 2 derives the user from the verified Supabase JWT. */
-export const MOCK_USER_ID = 'mock-user';
-
-export const trackedSetIds: Record<string, string[]> = {
-  [MOCK_USER_ID]: ['lob', 'mrd', 'srl'],
-};
-
-const lot = (printingId: string, condition: Condition, quantity: number): InventoryLot => ({
-  id: `lot-${printingId}-${condition}`,
-  printingId,
-  language: 'en',
-  condition,
-  quantity,
-});
-
-export const inventory: Record<string, InventoryLot[]> = {
-  [MOCK_USER_ID]: [
-    lot('lob-lob-001-ultra_rare-en', 'near_mint', 2),
-    lot('lob-lob-001-ultra_rare-en', 'played', 1),
-    lot('lob-lob-005-ultra_rare-en', 'near_mint', 1),
-    lot('lob-lob-007-super_rare-en', 'excellent', 3),
-    lot('lob-lob-073-common-en', 'good', 1),
-    lot('mrd-mrd-125-rare-en', 'near_mint', 1),
-    lot('mrd-mrd-125-secret_rare-en', 'mint', 1),
-    lot('mrd-mrd-003-ultra_rare-en', 'light_played', 1),
-  ],
-};
+/** Sample lots given to each seeded user: [set id, set code, rarity, condition, quantity]. */
+export const sampleLots = [
+  ['lob', 'LOB-001', 'ultra_rare', 'near_mint', 2],
+  ['lob', 'LOB-001', 'ultra_rare', 'played', 1],
+  ['lob', 'LOB-005', 'ultra_rare', 'near_mint', 1],
+  ['lob', 'LOB-007', 'super_rare', 'excellent', 3],
+  ['lob', 'LOB-073', 'common', 'good', 1],
+  ['mrd', 'MRD-125', 'rare', 'near_mint', 1],
+  ['mrd', 'MRD-125', 'secret_rare', 'mint', 1],
+  ['mrd', 'MRD-003', 'ultra_rare', 'light_played', 1],
+] as const;

@@ -1,14 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
-  computeCompletion,
+  completionFromCounts,
   type CardDetail,
   type CardSet,
   type Completion,
+  type InventoryLot,
   type ListResponse,
-  type Printing,
   type SetCardEntry,
   type SetCardsQuery,
   type SetDetail,
+  type SetLotQuantityBody,
   type TrackedSetSummary,
 } from '@ygo/shared';
 import { CatalogRepository } from '../catalog/catalog.repository.js';
@@ -23,16 +24,31 @@ export class CollectionService {
 
   async trackedSets(userId: string): Promise<ListResponse<TrackedSetSummary>> {
     const setIds = await this.collection.listTrackedSetIds(userId);
-    const sets = await this.catalog.listSets(setIds);
-    const items = await Promise.all(
-      sets.map(async (set) => ({ set, completion: await this.completionFor(userId, set) })),
-    );
+    const [sets, counts] = await Promise.all([
+      this.catalog.listSets(setIds),
+      this.collection.completionCounts(userId, setIds),
+    ]);
+    const items = sets.map((set) => ({ set, completion: completionOf(set, counts) }));
     return { items, total: items.length };
+  }
+
+  async trackSet(userId: string, setId: string): Promise<SetDetail> {
+    await this.requireSet(setId);
+    await this.collection.trackSet(userId, setId);
+    return this.setDetail(userId, setId);
+  }
+
+  async untrackSet(userId: string, setId: string): Promise<void> {
+    await this.collection.untrackSet(userId, setId);
   }
 
   async setDetail(userId: string, setId: string): Promise<SetDetail> {
     const set = await this.requireSet(setId);
-    return { set, completion: await this.completionFor(userId, set) };
+    const [counts, tracked] = await Promise.all([
+      this.collection.completionCounts(userId, [setId]),
+      this.collection.listTrackedSetIds(userId),
+    ]);
+    return { set, completion: completionOf(set, counts), tracked: tracked.includes(setId) };
   }
 
   async setCards(
@@ -41,22 +57,18 @@ export class CollectionService {
     query: SetCardsQuery,
   ): Promise<ListResponse<SetCardEntry>> {
     await this.requireSet(setId);
-    const setPrintings = await this.catalog.listPrintingsBySet(setId);
-    const ownedByPrinting = await this.ownedQuantities(userId, setPrintings);
-    const cards = new Map(
-      (await this.catalog.listCards([...new Set(setPrintings.map((p) => p.cardId))])).map((c) => [
-        c.id,
-        c,
-      ]),
+    const rows = await this.catalog.listPrintingsBySet(setId);
+    const lots = await this.collection.listLots(
+      userId,
+      rows.map((r) => r.printing.id),
     );
+    const owned = new Map<string, number>();
+    for (const lot of lots)
+      owned.set(lot.printingId, (owned.get(lot.printingId) ?? 0) + lot.quantity);
 
     const needle = query.q?.toLowerCase();
-    const entries: SetCardEntry[] = setPrintings
-      .flatMap((printing) => {
-        const card = cards.get(printing.cardId);
-        if (!card) return [];
-        return [{ printing, card, ownedQuantity: ownedByPrinting.get(printing.id) ?? 0 }];
-      })
+    const entries: SetCardEntry[] = rows
+      .map(({ printing, card }) => ({ printing, card, ownedQuantity: owned.get(printing.id) ?? 0 }))
       .filter((e) => query.ownership !== 'owned' || e.ownedQuantity > 0)
       .filter((e) => query.ownership !== 'missing' || e.ownedQuantity === 0)
       .filter((e) => !query.rarity || e.printing.rarity === query.rarity)
@@ -78,24 +90,25 @@ export class CollectionService {
   }
 
   async cardDetail(userId: string, printingId: string): Promise<CardDetail> {
-    const printing = await this.catalog.getPrinting(printingId);
-    if (!printing) throw new NotFoundException('Printing not found');
-    const [card, set, siblings, inventory] = await Promise.all([
-      this.catalog.getCard(printing.cardId),
-      this.catalog.getSet(printing.setId),
-      this.catalog.listPrintingsByCard(printing.cardId),
-      this.collection.listInventoryForPrintings(userId, [printing.id]),
+    const detail = await this.catalog.getPrinting(printingId);
+    if (!detail) throw new NotFoundException('Printing not found');
+    const [siblings, inventory] = await Promise.all([
+      this.catalog.listPrintingsByCard(detail.card.id),
+      this.collection.listLots(userId, [printingId]),
     ]);
-    if (!card || !set) throw new NotFoundException('Printing not found');
     return {
-      card,
-      printing,
-      set,
-      alternatePrintings: siblings.filter((p) => p.id !== printing.id),
+      ...detail,
+      alternatePrintings: siblings.filter((p) => p.id !== printingId),
       inventory,
       // No price source is connected yet, so the honest answer is "unknown".
       price: { status: 'unknown' },
     };
+  }
+
+  async setLotQuantity(userId: string, body: SetLotQuantityBody): Promise<InventoryLot | null> {
+    const printing = await this.catalog.getPrinting(body.printingId);
+    if (!printing) throw new NotFoundException('Printing not found');
+    return this.collection.setLotQuantity(userId, body);
   }
 
   private async requireSet(setId: string): Promise<CardSet> {
@@ -103,30 +116,11 @@ export class CollectionService {
     if (!set) throw new NotFoundException('Set not found');
     return set;
   }
+}
 
-  private async ownedQuantities(
-    userId: string,
-    printings: Printing[],
-  ): Promise<Map<string, number>> {
-    const lots = await this.collection.listInventoryForPrintings(
-      userId,
-      printings.map((p) => p.id),
-    );
-    const owned = new Map<string, number>();
-    for (const lot of lots)
-      owned.set(lot.printingId, (owned.get(lot.printingId) ?? 0) + lot.quantity);
-    return owned;
-  }
-
-  private async completionFor(userId: string, set: CardSet): Promise<Completion> {
-    const setPrintings = await this.catalog.listPrintingsBySet(set.id);
-    const owned = await this.ownedQuantities(userId, setPrintings);
-    const ownedCardIds = setPrintings
-      .filter((p) => (owned.get(p.id) ?? 0) > 0)
-      .map((p) => p.cardId);
-    return computeCompletion(
-      ownedCardIds,
-      setPrintings.map((p) => p.cardId),
-    );
-  }
+function completionOf(
+  set: CardSet,
+  counts: Map<string, { owned: number; total: number }>,
+): Completion {
+  return completionFromCounts(counts.get(set.id)?.owned ?? 0, set.totalCards);
 }

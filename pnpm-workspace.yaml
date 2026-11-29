@@ -3,8 +3,10 @@ packages:
   - packages/*
 
 onlyBuiltDependencies:
+  - '@prisma/engines'
   - '@swc/core'
   - esbuild
+  - prisma
 
 # Telemetry only; never needs to run.
 ignoredBuiltDependencies:

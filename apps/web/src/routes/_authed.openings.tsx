@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { PlaceholderPage } from '@/components/templates/placeholder-page';
 
-export const Route = createFileRoute('/catalog/')({
+export const Route = createFileRoute('/_authed/openings')({
   component: () => (
     <PlaceholderPage
-      title="Catalog"
-      description="Search the shared catalog by name, set code or card ID, and start tracking a set."
+      title="Pack journal"
+      description="Log each opened pack with its cost and the cards it contained."
     />
   ),
 });

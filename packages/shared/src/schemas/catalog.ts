@@ -81,8 +81,12 @@ export const CardSet = z.object({
   /** Set code prefix, e.g. "LOB". */
   code: z.string(),
   releaseYear: z.number().int().nullable(),
-  /** Number of distinct logical cards in the full set list. */
+  /** Number of distinct logical cards in the imported set list. */
   totalCards: z.number().int().nonnegative(),
+  /** False while only part of the set list is imported; the UI must say so. */
+  listComplete: z.boolean(),
+  /** "sample" marks the development seed; real imports name their provider. */
+  source: z.string(),
   boxArtUrl: z.string().nullable(),
 });
 export type CardSet = z.infer<typeof CardSet>;

@@ -10,9 +10,9 @@ feature. Items it still marks as open must be decided with the user, not assumed
 
 ## Status
 
-Phase 1 is done: monorepo, NestJS API serving **sample data** from in-memory repositories, and
-the React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are
-placeholders. Phase 2 adds the Prisma data model, Supabase Auth (Google) and the real catalog.
+- **Phase 1 (done):** monorepo, React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are placeholders.
+- **Phase 2 (done):** Postgres schema with Prisma 7, row-level security, Supabase Google sign-in, JWT verification in the API, track/untrack and lot quantity endpoints, profile preferences. The database holds a **sample** catalog from the seed.
+- **Next:** import the real catalog from YGOPRODeck (needs network access to db.ygoprodeck.com).
 
 ## Stack
 
@@ -24,20 +24,26 @@ pnpm workspaces · TypeScript 6 (strict) · Zod 4
 | `apps/api`        | NestJS 12 (ESM) modular monolith, REST + Swagger at `/docs`                                                                                    |
 | `apps/web`        | React 19 + Vite 8 SPA, TanStack Router (file routes) / Query / Table, Tailwind CSS v4, shadcn/ui-style components on `radix-ui`, Atomic Design |
 
-Planned (PRD): Supabase (Postgres, Auth, Storage), Prisma, Render (static site + web service),
-Postgres-backed job queue, Anthropic API for scanning, MCP server.
+Data and auth: Postgres via Prisma 7 (`prisma-client` generator, `@prisma/adapter-pg`), Supabase
+Auth with Google (web uses `@supabase/supabase-js`, API verifies tokens with `jose`).
+
+Planned (PRD): Supabase Storage, Render (static site + web service), Postgres-backed job queue,
+Anthropic API for scanning, MCP server.
 
 ## Commands
 
-| Task                                     | Command                                                         |
-| ---------------------------------------- | --------------------------------------------------------------- |
-| Install                                  | `pnpm install`                                                  |
-| Dev (shared watch, API :3001, web :5173) | `pnpm dev`                                                      |
-| Lint / format / typecheck                | `pnpm lint` · `pnpm format` · `pnpm typecheck`                  |
-| Unit + integration tests                 | `pnpm test`                                                     |
-| Build                                    | `pnpm build`                                                    |
-| E2E (after `pnpm build`)                 | `pnpm test:e2e`                                                 |
-| OpenAPI JSON                             | `pnpm --filter @ygo/api openapi` → `apps/api/dist/openapi.json` |
+| Task                                     | Command                                                               |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| Install                                  | `pnpm install`                                                        |
+| Local Postgres (dev, test, e2e DBs)      | `pnpm db:start` (prints the URLs for `.env`)                          |
+| Apply migrations / seed sample data      | `pnpm --filter @ygo/api db:deploy` · `pnpm --filter @ygo/api db:seed` |
+| New migration (dev DB only)              | `pnpm --filter @ygo/api db:migrate --name <change>`                   |
+| Dev (shared watch, API :3001, web :5173) | `pnpm dev`                                                            |
+| Lint / format / typecheck                | `pnpm lint` · `pnpm format` · `pnpm typecheck`                        |
+| Unit + integration tests                 | `pnpm test`                                                           |
+| Build                                    | `pnpm build`                                                          |
+| E2E (after `pnpm build`)                 | `pnpm test:e2e`                                                       |
+| OpenAPI JSON                             | `pnpm --filter @ygo/api openapi` → `apps/api/dist/openapi.json`       |
 
 Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build`, plus `pnpm test:e2e` for UI changes.
 
@@ -51,6 +57,21 @@ Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck &&
 - Query keys come from `lib/api/query-keys.ts`; private data sits under `['me', …]`.
 - Filters, sort and view are URL search params (validated in the route). Transient UI state stays local.
 - The interface is English, left-to-right.
+
+## Data model and isolation
+
+- Schema: `apps/api/prisma/schema.prisma`; SQL migrations in `apps/api/prisma/migrations` (the `rls` migration holds the policies). The generated client lives in `apps/api/src/generated` (git-ignored; `prisma generate` runs before build, typecheck and test).
+- **Catalog (global):** `cards` (logical card, never keyed by name), `card_sets` (`list_complete` is false until the full list is imported; the UI then labels it), `printings` (set + set code + rarity + edition + language, deterministic text id).
+- **Private (per user):** `profiles`, `tracked_sets`, `inventory_lots` (printing + condition, quantity > 0). `user_id` is the Supabase auth uid.
+- Every private read or write goes through `PrismaService.withUser(userId, fn)`: one transaction with `SET LOCAL ROLE app_user` and `app.user_id` set, so RLS limits it to that user. Repositories also filter on `userId` explicitly. Never query private tables through `prisma.client` directly.
+- Auth: `AuthGuard` is global; mark public routes with `@Public()`. The user comes only from a verified Supabase JWT (JWKS, issuer `<SUPABASE_URL>/auth/v1`, audience `authenticated`).
+- Web: all app routes sit under the `_authed` layout route. `/login` and `/auth/callback` are public. Sign-out or a user change removes every `['me', …]` query.
+
+## Tests and databases
+
+- API tests run against real Postgres: `TEST_DATABASE_URL`, or the local cluster from `scripts/dev-postgres.sh`. Setup applies migrations without dropping anything; tests isolate themselves with fresh random user ids. Tokens are signed by a local test key.
+- E2E uses its own database (`E2E_DATABASE_URL`, default local `ygo_e2e`), ports 3101/4174, an API in legacy shared-secret JWT mode, and a web build with `VITE_E2E_AUTH=1`, which swaps in a localStorage auth client. That client is never part of a normal build.
+- Prisma blocks `migrate reset` and other destructive commands when run by an agent. Do not work around it; ask the user.
 
 ## Non-negotiable rules (from the PRD)
 
@@ -70,4 +91,4 @@ Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck &&
 ## Working agreements
 
 - Keep changes small and scoped to one PRD area. Commit only when asked.
-- Do not deploy, create cloud resources or run migrations against a real database without explicit approval.
+- Do not deploy, create cloud resources or run migrations against a real (Supabase) database without explicit approval.

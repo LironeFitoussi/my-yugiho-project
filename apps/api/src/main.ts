@@ -1,8 +1,9 @@
 import { SwaggerModule } from '@nestjs/swagger';
 import { buildOpenApi, createApp } from './app.factory.js';
+import { loadConfig } from './config/env.js';
 
-const port = Number(process.env.PORT ?? 3001);
-const app = await createApp({ webOrigin: process.env.WEB_ORIGIN });
+const config = loadConfig();
+const app = await createApp(config);
 SwaggerModule.setup('docs', app, buildOpenApi(app));
-await app.listen(port);
-console.log(`API listening on http://localhost:${port} (docs at /docs)`);
+await app.listen(config.PORT);
+console.log(`API listening on http://localhost:${config.PORT} (docs at /docs)`);

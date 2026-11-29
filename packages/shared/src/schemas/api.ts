@@ -17,6 +17,6 @@ export type ListResponse<T> = { items: T[]; total: number };
 
 export const HealthResponse = z.object({
   status: z.literal('ok'),
-  dataSource: z.enum(['mock', 'database']),
+  database: z.literal('up'),
 });
 export type HealthResponse = z.infer<typeof HealthResponse>;

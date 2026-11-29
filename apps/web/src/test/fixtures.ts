@@ -6,6 +6,8 @@ const set = {
   code: 'MRD',
   releaseYear: 2002,
   totalCards: 120,
+  listComplete: true,
+  source: 'test',
   boxArtUrl: null,
 };
 
@@ -14,7 +16,7 @@ export const trackedSets: { items: TrackedSetSummary[]; total: number } = {
   total: 1,
 };
 
-export const setDetail: SetDetail = trackedSets.items[0]!;
+export const setDetail: SetDetail = { ...trackedSets.items[0]!, tracked: true };
 
 const entry = (code: string, name: string, owned: number): SetCardEntry => ({
   printing: {
@@ -52,8 +54,13 @@ export const cardDetail: CardDetail = {
   printing: setCards.items[0]!.printing,
   set,
   alternatePrintings: [],
-  inventory: [
-    { id: 'lot-1', printingId: 'p-MRD-003', language: 'en', condition: 'near_mint', quantity: 1 },
-  ],
+  inventory: [{ id: 'lot-1', printingId: 'p-MRD-003', condition: 'near_mint', quantity: 1 }],
   price: { status: 'unknown' },
+};
+
+export const profile = {
+  userId: '11111111-1111-4111-8111-111111111111',
+  displayName: null,
+  preferredView: 'grid' as const,
+  preferredCurrency: 'USD',
 };

@@ -1,21 +1,30 @@
 import { getRouteApi, Link } from '@tanstack/react-router';
-import { GalleryVerticalIcon, Grid3x3Icon, TableIcon } from 'lucide-react';
+import {
+  BookmarkCheckIcon,
+  BookmarkPlusIcon,
+  GalleryVerticalIcon,
+  Grid3x3Icon,
+  TableIcon,
+} from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { ProgressBar } from '@/components/atoms/progress-bar';
 import { PageHeader } from '@/components/molecules/page-header';
+import { SetListNotice } from '@/components/molecules/set-list-notice';
 import { EmptyState, ErrorState } from '@/components/molecules/state-views';
 import { BinderGrid } from '@/components/organisms/binder-grid';
 import { CardFilters, type CardFilterValues } from '@/components/organisms/card-filters';
 import { CardGallery } from '@/components/organisms/card-gallery';
 import { CardQuickView } from '@/components/organisms/card-quick-view';
 import { CardsTable } from '@/components/organisms/cards-table';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { CardView, useViewPreference } from '@/features/preferences/view-preference';
 import { useSet } from '../hooks/use-set';
 import { useSetCards } from '../hooks/use-set-cards';
+import { useTrackSet } from '../hooks/use-track-set';
 
-const route = getRouteApi('/sets/$setId/');
+const route = getRouteApi('/_authed/sets/$setId/');
 
 export function SetPage() {
   const { setId } = route.useParams();
@@ -34,6 +43,7 @@ export function SetPage() {
 
   const set = useSet(setId);
   const cards = useSetCards(setId, filters);
+  const track = useTrackSet(setId);
 
   const updateFilters = useCallback(
     (next: Partial<CardFilterValues>) => {
@@ -79,19 +89,44 @@ export function SetPage() {
             : undefined
         }
         actions={
-          <ToggleGroup type="single" value={view} onValueChange={changeView} aria-label="Card view">
-            <ToggleGroupItem value="grid" aria-label="Grid view">
-              <Grid3x3Icon /> <span className="hidden sm:inline">Grid</span>
-            </ToggleGroupItem>
-            <ToggleGroupItem value="table" aria-label="Table view">
-              <TableIcon /> <span className="hidden sm:inline">Table</span>
-            </ToggleGroupItem>
-            <ToggleGroupItem value="binder" aria-label="Binder view">
-              <GalleryVerticalIcon /> <span className="hidden sm:inline">Binder</span>
-            </ToggleGroupItem>
-          </ToggleGroup>
+          <>
+            {set.data && (
+              <Button
+                variant={set.data.tracked ? 'secondary' : 'default'}
+                onClick={() => track.mutate(!set.data.tracked)}
+                disabled={track.isPending}
+                aria-pressed={set.data.tracked}
+              >
+                {set.data.tracked ? <BookmarkCheckIcon /> : <BookmarkPlusIcon />}
+                {set.data.tracked ? 'Tracking' : 'Track this set'}
+              </Button>
+            )}
+            <ToggleGroup
+              type="single"
+              value={view}
+              onValueChange={changeView}
+              aria-label="Card view"
+            >
+              <ToggleGroupItem value="grid" aria-label="Grid view">
+                <Grid3x3Icon /> <span className="hidden sm:inline">Grid</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="table" aria-label="Table view">
+                <TableIcon /> <span className="hidden sm:inline">Table</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="binder" aria-label="Binder view">
+                <GalleryVerticalIcon /> <span className="hidden sm:inline">Binder</span>
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </>
         }
       />
+
+      {track.isError && (
+        <p role="alert" className="text-sm text-destructive">
+          Could not update tracking. Please try again.
+        </p>
+      )}
+      {set.data && <SetListNotice set={set.data.set} />}
 
       {set.data ? (
         <ProgressBar

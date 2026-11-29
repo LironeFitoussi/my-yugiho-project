@@ -11,6 +11,7 @@ export function createQueryClient() {
           failureCount < 2,
         refetchOnWindowFocus: false,
       },
+      mutations: { retry: false },
     },
   });
 }

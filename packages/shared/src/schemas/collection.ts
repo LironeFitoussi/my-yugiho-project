@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Card, CardSet, Language, Printing } from './catalog.js';
+import { Card, CardSet, Printing } from './catalog.js';
 
 /** Private, per-user data. */
 
@@ -25,13 +25,12 @@ export const CONDITION_LABELS: Record<Condition, string> = {
 };
 
 /**
- * An aggregated stack of identical copies: same printing, language and condition.
- * Two Near Mint copies and one Played copy are two lots.
+ * An aggregated stack of identical copies: same exact printing (which includes the language)
+ * and same condition. Two Near Mint copies and one Played copy are two lots.
  */
 export const InventoryLot = z.object({
   id: z.string(),
   printingId: z.string(),
-  language: Language,
   condition: Condition,
   quantity: z.number().int().positive(),
 });
@@ -54,6 +53,8 @@ export type TrackedSetSummary = z.infer<typeof TrackedSetSummary>;
 export const SetDetail = z.object({
   set: CardSet,
   completion: Completion,
+  /** Whether the signed-in user tracks this set. */
+  tracked: z.boolean(),
 });
 export type SetDetail = z.infer<typeof SetDetail>;
 
@@ -101,3 +102,36 @@ export const CardDetail = z.object({
   price: PriceInfo,
 });
 export type CardDetail = z.infer<typeof CardDetail>;
+
+/** Response of PUT /me/inventory/lots: the lot, or null when quantity 0 removed it. */
+export const SetLotQuantityResponse = z.object({ lot: InventoryLot.nullable() });
+export type SetLotQuantityResponse = z.infer<typeof SetLotQuantityResponse>;
+
+/** Body of PUT /me/inventory/lots. Sets the quantity; 0 removes the lot. Idempotent. */
+export const SetLotQuantityBody = z.object({
+  printingId: z.string().min(1).max(200),
+  condition: Condition,
+  quantity: z.number().int().min(0).max(9999),
+});
+export type SetLotQuantityBody = z.infer<typeof SetLotQuantityBody>;
+
+/** Body of POST /me/tracked-sets. */
+export const TrackSetBody = z.object({ setId: z.string().min(1).max(100) });
+export type TrackSetBody = z.infer<typeof TrackSetBody>;
+
+export const CardViewPreference = z.enum(['grid', 'table', 'binder']);
+export type CardViewPreference = z.infer<typeof CardViewPreference>;
+
+export const Profile = z.object({
+  userId: z.string(),
+  displayName: z.string().nullable(),
+  preferredView: CardViewPreference,
+  preferredCurrency: z.string(),
+});
+export type Profile = z.infer<typeof Profile>;
+
+/** Body of PATCH /me/preferences. */
+export const UpdatePreferencesBody = z
+  .object({ preferredView: CardViewPreference.optional() })
+  .strict();
+export type UpdatePreferencesBody = z.infer<typeof UpdatePreferencesBody>;
