@@ -1,90 +1,94 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Yu-Gi-Oh! Collection App — Agent Guide
 
-## This is NOT the Next.js you know
+Multi-user app for tracking a physical Yu-Gi-Oh! collection, with a shared global catalog, private
+per-user collections, set completion, a pack-opening journal, decks, valuation, AI card scanning
+and an MCP server.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+**The source of truth for requirements is the Notion PRD "Yu-Gi-Oh! Collection App – PRD ויומן
+החלטות"** (parent page "Yu-Gi-Oh! – מרכז האוספים"). Read the relevant section before building a
+feature. Items it still marks as open must be decided with the user, not assumed.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Status
 
-<!-- END:nextjs-agent-rules -->
-
-# Yu-Gi-Oh! Collection Manager — Agent Guide
-
-Single-user, collection-first PWA for tracking a physical Yu-Gi-Oh! card collection. **`prd.md` is the source of truth** for requirements — read the relevant section before implementing a feature, and don't add scope it excludes (no deck building, gameplay, trading, multi-user).
+- **Phase 1 (done):** monorepo, React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are placeholders.
+- **Phase 2 (done):** Postgres schema with Prisma 7, row-level security, Supabase Google sign-in, JWT verification in the API, track/untrack and lot quantity endpoints, profile preferences. The database holds a **sample** catalog from the seed.
+- **Next:** import the real catalog from YGOPRODeck (needs network access to db.ygoprodeck.com).
 
 ## Stack
 
-Next.js 16 (App Router, `src/`) · React 19 · TypeScript (strict) · Tailwind CSS v4 · shadcn/ui · Zod · AWS SDK v3 (DynamoDB) · Auth.js + Google OAuth · YGOPRODeck API v7 · Vitest + Playwright · Render (hosting) · Terraform (AWS infra).
+pnpm workspaces · TypeScript 6 (strict) · Zod 4
+
+| Package           | What                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/shared` | Zod schemas and types shared by API and web (the API contract), `computeCompletion`                                                            |
+| `apps/api`        | NestJS 12 (ESM) modular monolith, REST + Swagger at `/docs`                                                                                    |
+| `apps/web`        | React 19 + Vite 8 SPA, TanStack Router (file routes) / Query / Table, Tailwind CSS v4, shadcn/ui-style components on `radix-ui`, Atomic Design |
+
+Data and auth: Postgres via Prisma 7 (`prisma-client` generator, `@prisma/adapter-pg`), Supabase
+Auth with Google (web uses `@supabase/supabase-js`, API verifies tokens with `jose`).
+
+Planned (PRD): Supabase Storage, Render (static site + web service), Postgres-backed job queue,
+Anthropic API for scanning, MCP server.
 
 ## Commands
 
-| Task | Command |
-| --- | --- |
-| Dev server (port 3000) | `npm run dev` |
-| Lint / typecheck | `npm run lint` · `npm run typecheck` |
-| Build | `npm run build` |
-| DynamoDB Local (port 8000, data in `.dynamodb/`) | `npm run db:local` |
-| Query local DB | `aws dynamodb list-tables --endpoint-url http://localhost:8000` |
-| Infra | `cd infrastructure/terraform && terraform fmt && terraform validate && terraform plan` |
-| Render | `render services`, `render deploys list` (CLI v2, needs `render login`) |
+| Task                                     | Command                                                               |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| Install                                  | `pnpm install`                                                        |
+| Local Postgres (dev, test, e2e DBs)      | `pnpm db:start` (prints the URLs for `.env`)                          |
+| Apply migrations / seed sample data      | `pnpm --filter @ygo/api db:deploy` · `pnpm --filter @ygo/api db:seed` |
+| New migration (dev DB only)              | `pnpm --filter @ygo/api db:migrate --name <change>`                   |
+| Dev (shared watch, API :3001, web :5173) | `pnpm dev`                                                            |
+| Lint / format / typecheck                | `pnpm lint` · `pnpm format` · `pnpm typecheck`                        |
+| Unit + integration tests                 | `pnpm test`                                                           |
+| Build                                    | `pnpm build`                                                          |
+| E2E (after `pnpm build`)                 | `pnpm test:e2e`                                                       |
+| OpenAPI JSON                             | `pnpm --filter @ygo/api openapi` → `apps/api/dist/openapi.json`       |
 
-## Tooling (devcontainer)
+Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build`, plus `pnpm test:e2e` for UI changes.
 
-Installed by `.devcontainer/devcontainer.json` features and `.devcontainer/install-tools.sh`:
+## Conventions
 
-| Tool | Version | Use |
-| --- | --- | --- |
-| Node.js / npm | 24 / 11 | app runtime; `npm` is the package manager (pnpm, yarn also present — don't use) |
-| Git + GitHub CLI (`gh`) | latest | repo, PRs, Actions, secrets |
-| AWS CLI v2 (`aws`) | latest | DynamoDB, IAM, CloudWatch |
-| Terraform | latest | AWS infra in `infrastructure/terraform/` (state bucket in `infrastructure/bootstrap/`) (the chosen IaC) |
-| AWS CDK (`cdk`) | 2.1146.0 | installed, but Terraform is the IaC of record — don't mix |
-| Render CLI (`render`) | 2.28.0 | services, deploys, logs, `render blueprints validate` |
-| Render agent skills | user scope | `render-*` skills (deploy, debug, monitor, env vars, blueprints, …) in `~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` — use them for Render work |
-| DynamoDB Local | latest (Java 21) | local DB via `npm run db:local` |
-| jq, python3, make, zip/unzip, ripgrep | — | general scripting |
+- **Shared contract:** request/response shapes live in `packages/shared` as Zod schemas. The API validates input with `ZodValidationPipe`; the web client validates every response in `apiGet`.
+- `@ygo/shared` exposes a `@ygo/source` export condition. Web, typecheck and tests read its TypeScript source; the API runtime reads `dist`, so `pnpm dev` builds it first.
+- **API modules** (`catalog`, `collection`, …) each own a controller, service and an abstract repository class used as the DI token. Swap implementations (in-memory → Prisma) behind it.
+- Nest decorators need emitted metadata: the API builds with `tsc`, tests run through SWC. Do not import an injected class with `import type`. A route parameter typed with a name that is also a Zod schema must use a type-only alias (see `collection.controller.ts`).
+- **Web layers:** `components/{ui,atoms,molecules,organisms,templates}` render only; data access lives in hooks under `features/<domain>/hooks` built on `lib/api/client.ts`. No `fetch` in components.
+- Query keys come from `lib/api/query-keys.ts`; private data sits under `['me', …]`.
+- Filters, sort and view are URL search params (validated in the route). Transient UI state stays local.
+- The interface is English, left-to-right.
 
-Credentials for AWS (`~/.aws`) and Render (`~/.render`) live in named volumes and survive rebuilds; `gh` and Claude Code need re-login after a rebuild.
+## Data model and isolation
 
-Before declaring work done: `npm run lint && npm run typecheck` pass, plus tests once they exist.
+- Schema: `apps/api/prisma/schema.prisma`; SQL migrations in `apps/api/prisma/migrations` (the `rls` migration holds the policies). The generated client lives in `apps/api/src/generated` (git-ignored; `prisma generate` runs before build, typecheck and test).
+- **Catalog (global):** `cards` (logical card, never keyed by name), `card_sets` (`list_complete` is false until the full list is imported; the UI then labels it), `printings` (set + set code + rarity + edition + language, deterministic text id).
+- **Private (per user):** `profiles`, `tracked_sets`, `inventory_lots` (printing + condition, quantity > 0). `user_id` is the Supabase auth uid.
+- Every private read or write goes through `PrismaService.withUser(userId, fn)`: one transaction with `SET LOCAL ROLE app_user` and `app.user_id` set, so RLS limits it to that user. Repositories also filter on `userId` explicitly. Never query private tables through `prisma.client` directly.
+- Auth: `AuthGuard` is global; mark public routes with `@Public()`. The user comes only from a verified Supabase JWT (JWKS, issuer `<SUPABASE_URL>/auth/v1`, audience `authenticated`).
+- Web: all app routes sit under the `_authed` layout route. `/login` and `/auth/callback` are public. Sign-out or a user change removes every `['me', …]` query.
 
-## Layout (target — see PRD §17)
+## Tests and databases
 
-- `src/app/(auth)/login`, `src/app/(dashboard)/…` — routes from PRD §16
-- `src/features/<domain>/` — catalog, collection, sets, products, purchases, pricing, wishlist (domain logic, server actions, feature components)
-- `src/lib/aws` (DynamoDB client + repositories), `src/lib/auth`, `src/lib/ygoprodeck` (catalog client), `src/lib/utils`
-- `src/components/ui` (shadcn), `layout`, `shared` · `src/types`
-- `infrastructure/terraform/` — Terraform (DynamoDB table, IAM user/policy) · `tests/` — Vitest + Playwright · `render.yaml` — Render blueprint
+- API tests run against real Postgres: `TEST_DATABASE_URL`, or the local cluster from `scripts/dev-postgres.sh`. Setup applies migrations without dropping anything; tests isolate themselves with fresh random user ids. Tokens are signed by a local test key.
+- E2E uses its own database (`E2E_DATABASE_URL`, default local `ygo_e2e`), ports 3101/4174, an API in legacy shared-secret JWT mode, and a web build with `VITE_E2E_AUTH=1`, which swaps in a localStorage auth client. That client is never part of a normal build.
+- Prisma blocks `migrate reset` and other destructive commands when run by an agent. Do not work around it; ask the user.
 
-## Non-negotiable business rules
+## Non-negotiable rules (from the PRD)
 
-1. **Completion counts unique card IDs**, regardless of printing; duplicates never increase it.
-2. **Buying a product never adds its cards** to the collection — the user adds copies manually.
-3. **Each physical copy is its own record** (`copyId`), with its own condition/price/date.
-4. **Never fabricate data**: no invented prices, product contents, or condition multipliers. Card-level fallback prices are labelled **Estimated**; missing ones show **Price Unavailable** and are excluded from totals.
-5. **Money**: store amounts in their original currency (USD/ILS); use decimal-safe math (integer minor units or a decimal lib, never float arithmetic); record exchange-rate timestamps. Shipping is separate from subtotal.
+1. **Completion counts unique logical cards** against the full set list. Duplicates, extra rarities and cards outside the set never raise it.
+2. **Never fabricate data.** Unknown prices are `{ status: 'unknown' }` and are shown as missing, never as 0. Every known price carries source, currency, date and precision. No invented card text, set contents or history points.
+3. **Identity comes from the verified session**, never from a client-supplied user id. Every private query is scoped to that user. Public sharing is read-only and explicit.
+4. **Catalog is global, inventory is private.** Inventory is aggregated per printing + language + condition. Buying a sealed product never adds cards; only an explicit user confirmation does.
+5. **Money** is stored in integer minor units with its original currency. Conversions need a dated rate. Box costs split across packs must sum back to the original price.
+6. Multi-record changes (pack opening, bulk confirm, import) are transactional and idempotent.
+7. AI and MCP writes require explicit user confirmation. Rule legality is checked deterministically, never by the model alone.
 
 ## Security
 
-- Auth is enforced **server-side** on every page, route handler, and server action; access is allowed only for the Google `sub` in `AUTHORIZED_GOOGLE_SUB`.
-- AWS credentials and API config stay server-only (`import "server-only"`; never `NEXT_PUBLIC_*`).
-- Validate all external input (forms, params, YGOPRODeck responses) with Zod.
-- Least-privilege IAM: the app's policy is scoped to the single table.
-
-## DynamoDB
-
-Single table `yugioh-collection`, keys `PK`/`SK` (PRD §14). Design access patterns first; use `Query`, never `Scan`, in app paths; conditional writes for uniqueness; `TransactWriteItems` for multi-record changes. The client reads `DYNAMODB_ENDPOINT` so local dev points at `http://localhost:8000`.
-
-## External catalog
-
-All YGOPRODeck calls go through `src/lib/ygoprodeck` — normalize responses to internal types, cache them, respect rate limits (≈20 req/s), and keep provider details out of the UI. Don't mirror the whole catalog into DynamoDB.
-
-## Environment variables
-
-`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTHORIZED_GOOGLE_SUB`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `DYNAMODB_TABLE`, `DYNAMODB_ENDPOINT` (local only). Local values live in `.env.local` (git-ignored); production values live in Render.
+- Service keys (Supabase service role, Anthropic) stay server-side. Only public values may use the `VITE_` prefix.
+- Never commit secrets or `.env*` files (`.env.example` holds empty placeholders).
 
 ## Working agreements
 
-- Follow the PRD roadmap phase order (§19); keep changes small and feature-scoped.
-- Never commit secrets, `.env*`, or Terraform state. Never run `terraform apply`/`destroy`, write to real AWS, or trigger Render deploys without explicit user approval.
-- Commit only when asked; branch off `master` first.
+- Keep changes small and scoped to one PRD area. Commit only when asked.
+- Do not deploy, create cloud resources or run migrations against a real (Supabase) database without explicit approval.

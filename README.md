@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yu-Gi-Oh! Collection App
 
-## Getting Started
+Track a physical Yu-Gi-Oh! collection: set completion, binder views, pack openings, decks and
+valuation. Requirements live in the project's Notion PRD. See `AGENTS.md` for the stack,
+conventions and rules.
 
-First, run the development server:
+> The database is seeded with a **sample** catalog. Set lists, codes and rarities are
+> illustrative, and no prices are shown, until the real catalog import lands.
+
+## Getting started
+
+Requires Node 22+, pnpm 10 (`corepack enable`) and either local Postgres binaries or a
+Postgres URL.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+cp .env.example .env
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Start a local Postgres and copy the printed URLs into `.env` (`DATABASE_URL` and `DIRECT_URL`
+can both use the first one locally):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm db:start
+```
 
-## Learn More
+```bash
+pnpm --filter @ygo/api db:deploy
+```
 
-To learn more about Next.js, take a look at the following resources:
+Sign-in needs a Supabase project with the Google provider enabled and
+`http://localhost:5173/auth/callback` in its allowed redirect URLs. Put `SUPABASE_URL`,
+`VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `.env`. After your first sign-in, seed sample
+cards for your account (your user id is in Supabase under Authentication, Users):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+SEED_USER_IDS=<your-user-id> pnpm --filter @ygo/api db:seed
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm dev
+```
 
-## Deploy on Vercel
+- Web: http://localhost:5173
+- API: http://localhost:3001 (Swagger UI at http://localhost:3001/docs)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+```
+
+```bash
+pnpm test:e2e
+```
+
+## Layout
+
+```
+apps/api         NestJS REST API
+apps/web         React SPA
+packages/shared  Zod schemas and types shared by both
+```
