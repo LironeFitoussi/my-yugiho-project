@@ -13,7 +13,7 @@ feature. Items it still marks as open must be decided with the user, not assumed
 - **Phase 1 (done):** monorepo, React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are placeholders.
 - **Phase 2 (done):** Postgres schema with Prisma 7, row-level security, Supabase Google sign-in, JWT verification in the API, track/untrack and lot quantity endpoints, profile preferences. The database holds a **sample** catalog from the seed.
 - **Phase 3 (in progress): real catalog from YGOPRODeck** (decisions in PRD section 21). Done: schema (rarity slugs, edition on lots, sync runs), the importer (`pnpm catalog:sync`), sample data kept to tests/e2e, catalog search (`/catalog/sets`, `/catalog/printings`) and page, adding copies by edition and condition on the card page, card and set images through the API's mirror, and a Postgres job queue running the daily catalog sync and on-demand set refreshes. Phase 3 is complete.
-- **Phase 4 (in progress): prices and valuation** (PRD sections 6 and 19). Done: daily printing prices with history on change, prices on card pages, and the Valuation page (`GET /me/valuation`). Next: price history chart, then the pack-opening journal (purchase costs).
+- **Phase 4 (in progress): prices and valuation** (PRD sections 6 and 19). Done: daily printing prices with history on change, prices on card pages, and the Valuation page (`GET /me/valuation`). Done also: price history chart on the card page. Next: the pack-opening journal (purchase costs, PRD section 18).
 
 ## Stack
 

@@ -24,5 +24,6 @@ export const queryKeys = {
   catalog: {
     all: ['catalog'] as const,
     sets: (query: CatalogSetsQuery) => [...queryKeys.catalog.all, 'sets', query] as const,
+    prices: (printingId: string) => [...queryKeys.catalog.all, 'prices', printingId] as const,
   },
 };

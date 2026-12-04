@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CardDetail, ValuationSummary } from '@ygo/shared';
+import { CardDetail, PriceHistory, ValuationSummary } from '@ygo/shared';
 import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
 import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { YgoCardInfo, YgoSet, type YgoCard } from '../src/catalog/import/ygoprodeck.schemas.js';
@@ -122,6 +122,32 @@ describe('price sync', () => {
       (await http.get(`/printings/${UNPRICED}`).set('Authorization', auth).expect(200)).body,
     );
     expect(unpriced.price).toEqual({ status: 'unknown' });
+  });
+});
+
+describe('GET /printings/:id/prices', () => {
+  it('returns every recorded amount in order, with first-seen and last-confirmed dates', async () => {
+    const auth = `Bearer ${await tokenFor(newUserId())}`;
+    const http = request(app.getHttpServer());
+    const res = await http
+      .get(`/printings/${PRICED}/prices`)
+      .set('Authorization', auth)
+      .expect(200);
+    const body = PriceHistory.parse(res.body);
+    const rows = await history();
+    expect(body).toMatchObject({ printingId: PRICED, source: 'YGOPRODeck', currency: 'USD' });
+    expect(body.points).toEqual(
+      rows.map((r) => ({
+        amountMinor: r.amountMinor,
+        observedAt: r.observedAt.toISOString(),
+        confirmedAt: r.confirmedAt.toISOString(),
+      })),
+    );
+    const empty = PriceHistory.parse(
+      (await http.get(`/printings/${UNPRICED}/prices`).set('Authorization', auth).expect(200)).body,
+    );
+    expect(empty.points).toEqual([]);
+    await http.get('/printings/no-such-printing/prices').set('Authorization', auth).expect(404);
   });
 });
 

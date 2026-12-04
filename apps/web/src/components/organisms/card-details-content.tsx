@@ -46,11 +46,14 @@ export function CardDetailsContent({
   detail,
   variant,
   inventoryEditor,
+  priceHistory,
 }: {
   detail: CardDetail;
   variant: 'quick' | 'full';
   /** Replaces the read-only copies table on the full page with editing controls. */
   inventoryEditor?: React.ReactNode;
+  /** Price history, shown under the current price on the full page. */
+  priceHistory?: React.ReactNode;
 }) {
   const { card, printing, set, inventory, alternatePrintings, price } = detail;
   const totalOwned = inventory.reduce((sum, lot) => sum + lot.quantity, 0);
@@ -100,6 +103,7 @@ export function CardDetailsContent({
             Market price
           </h3>
           <PriceWithProvenance price={price} />
+          {variant === 'full' && priceHistory}
         </section>
 
         <section aria-labelledby="inventory-heading" className="flex flex-col gap-2">

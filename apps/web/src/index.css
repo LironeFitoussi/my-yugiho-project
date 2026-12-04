@@ -23,6 +23,7 @@
   --color-ring: var(--ring);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --color-series-1: var(--series-1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -52,6 +53,8 @@
   --ring: oklch(0.556 0 0);
   --warning: oklch(0.96 0.06 90);
   --warning-foreground: oklch(0.35 0.08 70);
+  /* Data-viz categorical slot 1, validated for contrast on the light surface. */
+  --series-1: #2a78d6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,6 +79,8 @@
     --ring: oklch(0.556 0 0);
     --warning: oklch(0.3 0.05 80);
     --warning-foreground: oklch(0.92 0.06 90);
+    /* Same hue stepped for the dark surface (validated separately). */
+    --series-1: #3987e5;
   }
 }
 

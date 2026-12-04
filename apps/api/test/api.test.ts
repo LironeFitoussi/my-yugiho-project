@@ -415,6 +415,7 @@ describe('OpenAPI document', () => {
       '/me/tracked-sets/{setId}',
       '/me/valuation',
       '/printings/{printingId}',
+      '/printings/{printingId}/prices',
       '/sets/{setId}',
       '/sets/{setId}/cards',
     ]);

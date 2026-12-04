@@ -4,11 +4,13 @@ import { SetListNotice } from '@/components/molecules/set-list-notice';
 import { ErrorState } from '@/components/molecules/state-views';
 import { CardDetailsContent } from '@/components/organisms/card-details-content';
 import { InventoryEditor } from '@/components/organisms/inventory-editor';
+import { PriceHistoryChart } from '@/components/organisms/price-history-chart';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NotFound } from '@/components/molecules/not-found';
 import { ApiRequestError } from '@/lib/api/client';
 import { useSetLotQuantity } from '@/features/collection/hooks/use-set-lot-quantity';
 import { useCardDetail } from '../hooks/use-card-detail';
+import { usePriceHistory } from '../hooks/use-price-history';
 
 /**
  * Full card page for one exact printing. Reached from a set (`/sets/:setId/cards/:printingId`)
@@ -22,6 +24,7 @@ export function CardPage({
   expectedSetId?: string;
 }) {
   const detail = useCardDetail(printingId);
+  const priceHistory = usePriceHistory(printingId);
   const setLot = useSetLotQuantity(printingId, detail.data?.printing.setId ?? expectedSetId ?? '');
 
   if (detail.isPending) {
@@ -71,6 +74,9 @@ export function CardPage({
       <CardDetailsContent
         detail={detail.data}
         variant="full"
+        priceHistory={
+          priceHistory.data ? <PriceHistoryChart history={priceHistory.data} /> : undefined
+        }
         inventoryEditor={
           <InventoryEditor
             lots={detail.data.inventory}

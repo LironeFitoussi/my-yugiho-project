@@ -49,3 +49,22 @@ export const ValuationSummary = z.object({
   sets: z.array(SetValuation),
 });
 export type ValuationSummary = z.infer<typeof ValuationSummary>;
+
+/**
+ * GET /printings/:printingId/prices. Each point is one amount the source reported, from when it
+ * was first seen until it was last confirmed. Between points the moment of change is unknown;
+ * no point is ever filled in.
+ */
+export const PriceHistory = z.object({
+  printingId: z.string(),
+  source: z.string(),
+  currency: z.literal('USD'),
+  points: z.array(
+    z.object({
+      amountMinor: z.number().int().positive(),
+      observedAt: z.string(),
+      confirmedAt: z.string(),
+    }),
+  ),
+});
+export type PriceHistory = z.infer<typeof PriceHistory>;
