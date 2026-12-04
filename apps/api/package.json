@@ -6,7 +6,7 @@
   "scripts": {
     "build": "prisma generate && tsc -p tsconfig.build.json",
     "dev": "tsc -p tsconfig.build.json && (tsc -p tsconfig.build.json --watch --preserveWatchOutput & node --env-file-if-exists=../../.env --watch-path=dist --watch-preserve-output dist/main.js)",
-    "start": "node --env-file-if-exists=../../.env dist/main.js)",
+    "start": "node --env-file-if-exists=../../.env dist/main.js",
     "openapi": "node dist/openapi.js",
     "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
     "test": "prisma generate && vitest run",
