@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PrismaPg } from '@prisma/adapter-pg';
@@ -8,6 +10,7 @@ import { seed } from '../prisma/seed.js';
 import { configureApp } from '../src/app.factory.js';
 import { AppModule } from '../src/app.module.js';
 import { JWT_KEY_SOURCE } from '../src/auth/jwt-verifier.js';
+import { IMAGE_FETCH } from '../src/images/image-mirror.service.js';
 import { loadConfig } from '../src/config/env.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
@@ -49,11 +52,26 @@ export async function seedUsers(...userIds: string[]) {
   }
 }
 
+/** Image downloads in tests go here instead of the network (404 unless a test sets one). */
+export const testImageFetch = {
+  respond: (_url: string): Response => new Response('', { status: 404 }),
+  requests: [] as string[],
+};
+
 export async function buildApp(): Promise<INestApplication> {
-  const config = loadConfig({ DATABASE_URL: inject('databaseUrl'), SUPABASE_URL });
+  const config = loadConfig({
+    DATABASE_URL: inject('databaseUrl'),
+    SUPABASE_URL,
+    IMAGE_DIR: join(tmpdir(), `ygo-test-images-${randomUUID()}`),
+  });
   const moduleRef = await Test.createTestingModule({ imports: [AppModule.forRoot(config)] })
     .overrideProvider(JWT_KEY_SOURCE)
     .useValue(localJwks)
+    .overrideProvider(IMAGE_FETCH)
+    .useValue(async (input: string | URL | Request) => {
+      testImageFetch.requests.push(String(input));
+      return testImageFetch.respond(String(input));
+    })
     .compile();
   const app = configureApp(moduleRef.createNestApplication({ logger: false }), config);
   await app.init();

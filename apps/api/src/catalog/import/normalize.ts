@@ -32,6 +32,8 @@ export type NormalizedSet = {
   /** YYYY-MM-DD, or null when the source has no TCG date. */
   releaseDate: string | null;
   expectedPrintings: number | null;
+  /** Source URL of the box art, only when it is on the source's image host. */
+  boxArtSource: string | null;
   /** True when the imported distinct set codes match the source's own count. */
   listComplete: boolean;
 };
@@ -228,6 +230,7 @@ export function normalizeCatalog(
       code: s.set_code,
       releaseDate: validDate(s.tcg_date),
       expectedPrintings: s.num_of_cards,
+      boxArtSource: imageUrl(s.set_image),
       listComplete: s.num_of_cards > 0 && imported === s.num_of_cards,
     });
   }
@@ -240,6 +243,7 @@ export function normalizeCatalog(
       code: s.code,
       releaseDate: null,
       expectedPrintings: null,
+      boxArtSource: null,
       listComplete: false,
     });
   }
@@ -252,6 +256,19 @@ export function normalizeCatalog(
     .sort((a, b) => a.passcode.localeCompare(b.passcode));
 
   return { cards, sets, printings, issues };
+}
+
+/** Only images on the source's own host are mirrored. */
+export const SOURCE_IMAGE_HOST = 'images.ygoprodeck.com';
+
+function imageUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === SOURCE_IMAGE_HOST ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function validDate(value: string | null | undefined): string | null {

@@ -5,6 +5,7 @@ import { ConfigModule } from './config/config.module.js';
 import type { AppConfig } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
+import { ImagesModule } from './images/images.module.js';
 import { ProfileModule } from './profile/profile.module.js';
 
 @Module({})
@@ -17,6 +18,7 @@ export class AppModule {
         DatabaseModule,
         AuthModule,
         CollectionModule,
+        ImagesModule,
         ProfileModule,
       ],
       controllers: [HealthController],

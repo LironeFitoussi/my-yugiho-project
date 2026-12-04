@@ -14,6 +14,7 @@ export const YgoSet = z.looseObject({
   set_code: z.string().min(1),
   num_of_cards: z.number().int().nonnegative(),
   tcg_date: z.string().nullish(),
+  set_image: z.string().nullish(),
 });
 export type YgoSet = z.infer<typeof YgoSet>;
 

@@ -171,6 +171,7 @@ async function loadExisting(db: PrismaClient, catalog: NormalizedCatalog) {
       code: r.code,
       releaseDate: r.releaseDate ? r.releaseDate.toISOString().slice(0, 10) : null,
       expectedPrintings: r.expectedPrintings,
+      boxArtSource: r.boxArtSource,
       listComplete: r.listComplete,
     });
   }
@@ -202,6 +203,7 @@ const sameSet = (a: NormalizedSet, b: NormalizedSet) =>
   a.code === b.code &&
   a.releaseDate === b.releaseDate &&
   a.expectedPrintings === b.expectedPrintings &&
+  a.boxArtSource === b.boxArtSource &&
   a.listComplete === b.listComplete;
 
 const samePrinting = (a: NormalizedPrinting, b: NormalizedPrinting) =>
@@ -259,15 +261,16 @@ async function upsertCards(tx: Prisma.TransactionClient, rows: NormalizedCard[],
 async function upsertSets(tx: Prisma.TransactionClient, rows: NormalizedSet[], source: string) {
   await tx.$executeRaw`
     INSERT INTO card_sets (id, code, name, source_name, release_date, expected_printings,
-                           list_complete, source)
+                           box_art_source, list_complete, source)
     SELECT x.id, x.code, x.name, x."sourceName", x."releaseDate"::date, x."expectedPrintings",
-           x."listComplete", ${source}
+           x."boxArtSource", x."listComplete", ${source}
     FROM jsonb_to_recordset(${JSON.stringify(rows)}::jsonb) AS x(
       id text, code text, name text, "sourceName" text, "releaseDate" text,
-      "expectedPrintings" int, "listComplete" boolean)
+      "expectedPrintings" int, "boxArtSource" text, "listComplete" boolean)
     ON CONFLICT (id) DO UPDATE SET
       code = EXCLUDED.code, name = EXCLUDED.name, source_name = EXCLUDED.source_name,
       release_date = EXCLUDED.release_date, expected_printings = EXCLUDED.expected_printings,
+      box_art_source = EXCLUDED.box_art_source,
       list_complete = EXCLUDED.list_complete, source = EXCLUDED.source`;
 }
 

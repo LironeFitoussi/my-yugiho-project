@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CatalogEntry, pageOf, SetDetail } from '@ygo/shared';
+import { CardDetail, CatalogEntry, pageOf, SetDetail } from '@ygo/shared';
 import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
 import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { setSlug } from '../src/catalog/import/normalize.js';
 import { YgoCardInfo, YgoSet, type YgoCard } from '../src/catalog/import/ygoprodeck.schemas.js';
 import type { PrismaClient } from '../src/generated/prisma/client.js';
-import { buildApp, newUserId, ownerClient, tokenFor } from './helpers.js';
+import { buildApp, newUserId, ownerClient, testImageFetch, tokenFor } from './helpers.js';
 
 /** Recorded YGOPRODeck responses: all of LOB plus edge cases. */
 const fixture = (name: string) =>
@@ -184,6 +184,49 @@ describe('catalog import', () => {
       expect(body.total).toBeGreaterThan(0);
       expect(body.items.every((e) => e.card.name === 'Blue-Eyes White Dragon')).toBe(true);
     }
+  });
+
+  it('serves card images from its own mirror, fetching each from the source once', async () => {
+    const auth = `Bearer ${await tokenFor(newUserId())}`;
+    const printing = await db.printing.findFirstOrThrow({
+      where: { setId: LOB, card: { passcode: '89631139' } },
+    });
+    const detail = CardDetail.parse(
+      (await http.get(`/printings/${printing.id}`).set('Authorization', auth).expect(200)).body,
+    );
+    expect(detail.printing.image).toEqual({
+      thumbUrl: '/images/cards/small/89631139.jpg',
+      fullUrl: '/images/cards/full/89631139.jpg',
+    });
+
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 9, 9]);
+    testImageFetch.requests.length = 0;
+    testImageFetch.respond = () =>
+      new Response(jpeg, { headers: { 'content-type': 'image/jpeg' } });
+    // Public: <img> tags send no token.
+    for (let i = 0; i < 2; i++) {
+      const res = await http.get(detail.printing.image.thumbUrl!).expect(200);
+      expect(res.headers['content-type']).toBe('image/jpeg');
+      expect(res.headers['cache-control']).toContain('immutable');
+      expect(Buffer.from(res.body as Buffer)).toEqual(jpeg);
+    }
+    expect(testImageFetch.requests).toEqual([
+      'https://images.ygoprodeck.com/images/cards_small/89631139.jpg',
+    ]);
+  });
+
+  it('refuses images outside the catalog without asking the source', async () => {
+    testImageFetch.requests.length = 0;
+    await http.get('/images/cards/small/12345678.jpg').expect(404);
+    await http.get('/images/cards/huge/89631139.jpg').expect(400);
+    await http.get('/images/cards/small/..%2F..%2Fsecret.jpg').expect(400);
+    await http.get('/images/sets/no-such-set.jpg').expect(404);
+    expect(testImageFetch.requests).toEqual([]);
+  });
+
+  it('reports a failing image source as a bad gateway', async () => {
+    testImageFetch.respond = () => new Response('', { status: 503 });
+    await http.get('/images/cards/full/04731783.jpg').expect(502);
   });
 
   it('refuses a set the source does not have', async () => {

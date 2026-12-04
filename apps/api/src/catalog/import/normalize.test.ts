@@ -167,6 +167,22 @@ describe('normalizeCatalog', () => {
     expect(only.printings.every((p) => p.setId === LOB)).toBe(true);
   });
 
+  it('keeps box art only from the source image host', () => {
+    const withArt = (set_image: string) =>
+      normalizeCatalog(
+        sets.map((s) =>
+          s.set_name === 'Legend of Blue Eyes White Dragon' ? { ...s, set_image } : s,
+        ),
+        cards,
+      ).sets.find((s) => s.id === LOB)!.boxArtSource;
+    expect(withArt('https://images.ygoprodeck.com/images/sets/LOB.jpg')).toBe(
+      'https://images.ygoprodeck.com/images/sets/LOB.jpg',
+    );
+    expect(withArt('https://evil.example/LOB.jpg')).toBeNull();
+    expect(withArt('http://images.ygoprodeck.com/images/sets/LOB.jpg')).toBeNull();
+    expect(withArt('not a url')).toBeNull();
+  });
+
   it('refuses two different set names that share an id', () => {
     const clash = [...sets, { ...sets[0]!, set_name: `${sets[0]!.set_name}!` }];
     expect(() => normalizeCatalog(clash, cards)).toThrow(/same id/);

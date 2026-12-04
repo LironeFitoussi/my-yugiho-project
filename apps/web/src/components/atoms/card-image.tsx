@@ -1,5 +1,6 @@
 import { ImageOffIcon } from 'lucide-react';
 import { useState } from 'react';
+import { assetUrl } from '@/lib/api/base-url';
 import { cn } from '@/lib/utils';
 
 /**
@@ -29,7 +30,7 @@ export function CardImage({
     >
       {showImage ? (
         <img
-          src={src}
+          src={assetUrl(src) ?? undefined}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"

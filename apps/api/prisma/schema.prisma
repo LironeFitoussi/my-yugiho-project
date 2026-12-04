@@ -95,6 +95,9 @@ model CardSet {
   sourceName        String       @unique @map("source_name")
   releaseDate       DateTime?    @map("release_date") @db.Date
   boxArtKey         String?      @map("box_art_key")
+  /// Where the set's box art comes from (a YGOPRODeck image URL). The API mirrors it on first
+  /// request and serves its own copy; browsers never load it from the source.
+  boxArtSource      String?      @map("box_art_source")
   /// Number of printings (distinct set codes) the source says the set has, when known.
   expectedPrintings Int?         @map("expected_printings")
   /// True only when the complete set list has been imported. A partial list must be labelled.

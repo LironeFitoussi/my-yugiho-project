@@ -49,7 +49,7 @@ export class PrismaCatalogRepository extends CatalogRepository {
       include: { card: true },
     });
     return rows.map(({ card, ...printing }) => ({
-      printing: toPrinting(printing),
+      printing: toPrinting(printing, card.passcode),
       card: toCard(card),
     }));
   }
@@ -63,7 +63,7 @@ export class PrismaCatalogRepository extends CatalogRepository {
     const { card, set, ...printing } = row;
     const totals = await this.distinctCardCounts([set.id]);
     return {
-      printing: toPrinting(printing),
+      printing: toPrinting(printing, card.passcode),
       card: toCard(card),
       set: toCardSet(set, totals.get(set.id) ?? 0),
     };
@@ -73,9 +73,10 @@ export class PrismaCatalogRepository extends CatalogRepository {
     const rows = await this.prisma.client.printing.findMany({
       where: { cardId },
       orderBy: { setCode: 'asc' },
+      include: { card: { select: { passcode: true } } },
     });
     return rows
-      .map(toPrinting)
+      .map(({ card, ...printing }) => toPrinting(printing, card.passcode))
       .sort((a, b) => a.setCode.localeCompare(b.setCode) || compareRarity(a.rarity, b.rarity));
   }
 
@@ -146,7 +147,7 @@ export class PrismaCatalogRepository extends CatalogRepository {
       const total = await tx.printing.count({ where });
       return {
         items: rows.map(({ card, set, ...printing }) => ({
-          printing: toPrinting(printing),
+          printing: toPrinting(printing, card.passcode),
           card: toCard(card),
           setName: set.name,
         })),

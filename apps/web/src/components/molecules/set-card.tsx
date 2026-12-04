@@ -3,6 +3,7 @@ import type { TrackedSetSummary } from '@ygo/shared';
 import { PackageIcon } from 'lucide-react';
 import { useState } from 'react';
 import { ProgressBar } from '@/components/atoms/progress-bar';
+import { assetUrl } from '@/lib/api/base-url';
 
 export function SetCard({ summary }: { summary: TrackedSetSummary }) {
   const { set, completion } = summary;
@@ -17,11 +18,12 @@ export function SetCard({ summary }: { summary: TrackedSetSummary }) {
       <div className="flex aspect-[4/3] items-center justify-center bg-muted">
         {set.boxArtUrl && !imageFailed ? (
           <img
-            src={set.boxArtUrl}
+            src={assetUrl(set.boxArtUrl) ?? undefined}
             alt=""
             loading="lazy"
             onError={() => setImageFailed(true)}
-            className="size-full object-cover"
+            // Pack art is portrait; show all of it rather than cropping.
+            className="size-full object-contain p-2"
           />
         ) : (
           <div

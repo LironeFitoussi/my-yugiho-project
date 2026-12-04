@@ -31,12 +31,24 @@ export function toCardSet(row: CardSetRow, totalCards: number): CardSet {
     totalCards,
     listComplete: row.listComplete,
     source: row.source,
-    // Image storage arrives with the catalog import; until then the UI shows a placeholder.
-    boxArtUrl: null,
+    boxArtUrl: row.boxArtSource ? `/images/sets/${row.id}.jpg` : null,
   };
 }
 
-export function toPrinting(row: PrintingRow): Printing {
+/**
+ * Image paths are served by this API (relative to its base URL), which mirrors the source.
+ * The source does not say which artwork each printing uses, so every printing shows the
+ * card's main artwork. Cards without a passcode (the sample catalog) have no image.
+ */
+export function cardImage(passcode: string | null): Printing['image'] {
+  if (!passcode) return { thumbUrl: null, fullUrl: null };
+  return {
+    thumbUrl: `/images/cards/small/${passcode}.jpg`,
+    fullUrl: `/images/cards/full/${passcode}.jpg`,
+  };
+}
+
+export function toPrinting(row: PrintingRow, passcode: string | null): Printing {
   return {
     id: row.id,
     cardId: row.cardId,
@@ -44,6 +56,6 @@ export function toPrinting(row: PrintingRow): Printing {
     setCode: row.setCode,
     rarity: row.rarity,
     language: row.language,
-    image: { thumbUrl: null, fullUrl: null },
+    image: cardImage(passcode),
   };
 }

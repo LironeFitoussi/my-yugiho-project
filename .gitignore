@@ -22,3 +22,6 @@ coverage/
 playwright-report/
 test-results/
 dist-e2e/
+
+# mirrored images (local image store)
+apps/api/storage/

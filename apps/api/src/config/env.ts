@@ -11,6 +11,8 @@ const Env = z
     SUPABASE_URL: z.url(),
     /** Only for projects still on the legacy shared-secret JWT signing. */
     SUPABASE_JWT_SECRET: z.string().min(32).optional(),
+    /** Where mirrored card and set images are stored (local disk store). */
+    IMAGE_DIR: z.string().default('storage/images'),
   })
   .transform((env) => ({
     ...env,

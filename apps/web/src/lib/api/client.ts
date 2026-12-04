@@ -1,6 +1,5 @@
 import type { z } from 'zod';
-
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:3001';
+import { API_URL } from './base-url';
 
 export class ApiRequestError extends Error {
   constructor(
