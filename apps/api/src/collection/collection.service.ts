@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import {
+  compareRarity,
   completionFromCounts,
   type CardDetail,
   type CardSet,
@@ -44,11 +45,17 @@ export class CollectionService {
 
   async setDetail(userId: string, setId: string): Promise<SetDetail> {
     const set = await this.requireSet(setId);
-    const [counts, tracked] = await Promise.all([
+    const [counts, tracked, rarities] = await Promise.all([
       this.collection.completionCounts(userId, [setId]),
       this.collection.listTrackedSetIds(userId),
+      this.catalog.listSetRarities(setId),
     ]);
-    return { set, completion: completionOf(set, counts), tracked: tracked.includes(setId) };
+    return {
+      set,
+      completion: completionOf(set, counts),
+      tracked: tracked.includes(setId),
+      rarities,
+    };
   }
 
   async setCards(
@@ -83,7 +90,7 @@ export class CollectionService {
           ? a.card.name.localeCompare(b.card.name) ||
             a.printing.setCode.localeCompare(b.printing.setCode)
           : a.printing.setCode.localeCompare(b.printing.setCode, 'en', { numeric: true }) ||
-            a.printing.rarity.localeCompare(b.printing.rarity),
+            compareRarity(a.printing.rarity, b.printing.rarity),
       );
 
     return { items: entries, total: entries.length };

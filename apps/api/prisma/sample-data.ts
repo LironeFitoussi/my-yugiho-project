@@ -1,5 +1,3 @@
-import type { Rarity } from '../src/generated/prisma/client.js';
-
 /**
  * SAMPLE catalog for development and tests only.
  *
@@ -78,7 +76,7 @@ export const sampleCards: Array<[string, CardSeed]> = [
   spellTrap('17814387', 'Swords of Revealing Light', 'spell', 'Normal'),
 ];
 
-type PrintingSeed = { cardId: string; code: string; rarity: Rarity };
+type PrintingSeed = { cardId: string; code: string; rarity: string };
 
 export const sampleSets: Array<{
   id: string;

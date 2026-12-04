@@ -15,23 +15,17 @@ enum CardKind {
   monster
   spell
   trap
+  /// Speed Duel skill cards.
+  skill
+  token
 }
 
-enum Rarity {
-  common
-  rare
-  super_rare
-  ultra_rare
-  secret_rare
-  ultimate_rare
-  ghost_rare
-  starlight_rare
-}
-
+/// Recorded by the owner on an inventory lot; the catalog source does not provide it.
 enum Edition {
   first
   unlimited
   limited
+  unknown
 }
 
 enum Language {
@@ -75,6 +69,8 @@ model Card {
   level           Int?
   atk             Int?
   def             Int?
+  linkRating      Int?       @map("link_rating")
+  pendulumScale   Int?       @map("pendulum_scale")
   text            String
   /// Where this record came from, e.g. "ygoprodeck" or "sample".
   source          String
@@ -86,41 +82,77 @@ model Card {
 }
 
 model CardSet {
-  /// URL slug, e.g. "lob".
-  id           String       @id
-  code         String       @unique
-  name         String
-  releaseDate  DateTime?    @map("release_date") @db.Date
-  boxArtKey    String?      @map("box_art_key")
+  /// URL slug derived from the set name, e.g. "legend-of-blue-eyes-white-dragon".
+  id                String       @id
+  /// Set code prefix, e.g. "LOB". Not unique: several products share a prefix.
+  code              String
+  name              String
+  /// The set's name at the source; the key that re-imports match on.
+  sourceName        String       @unique @map("source_name")
+  releaseDate       DateTime?    @map("release_date") @db.Date
+  boxArtKey         String?      @map("box_art_key")
+  /// Number of printings (distinct set codes) the source says the set has, when known.
+  expectedPrintings Int?         @map("expected_printings")
   /// True only when the complete set list has been imported. A partial list must be labelled.
-  listComplete Boolean      @default(false) @map("list_complete")
-  source       String
-  printings    Printing[]
-  trackedBy    TrackedSet[]
+  listComplete      Boolean      @default(false) @map("list_complete")
+  source            String
+  printings         Printing[]
+  trackedBy         TrackedSet[]
 
+  @@index([code])
   @@map("card_sets")
 }
 
-/// One exact physical variant: set + set code + rarity + edition + language.
+/// One exact catalog variant: set + set code + rarity + language. Edition is not part of it
+/// (the source does not provide it); the owner records it on the inventory lot.
 model Printing {
   /// Deterministic slug, so re-imports are idempotent and URLs stay stable.
-  id        String         @id
-  cardId    String         @map("card_id") @db.Uuid
-  setId     String         @map("set_id")
-  setCode   String         @map("set_code")
-  rarity    Rarity
-  edition   Edition?
-  language  Language
-  thumbKey  String?        @map("thumb_key")
-  fullKey   String?        @map("full_key")
-  card      Card           @relation(fields: [cardId], references: [id])
-  set       CardSet        @relation(fields: [setId], references: [id])
-  lots      InventoryLot[]
+  id       String         @id
+  cardId   String         @map("card_id") @db.Uuid
+  setId    String         @map("set_id")
+  setCode  String         @map("set_code")
+  /// Rarity slug, e.g. "ultra_rare" (see RARITIES in @ygo/shared). Text, not an enum, so a
+  /// rarity the app does not know yet is kept rather than guessed.
+  rarity   String
+  language Language
+  thumbKey String?        @map("thumb_key")
+  fullKey  String?        @map("full_key")
+  card     Card           @relation(fields: [cardId], references: [id])
+  set      CardSet        @relation(fields: [setId], references: [id])
+  lots     InventoryLot[]
 
-  @@unique([setId, setCode, rarity, edition, language])
+  @@unique([setId, setCode, rarity, language])
   @@index([setId])
   @@index([cardId])
   @@map("printings")
+}
+
+enum SyncStatus {
+  running
+  succeeded
+  skipped
+  failed
+}
+
+/// One catalog import run: what was fetched, what changed and what could not be imported.
+/// Written by the migration owner only; app_user has no access.
+model CatalogSyncRun {
+  id            String     @id @default(uuid()) @db.Uuid
+  source        String
+  /// Database version reported by the source, used to skip unchanged syncs.
+  sourceVersion String?    @map("source_version")
+  /// Null for a full sync, else the source name of the one set refreshed.
+  scope         String?
+  dryRun        Boolean    @default(false) @map("dry_run")
+  status        SyncStatus
+  startedAt     DateTime   @default(now()) @map("started_at")
+  finishedAt    DateTime?  @map("finished_at")
+  /// Counts plus skipped or unmapped records, for review.
+  report        Json?
+  error         String?
+
+  @@index([source, startedAt])
+  @@map("catalog_sync_runs")
 }
 
 // ---------- Private, per user (user_id = Supabase auth uid) ----------
@@ -146,18 +178,20 @@ model TrackedSet {
   @@map("tracked_sets")
 }
 
-/// A stack of identical copies: same printing and condition. Quantity is always above zero.
+/// A stack of identical copies: same printing, edition and condition. Quantity is always above
+/// zero.
 model InventoryLot {
   id         String    @id @default(uuid()) @db.Uuid
   userId     String    @map("user_id") @db.Uuid
   printingId String    @map("printing_id")
+  edition    Edition   @default(unknown)
   condition  Condition
   quantity   Int
   createdAt  DateTime  @default(now()) @map("created_at")
   updatedAt  DateTime  @updatedAt @map("updated_at")
   printing   Printing  @relation(fields: [printingId], references: [id])
 
-  @@unique([userId, printingId, condition])
+  @@unique([userId, printingId, edition, condition])
   @@index([userId, printingId])
   @@map("inventory_lots")
 }

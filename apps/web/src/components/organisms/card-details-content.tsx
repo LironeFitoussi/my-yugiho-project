@@ -1,15 +1,15 @@
 import { Link } from '@tanstack/react-router';
-import { CONDITION_LABELS, RARITY_LABELS, type CardDetail, type PriceInfo } from '@ygo/shared';
+import {
+  CONDITION_LABELS,
+  EDITION_LABELS,
+  rarityLabel,
+  type CardDetail,
+  type PriceInfo,
+} from '@ygo/shared';
 import { CardImage } from '@/components/atoms/card-image';
 import { RarityBadge } from '@/components/atoms/rarity-badge';
 import { SetCode } from '@/components/atoms/set-code';
 import { cn } from '@/lib/utils';
-
-const EDITION_LABELS = {
-  first: '1st Edition',
-  unlimited: 'Unlimited',
-  limited: 'Limited',
-} as const;
 
 function Stat({ label, value }: { label: string; value: string | number | null }) {
   if (value === null) return null;
@@ -72,11 +72,6 @@ export function CardDetailsContent({
           <div className="flex flex-wrap items-center gap-2">
             <SetCode code={printing.setCode} className="text-sm" />
             <RarityBadge rarity={printing.rarity} />
-            {printing.edition && (
-              <span className="text-xs text-muted-foreground">
-                {EDITION_LABELS[printing.edition]}
-              </span>
-            )}
             <span className="text-xs uppercase text-muted-foreground">{printing.language}</span>
           </div>
           <p className="text-sm text-muted-foreground">
@@ -90,6 +85,8 @@ export function CardDetailsContent({
             <Stat label="Attribute" value={card.attribute} />
             <Stat label="Type" value={card.race} />
             <Stat label="Level" value={card.level} />
+            <Stat label="Link" value={card.linkRating} />
+            <Stat label="Scale" value={card.pendulumScale} />
             <Stat label="ATK" value={card.atk} />
             <Stat label="DEF" value={card.def} />
           </dl>
@@ -113,12 +110,16 @@ export function CardDetailsContent({
           ) : variant === 'quick' ? (
             <p className="text-sm">
               {totalOwned} {totalOwned === 1 ? 'copy' : 'copies'} in{' '}
-              {inventory.length === 1 ? '1 condition' : `${inventory.length} conditions`}
+              {inventory.length === 1 ? '1 group' : `${inventory.length} groups`} (edition and
+              condition)
             </p>
           ) : (
             <table className="w-full max-w-md text-sm">
               <thead className="text-left text-muted-foreground">
                 <tr>
+                  <th scope="col" className="py-1 font-medium">
+                    Edition
+                  </th>
                   <th scope="col" className="py-1 font-medium">
                     Condition
                   </th>
@@ -130,6 +131,7 @@ export function CardDetailsContent({
               <tbody>
                 {inventory.map((lot) => (
                   <tr key={lot.id} className="border-t">
+                    <td className="py-1.5">{EDITION_LABELS[lot.edition]}</td>
                     <td className="py-1.5">{CONDITION_LABELS[lot.condition]}</td>
                     <td className="py-1.5 text-right tabular-nums">{lot.quantity}</td>
                   </tr>
@@ -153,7 +155,7 @@ export function CardDetailsContent({
                     className="inline-flex items-center gap-2 rounded-sm text-sm hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                   >
                     <SetCode code={alt.setCode} />
-                    <span>{RARITY_LABELS[alt.rarity]}</span>
+                    <span>{rarityLabel(alt.rarity)}</span>
                   </Link>
                 </li>
               ))}

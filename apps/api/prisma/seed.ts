@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 import { sampleCards, sampleLots, sampleSets } from './sample-data.js';
@@ -16,6 +17,10 @@ export function stableUuid(input: string): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
+/**
+ * Sample printing ids. They keep their original format (from when edition was part of a
+ * printing) so existing local databases and links stay valid; real imports use their own ids.
+ */
 export const printingId = (code: string, rarity: string) =>
   `${code}-${rarity}-unlimited-en`.toLowerCase();
 
@@ -36,6 +41,7 @@ export async function seed(db: PrismaClient, userIds: string[]): Promise<void> {
     const data = {
       code: set.code,
       name: set.name,
+      sourceName: set.name,
       releaseDate: new Date(Date.UTC(set.releaseYear, 0, 1)),
       listComplete: false,
       source: 'sample',
@@ -55,7 +61,6 @@ export async function seed(db: PrismaClient, userIds: string[]): Promise<void> {
         setId: set.id,
         setCode: p.code,
         rarity: p.rarity,
-        edition: 'unlimited' as const,
         language: 'en' as const,
       };
       await db.printing.upsert({ where: { id }, create: { id, ...data }, update: data });
@@ -72,16 +77,21 @@ export async function seed(db: PrismaClient, userIds: string[]): Promise<void> {
     }
     for (const [, code, rarity, condition, quantity] of sampleLots) {
       const printing = printingId(code, rarity);
+      const edition = 'unknown' as const;
       await db.inventoryLot.upsert({
-        where: { userId_printingId_condition: { userId, printingId: printing, condition } },
-        create: { userId, printingId: printing, condition, quantity },
+        where: {
+          userId_printingId_edition_condition: { userId, printingId: printing, edition, condition },
+        },
+        create: { userId, printingId: printing, edition, condition, quantity },
         update: { quantity },
       });
     }
   }
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+// pathToFileURL handles Windows paths (C:\...), where a hand-built file:// URL never matches.
+const isMain =
+  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const url = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
   if (!url) throw new Error('Set DIRECT_URL or DATABASE_URL');

@@ -138,7 +138,7 @@ export function SetPage() {
         <Skeleton className="h-8 w-full max-w-md" />
       )}
 
-      <CardFilters values={filters} onChange={updateFilters} />
+      <CardFilters values={filters} rarities={set.data?.rarities ?? []} onChange={updateFilters} />
 
       <div aria-busy={cards.isFetching} aria-live="polite" className="sr-only">
         {cards.data ? `${cards.data.total} cards shown` : ''}

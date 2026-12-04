@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { CardSet, Printing } from '@ygo/shared';
+import { compareRarity, type CardSet, type Printing, type Rarity } from '@ygo/shared';
 import { PrismaService } from '../database/prisma.service.js';
 import {
   CatalogRepository,
@@ -62,9 +62,20 @@ export class PrismaCatalogRepository extends CatalogRepository {
   async listPrintingsByCard(cardId: string): Promise<Printing[]> {
     const rows = await this.prisma.client.printing.findMany({
       where: { cardId },
-      orderBy: [{ setCode: 'asc' }, { rarity: 'asc' }],
+      orderBy: { setCode: 'asc' },
     });
-    return rows.map(toPrinting);
+    return rows
+      .map(toPrinting)
+      .sort((a, b) => a.setCode.localeCompare(b.setCode) || compareRarity(a.rarity, b.rarity));
+  }
+
+  async listSetRarities(setId: string): Promise<Rarity[]> {
+    const rows = await this.prisma.client.printing.findMany({
+      where: { setId },
+      distinct: ['rarity'],
+      select: { rarity: true },
+    });
+    return rows.map((r) => r.rarity).sort(compareRarity);
   }
 
   /** Distinct logical cards per set: the denominator of set completion. */

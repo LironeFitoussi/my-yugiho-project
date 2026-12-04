@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Card, CardSet, Printing } from './catalog.js';
+import { Card, CardSet, Edition, Printing, Rarity } from './catalog.js';
 
 /** Private, per-user data. */
 
@@ -25,12 +25,13 @@ export const CONDITION_LABELS: Record<Condition, string> = {
 };
 
 /**
- * An aggregated stack of identical copies: same exact printing (which includes the language)
- * and same condition. Two Near Mint copies and one Played copy are two lots.
+ * An aggregated stack of identical copies: same exact printing (which includes the language),
+ * same edition and same condition. Two Near Mint copies and one Played copy are two lots.
  */
 export const InventoryLot = z.object({
   id: z.string(),
   printingId: z.string(),
+  edition: Edition,
   condition: Condition,
   quantity: z.number().int().positive(),
 });
@@ -55,6 +56,8 @@ export const SetDetail = z.object({
   completion: Completion,
   /** Whether the signed-in user tracks this set. */
   tracked: z.boolean(),
+  /** Rarities present in the set, in display order (for the rarity filter). */
+  rarities: z.array(Rarity),
 });
 export type SetDetail = z.infer<typeof SetDetail>;
 
@@ -71,7 +74,7 @@ export type OwnershipFilter = z.infer<typeof OwnershipFilter>;
 
 export const SetCardsQuery = z.object({
   ownership: OwnershipFilter.default('all'),
-  rarity: z.string().optional(),
+  rarity: Rarity.optional(),
   q: z.string().trim().max(100).optional(),
   sort: z.enum(['code', 'name']).default('code'),
 });
@@ -110,6 +113,7 @@ export type SetLotQuantityResponse = z.infer<typeof SetLotQuantityResponse>;
 /** Body of PUT /me/inventory/lots. Sets the quantity; 0 removes the lot. Idempotent. */
 export const SetLotQuantityBody = z.object({
   printingId: z.string().min(1).max(200),
+  edition: Edition.default('unknown'),
   condition: Condition,
   quantity: z.number().int().min(0).max(9999),
 });

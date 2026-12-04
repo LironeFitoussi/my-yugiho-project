@@ -7,6 +7,7 @@ import { CollectionRepository } from './collection.repository.js';
 const toLot = (row: LotRow): InventoryLot => ({
   id: row.id,
   printingId: row.printingId,
+  edition: row.edition,
   condition: row.condition,
   quantity: row.quantity,
 });
@@ -49,7 +50,7 @@ export class PrismaCollectionRepository extends CollectionRepository {
     return this.prisma.withUser(userId, async (tx) => {
       const rows = await tx.inventoryLot.findMany({
         where: { userId, printingId: { in: printingIds } },
-        orderBy: [{ printingId: 'asc' }, { condition: 'asc' }],
+        orderBy: [{ printingId: 'asc' }, { edition: 'asc' }, { condition: 'asc' }],
       });
       return rows.map(toLot);
     });
@@ -57,16 +58,22 @@ export class PrismaCollectionRepository extends CollectionRepository {
 
   setLotQuantity(userId: string, body: SetLotQuantityBody): Promise<InventoryLot | null> {
     const key = {
-      userId_printingId_condition: {
+      userId_printingId_edition_condition: {
         userId,
         printingId: body.printingId,
+        edition: body.edition,
         condition: body.condition,
       },
     };
     return this.prisma.withUser(userId, async (tx) => {
       if (body.quantity === 0) {
         await tx.inventoryLot.deleteMany({
-          where: { userId, printingId: body.printingId, condition: body.condition },
+          where: {
+            userId,
+            printingId: body.printingId,
+            edition: body.edition,
+            condition: body.condition,
+          },
         });
         return null;
       }

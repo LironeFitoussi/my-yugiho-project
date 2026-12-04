@@ -142,6 +142,21 @@ describe('collection reads', () => {
     ]);
     const res = await http.get('/sets/lob/cards?ownership=bogus').set('Authorization', aliceAuth);
     expect(res.status).toBe(400);
+    await http
+      .get('/sets/lob/cards?rarity=Ultra%20Rare')
+      .set('Authorization', aliceAuth)
+      .expect(400);
+    expect((await get('?rarity=common')).every((e) => e.printing.rarity === 'common')).toBe(true);
+  });
+
+  it('lists the rarities present in a set, in display order', async () => {
+    const res = await http.get('/sets/mrd').set('Authorization', aliceAuth).expect(200);
+    expect(SetDetail.parse(res.body).rarities).toEqual([
+      'common',
+      'rare',
+      'ultra_rare',
+      'secret_rare',
+    ]);
   });
 
   it('returns card detail with the exact printing and an unknown price', async () => {
@@ -264,6 +279,47 @@ describe('collection writes', () => {
       ).body,
     );
     expect(removed.lot).toBeNull();
+  });
+
+  it('keeps editions of the same printing and condition in separate lots', async () => {
+    const erin = newUserId();
+    const auth = `Bearer ${await tokenFor(erin)}`;
+    const printingId = 'srl-061-super_rare-unlimited-en';
+    const put = (edition: string | undefined, quantity: number) =>
+      http
+        .put('/me/inventory/lots')
+        .set('Authorization', auth)
+        .send({ printingId, condition: 'near_mint', quantity, ...(edition ? { edition } : {}) })
+        .expect(200);
+
+    await put('first', 1);
+    await put('unlimited', 2);
+    // Without an edition the lot is recorded as "unknown", never guessed.
+    const unknown = SetLotQuantityResponse.parse((await put(undefined, 1)).body);
+    expect(unknown.lot?.edition).toBe('unknown');
+
+    const lots = async () =>
+      CardDetail.parse(
+        (await http.get(`/printings/${printingId}`).set('Authorization', auth).expect(200)).body,
+      ).inventory.map((l) => [l.edition, l.quantity]);
+    expect(await lots()).toEqual([
+      ['first', 1],
+      ['unlimited', 2],
+      ['unknown', 1],
+    ]);
+
+    // Removing one edition leaves the others.
+    await put('unlimited', 0);
+    expect(await lots()).toEqual([
+      ['first', 1],
+      ['unknown', 1],
+    ]);
+
+    await http
+      .put('/me/inventory/lots')
+      .set('Authorization', auth)
+      .send({ printingId, condition: 'near_mint', quantity: 1, edition: 'second' })
+      .expect(400);
   });
 
   it('validates lot bodies and unknown printings', async () => {

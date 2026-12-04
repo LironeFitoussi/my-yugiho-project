@@ -16,7 +16,11 @@ export const trackedSets: { items: TrackedSetSummary[]; total: number } = {
   total: 1,
 };
 
-export const setDetail: SetDetail = { ...trackedSets.items[0]!, tracked: true };
+export const setDetail: SetDetail = {
+  ...trackedSets.items[0]!,
+  tracked: true,
+  rarities: ['common'],
+};
 
 const entry = (code: string, name: string, owned: number): SetCardEntry => ({
   printing: {
@@ -25,7 +29,6 @@ const entry = (code: string, name: string, owned: number): SetCardEntry => ({
     setId: 'mrd',
     setCode: code,
     rarity: 'common',
-    edition: 'unlimited',
     language: 'en',
     image: { thumbUrl: null, fullUrl: null },
   },
@@ -39,6 +42,8 @@ const entry = (code: string, name: string, owned: number): SetCardEntry => ({
     level: 6,
     atk: 2500,
     def: 1200,
+    linkRating: null,
+    pendulumScale: null,
     text: 'Sample text.',
   },
   ownedQuantity: owned,
@@ -54,7 +59,15 @@ export const cardDetail: CardDetail = {
   printing: setCards.items[0]!.printing,
   set,
   alternatePrintings: [],
-  inventory: [{ id: 'lot-1', printingId: 'p-MRD-003', condition: 'near_mint', quantity: 1 }],
+  inventory: [
+    {
+      id: 'lot-1',
+      printingId: 'p-MRD-003',
+      edition: 'unknown',
+      condition: 'near_mint',
+      quantity: 1,
+    },
+  ],
   price: { status: 'unknown' },
 };
 

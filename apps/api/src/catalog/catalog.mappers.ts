@@ -16,6 +16,8 @@ export function toCard(row: CardRow): Card {
     level: row.level,
     atk: row.atk,
     def: row.def,
+    linkRating: row.linkRating,
+    pendulumScale: row.pendulumScale,
     text: row.text,
   };
 }
@@ -41,7 +43,6 @@ export function toPrinting(row: PrintingRow): Printing {
     setId: row.setId,
     setCode: row.setCode,
     rarity: row.rarity,
-    edition: row.edition,
     language: row.language,
     image: { thumbUrl: null, fullUrl: null },
   };

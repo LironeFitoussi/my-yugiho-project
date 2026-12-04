@@ -1,4 +1,4 @@
-import { RARITY_LABELS, type SetCardEntry } from '@ygo/shared';
+import { rarityLabel, type SetCardEntry } from '@ygo/shared';
 import { CardImage } from '@/components/atoms/card-image';
 import { QuantityBadge } from '@/components/atoms/quantity-badge';
 import { RarityBadge } from '@/components/atoms/rarity-badge';
@@ -19,7 +19,7 @@ export function CardTile({
     <button
       type="button"
       onClick={() => onOpen(printing.id)}
-      aria-label={`${card.name}, ${printing.setCode}, ${RARITY_LABELS[printing.rarity]}, ${
+      aria-label={`${card.name}, ${printing.setCode}, ${rarityLabel(printing.rarity)}, ${
         missing ? 'missing' : `owned ${ownedQuantity}`
       }`}
       className="group flex w-full min-w-0 flex-col gap-2 rounded-lg p-1.5 text-left outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"

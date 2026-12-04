@@ -1,4 +1,4 @@
-import type { Card, CardSet, Printing } from '@ygo/shared';
+import type { Card, CardSet, Printing, Rarity } from '@ygo/shared';
 
 export type PrintingWithCard = { printing: Printing; card: Card };
 export type PrintingDetail = PrintingWithCard & { set: CardSet };
@@ -11,4 +11,6 @@ export abstract class CatalogRepository {
   abstract listPrintingsBySet(setId: string): Promise<PrintingWithCard[]>;
   abstract getPrinting(printingId: string): Promise<PrintingDetail | null>;
   abstract listPrintingsByCard(cardId: string): Promise<Printing[]>;
+  /** Distinct rarities in a set, in display order. */
+  abstract listSetRarities(setId: string): Promise<Rarity[]>;
 }

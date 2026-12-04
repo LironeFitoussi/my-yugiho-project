@@ -12,7 +12,6 @@ import {
 import {
   CardDetail,
   listOf,
-  Rarity,
   SetCardEntry,
   SetCardsQuery,
   SetDetail,
@@ -85,7 +84,7 @@ export class CollectionController {
 
   @Get('sets/:setId/cards')
   @ApiQuery({ name: 'ownership', required: false, enum: ['all', 'owned', 'missing'] })
-  @ApiQuery({ name: 'rarity', required: false, enum: Rarity.options })
+  @ApiQuery({ name: 'rarity', required: false, description: 'Rarity slug, e.g. ultra_rare' })
   @ApiQuery({ name: 'q', required: false, description: 'Name or set code contains' })
   @ApiQuery({ name: 'sort', required: false, enum: ['code', 'name'] })
   @ApiOkResponse({ schema: openApiSchema(listOf(SetCardEntry)) })

@@ -1,4 +1,4 @@
-import { RARITY_LABELS, type SetCardEntry } from '@ygo/shared';
+import { rarityLabel, type SetCardEntry } from '@ygo/shared';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { useState } from 'react';
 import { CardImage } from '@/components/atoms/card-image';
@@ -36,7 +36,7 @@ export function BinderGrid({
               <button
                 type="button"
                 onClick={() => onOpen(entry.printing.id)}
-                aria-label={`${entry.card.name}, ${entry.printing.setCode}, ${RARITY_LABELS[entry.printing.rarity]}, owned ${entry.ownedQuantity}`}
+                aria-label={`${entry.card.name}, ${entry.printing.setCode}, ${rarityLabel(entry.printing.rarity)}, owned ${entry.ownedQuantity}`}
                 className="block w-full rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <CardImage src={entry.printing.image.thumbUrl} alt={entry.card.name} />

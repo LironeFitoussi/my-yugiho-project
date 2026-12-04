@@ -63,4 +63,13 @@ describe('row-level security', () => {
       }),
     ).rejects.toThrow(/permission denied/);
   });
+
+  it('gives app_user no access to catalog import runs', async () => {
+    await expect(
+      db.$transaction(async (tx) => {
+        await tx.$executeRaw`SET LOCAL ROLE app_user`;
+        await tx.$queryRaw`SELECT COUNT(*) FROM catalog_sync_runs`;
+      }),
+    ).rejects.toThrow(/permission denied/);
+  });
 });

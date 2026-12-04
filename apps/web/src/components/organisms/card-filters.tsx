@@ -1,4 +1,4 @@
-import { RARITY_LABELS, Rarity, type OwnershipFilter } from '@ygo/shared';
+import { rarityLabel, type OwnershipFilter, type Rarity } from '@ygo/shared';
 import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
@@ -13,11 +13,17 @@ export type CardFilterValues = {
 /** Filter bar for a set. The parent owns the values (kept in the URL). */
 export function CardFilters({
   values,
+  rarities,
   onChange,
 }: {
   values: CardFilterValues;
+  /** Rarities present in the set, in display order. */
+  rarities: Rarity[];
   onChange: (next: Partial<CardFilterValues>) => void;
 }) {
+  // Keep a rarity from the URL selectable even if the set does not (or no longer) has it.
+  const rarityOptions =
+    values.rarity && !rarities.includes(values.rarity) ? [...rarities, values.rarity] : rarities;
   // Local text so typing stays responsive; pushed to the URL after a short pause.
   const [text, setText] = useState(values.q ?? '');
   // When the URL changes from outside (Back, a shared link), adopt it during render.
@@ -63,9 +69,9 @@ export function CardFilters({
           }
         >
           <option value="">Any rarity</option>
-          {Rarity.options.map((r) => (
+          {rarityOptions.map((r) => (
             <option key={r} value={r}>
-              {RARITY_LABELS[r]}
+              {rarityLabel(r)}
             </option>
           ))}
         </NativeSelect>
