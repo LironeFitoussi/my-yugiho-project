@@ -21,6 +21,8 @@ export default async function setup(project: TestProject) {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
     env: { ...process.env, DIRECT_URL: url, DATABASE_URL: url },
     stdio: 'pipe',
+    // On Windows npx is npx.cmd, which execFile only finds through a shell. Arguments are fixed.
+    shell: process.platform === 'win32',
   });
 
   project.provide('databaseUrl', url);
