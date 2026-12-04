@@ -82,7 +82,11 @@ describe('job queue', () => {
     expect(first!.runAfter.getTime()).toBeGreaterThan(Date.now());
     expect(await worker.runOnce([t])).toBeNull(); // not due yet
 
-    await db.job.update({ where: { id: job.id }, data: { runAfter: new Date() } });
+    // Make it due (well in the past: the app clock may run ahead of the database clock).
+    await db.job.update({
+      where: { id: job.id },
+      data: { runAfter: new Date(Date.now() - 60_000) },
+    });
     const second = await worker.runOnce([t]);
     expect(second).toMatchObject({ status: 'failed', attempts: 2, pendingKey: null });
   });

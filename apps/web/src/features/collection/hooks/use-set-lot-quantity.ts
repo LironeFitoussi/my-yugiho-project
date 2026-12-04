@@ -18,6 +18,7 @@ export function useSetLotQuantity(printingId: string, setId: string) {
         queryKeys.me.printing(printingId),
         queryKeys.me.set(setId),
         queryKeys.me.trackedSets(),
+        queryKeys.me.valuation(),
         [...queryKeys.me.all, 'catalog'],
       ]) {
         void queryClient.invalidateQueries({ queryKey });

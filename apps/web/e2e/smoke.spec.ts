@@ -87,6 +87,18 @@ test.describe('signed in', () => {
     await expect(page.getByRole('heading', { name: 'Spell Ruler (sample)' })).toBeVisible();
   });
 
+  test('valuation never counts unpriced copies as zero', async ({ page }) => {
+    await page.goto('/valuation');
+    await expect(page.getByRole('heading', { name: 'Valuation' })).toBeVisible();
+    // The sample catalog has no prices: the value is unknown, not $0.00.
+    await expect(page.getByText('No price data').first()).toBeVisible();
+    await expect(page.locator('dl').getByText(/^0 of \d+$/)).toBeVisible();
+    await expect(page.getByText(/count as unknown, not as zero/)).toBeVisible();
+    await expect(page.getByText('$0.00')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Metal Raiders (sample)' }).click();
+    await expect(page).toHaveURL(/\/sets\/mrd$/);
+  });
+
   test('unknown routes show a not-found page', async ({ page }) => {
     await page.goto('/sets/mrd/cards/does-not-exist');
     await expect(page.getByText('Page not found')).toBeVisible();

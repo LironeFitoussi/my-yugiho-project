@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CardDetail } from '@ygo/shared';
+import { CardDetail, ValuationSummary } from '@ygo/shared';
 import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
 import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { YgoCardInfo, YgoSet, type YgoCard } from '../src/catalog/import/ygoprodeck.schemas.js';
@@ -58,9 +58,14 @@ afterAll(async () => {
 });
 
 describe('price sync', () => {
-  // The test database persists, so each test reasons about rows it adds, from a later clock.
-  let clock = Date.now() + 1000;
+  // The test database persists, so each test reasons about rows it adds, on a clock that
+  // starts after every observation earlier runs stored.
+  let clock = 0;
   const tick = () => new Date((clock += 60_000));
+  beforeAll(async () => {
+    const newest = await db.priceObservation.aggregate({ _max: { observedAt: true } });
+    clock = Math.max(Date.now(), newest._max.observedAt?.getTime() ?? 0) + 1000;
+  });
 
   it('stores printing prices in cents and confirms unchanged ones without new history', async () => {
     await syncPrices(db, withLob001Price('62.15'), tick());
@@ -117,5 +122,75 @@ describe('price sync', () => {
       (await http.get(`/printings/${UNPRICED}`).set('Authorization', auth).expect(200)).body,
     );
     expect(unpriced.price).toEqual({ status: 'unknown' });
+  });
+});
+
+describe('GET /me/valuation', () => {
+  it('values only priced copies and reports the rest as unpriced', async () => {
+    const owner = newUserId();
+    await db.inventoryLot.createMany({
+      data: [
+        {
+          userId: owner,
+          printingId: PRICED,
+          edition: 'first',
+          condition: 'near_mint',
+          quantity: 2,
+        },
+        { userId: owner, printingId: PRICED, edition: 'unknown', condition: 'played', quantity: 1 },
+        { userId: owner, printingId: UNPRICED, condition: 'near_mint', quantity: 1 },
+      ],
+    });
+    const latest = (await history()).at(-1)!;
+    const http = request(app.getHttpServer());
+    const res = await http
+      .get('/me/valuation')
+      .set('Authorization', `Bearer ${await tokenFor(owner)}`)
+      .expect(200);
+    const summary = ValuationSummary.parse(res.body);
+
+    expect(summary).toMatchObject({
+      currency: 'USD',
+      knownValueMinor: 3 * latest.amountMinor,
+      copies: { total: 4, priced: 3 },
+      printings: { total: 2, priced: 1 },
+      pricesAsOf: latest.confirmedAt.toISOString(),
+    });
+    expect(summary.topPrintings).toEqual([
+      expect.objectContaining({
+        printingId: PRICED,
+        cardName: 'Blue-Eyes White Dragon',
+        setCode: 'LOB-001',
+        quantity: 3,
+        unitPriceMinor: latest.amountMinor,
+        totalMinor: 3 * latest.amountMinor,
+        image: expect.objectContaining({ thumbUrl: '/images/cards/small/89631139.jpg' }),
+      }),
+    ]);
+    expect(summary.sets).toEqual([
+      {
+        setId: 'legend-of-blue-eyes-white-dragon',
+        setName: 'Legend of Blue Eyes White Dragon',
+        knownValueMinor: 3 * latest.amountMinor,
+        copies: 4,
+        pricedCopies: 3,
+      },
+    ]);
+  });
+
+  it('shows a new user an empty valuation, not someone else’s', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/me/valuation')
+      .set('Authorization', `Bearer ${await tokenFor(newUserId())}`)
+      .expect(200);
+    expect(ValuationSummary.parse(res.body)).toEqual({
+      currency: 'USD',
+      knownValueMinor: 0,
+      copies: { total: 0, priced: 0 },
+      printings: { total: 0, priced: 0 },
+      pricesAsOf: null,
+      topPrintings: [],
+      sets: [],
+    });
   });
 });

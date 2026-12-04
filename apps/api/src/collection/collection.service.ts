@@ -16,7 +16,10 @@ import {
   type SetDetail,
   type SetLotQuantityBody,
   type TrackedSetSummary,
+  type ValuationSummary,
+  type ValuedPrinting,
 } from '@ygo/shared';
+import { cardImage } from '../catalog/catalog.mappers.js';
 import { CatalogRepository } from '../catalog/catalog.repository.js';
 import { PricesService } from '../prices/prices.service.js';
 import { CollectionRepository } from './collection.repository.js';
@@ -124,6 +127,67 @@ export class CollectionService {
       total,
       page: query.page,
       pageSize: query.pageSize,
+    };
+  }
+
+  /**
+   * Known market value of the user's collection. Only copies whose exact printing has a USD
+   * price count; the others are reported as unpriced, never valued at 0.
+   */
+  async valuation(userId: string): Promise<ValuationSummary> {
+    const rows = await this.collection.ownedPrintingValues(userId);
+    const priced = rows.filter((r) => r.amountMinor !== null && r.currency === 'USD');
+
+    const valued: ValuedPrinting[] = priced
+      .map((r) => ({
+        printingId: r.printingId,
+        setId: r.setId,
+        setName: r.setName,
+        setCode: r.setCode,
+        rarity: r.rarity,
+        cardName: r.cardName,
+        image: cardImage(r.passcode),
+        quantity: r.quantity,
+        unitPriceMinor: r.amountMinor!,
+        totalMinor: r.amountMinor! * r.quantity,
+        priceDate: r.confirmedAt!.toISOString(),
+      }))
+      .sort((a, b) => b.totalMinor - a.totalMinor || a.cardName.localeCompare(b.cardName));
+
+    const sets = new Map<string, ValuationSummary['sets'][number]>();
+    for (const r of rows) {
+      const set = sets.get(r.setId) ?? {
+        setId: r.setId,
+        setName: r.setName,
+        knownValueMinor: 0,
+        copies: 0,
+        pricedCopies: 0,
+      };
+      set.copies += r.quantity;
+      if (r.amountMinor !== null && r.currency === 'USD') {
+        set.pricedCopies += r.quantity;
+        set.knownValueMinor += r.amountMinor * r.quantity;
+      }
+      sets.set(r.setId, set);
+    }
+
+    const newest = priced.reduce<Date | null>(
+      (max, r) => (max === null || r.confirmedAt! > max ? r.confirmedAt! : max),
+      null,
+    );
+    return {
+      currency: 'USD',
+      knownValueMinor: valued.reduce((sum, v) => sum + v.totalMinor, 0),
+      copies: {
+        total: rows.reduce((sum, r) => sum + r.quantity, 0),
+        priced: priced.reduce((sum, r) => sum + r.quantity, 0),
+      },
+      printings: { total: rows.length, priced: priced.length },
+      pricesAsOf: newest?.toISOString() ?? null,
+      topPrintings: valued.slice(0, 10),
+      sets: [...sets.values()].sort(
+        (a, b) => b.knownValueMinor - a.knownValueMinor || a.setName.localeCompare(b.setName),
+      ),
     };
   }
 

@@ -24,6 +24,7 @@ import {
   SetLotQuantityResponse,
   TrackedSetSummary,
   TrackSetBody,
+  ValuationSummary,
 } from '@ygo/shared';
 import type { z } from 'zod';
 import type { AuthenticatedUser } from '../auth/auth.guard.js';
@@ -102,6 +103,12 @@ export class CollectionController {
     @Query(new ZodValidationPipe(SetCardsQuery)) query: SetCardsQueryParams,
   ) {
     return this.service.setCards(user.id, setId, query);
+  }
+
+  @Get('me/valuation')
+  @ApiOkResponse({ schema: openApiSchema(ValuationSummary) })
+  valuation(@CurrentUser() user: AuthenticatedUser) {
+    return this.service.valuation(user.id);
   }
 
   @Get('catalog/sets')

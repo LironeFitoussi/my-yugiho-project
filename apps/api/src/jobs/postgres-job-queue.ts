@@ -1,45 +1,49 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import { Prisma } from '../generated/prisma/client.js';
 import { JobQueue, type EnqueueOptions, type JobRecord } from './job-queue.js';
 
+/**
+ * Jobs in Postgres. Every time the queue compares (due, stale, backoff) comes from the database
+ * clock, never the app's: app and database clocks drift apart (by 143 ms on a dev machine), and
+ * a job stamped by a clock that runs ahead would not be due yet when it is claimed.
+ */
 @Injectable()
 export class PostgresJobQueue extends JobQueue {
   constructor(private readonly prisma: PrismaService) {
     super();
   }
 
-  async enqueue(type: string, payload: object, options: EnqueueOptions = {}): Promise<JobRecord> {
+  async enqueue(
+    type: string,
+    payload: object,
+    options: EnqueueOptions = {},
+    retry = true,
+  ): Promise<JobRecord> {
     const db = this.prisma.client;
-    try {
-      return await db.job.create({
-        data: {
-          type,
-          payload: payload as Prisma.InputJsonValue,
-          pendingKey: options.pendingKey ?? null,
-          scheduleKey: options.scheduleKey ?? null,
-          requestedBy: options.requestedBy ?? null,
-          maxAttempts: options.maxAttempts ?? 3,
-          runAfter: options.runAfter ?? new Date(),
-        },
-      });
-    } catch (err) {
-      // A job with the same key exists: return it instead of queueing a duplicate.
-      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
-        const existing = await db.job.findFirst({
-          where: {
-            OR: [
-              ...(options.pendingKey ? [{ pendingKey: options.pendingKey }] : []),
-              ...(options.scheduleKey ? [{ scheduleKey: options.scheduleKey }] : []),
-            ],
-          },
-        });
-        if (existing) return existing;
-        // The pending job finished in between; try once more.
-        return this.enqueue(type, payload, options);
-      }
-      throw err;
-    }
+    const [created] = await db.$queryRaw<Array<{ id: string }>>`
+      INSERT INTO jobs (id, type, payload, pending_key, schedule_key, requested_by, max_attempts,
+                        run_after, updated_at)
+      VALUES (gen_random_uuid(), ${type}, ${JSON.stringify(payload)}::jsonb,
+              ${options.pendingKey ?? null}, ${options.scheduleKey ?? null},
+              ${options.requestedBy ?? null}::uuid, ${options.maxAttempts ?? 3},
+              COALESCE(${options.runAfter ?? null}::timestamp, now()), now())
+      ON CONFLICT DO NOTHING
+      RETURNING id`;
+    if (created) return db.job.findUniqueOrThrow({ where: { id: created.id } });
+
+    // A job with the same key exists: return it instead of queueing a duplicate.
+    const existing = await db.job.findFirst({
+      where: {
+        OR: [
+          ...(options.pendingKey ? [{ pendingKey: options.pendingKey }] : []),
+          ...(options.scheduleKey ? [{ scheduleKey: options.scheduleKey }] : []),
+        ],
+      },
+    });
+    if (existing) return existing;
+    // The pending job finished in between; try once more.
+    if (retry) return this.enqueue(type, payload, options, false);
+    throw new Error(`Could not enqueue job ${type}`);
   }
 
   get(id: string): Promise<JobRecord | null> {

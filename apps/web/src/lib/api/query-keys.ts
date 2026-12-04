@@ -13,6 +13,7 @@ export const queryKeys = {
     setCards: (setId: string, query: SetCardsQuery) =>
       [...queryKeys.me.set(setId), 'cards', query] as const,
     printing: (printingId: string) => [...queryKeys.me.all, 'printings', printingId] as const,
+    valuation: () => [...queryKeys.me.all, 'valuation'] as const,
     /** Catalog search results carry the user's owned quantities, so they are private. */
     catalogPrintings: (query: CatalogPrintingsQuery) =>
       [...queryKeys.me.all, 'catalog', 'printings', query] as const,

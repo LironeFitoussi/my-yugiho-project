@@ -9,6 +9,7 @@ import {
 import { CardImage } from '@/components/atoms/card-image';
 import { RarityBadge } from '@/components/atoms/rarity-badge';
 import { SetCode } from '@/components/atoms/set-code';
+import { formatDate, formatMoney } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 function Stat({ label, value }: { label: string; value: string | number | null }) {
@@ -25,16 +26,13 @@ function PriceWithProvenance({ price }: { price: PriceInfo }) {
   if (price.status === 'unknown') {
     return <p className="text-sm text-muted-foreground">No price data for this printing yet.</p>;
   }
-  const amount = new Intl.NumberFormat('en', {
-    style: 'currency',
-    currency: price.currency,
-  }).format(price.amountMinor / 100);
+  const amount = formatMoney(price.amountMinor, price.currency);
   return (
     <p className="text-sm">
       <span className="font-medium">{amount}</span>{' '}
       <span className="text-muted-foreground">
         ({price.precision === 'printing' ? 'this printing' : 'card-level estimate'}, {price.source},{' '}
-        {new Date(price.observedAt).toLocaleDateString()})
+        {formatDate(price.observedAt)})
       </span>
     </p>
   );

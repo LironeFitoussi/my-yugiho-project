@@ -102,23 +102,26 @@ export class JobWorker implements OnApplicationBootstrap, OnModuleDestroy {
       const message = err instanceof Error ? err.message : String(err);
       const final = !handler || job.attempts >= job.maxAttempts;
       this.log.warn(`Job ${job.type} ${job.id} attempt ${job.attempts} failed: ${message}`);
-      return db.job.update({
-        where: { id: job.id },
-        data: final
-          ? {
-              status: 'failed',
-              lastError: message,
-              lockedAt: null,
-              pendingKey: null,
-              finishedAt: new Date(),
-            }
-          : {
-              status: 'queued',
-              lastError: message,
-              lockedAt: null,
-              runAfter: new Date(Date.now() + BACKOFF_BASE_MS * 2 ** (job.attempts - 1)),
-            },
-      });
+      if (final) {
+        return db.job.update({
+          where: { id: job.id },
+          data: {
+            status: 'failed',
+            lastError: message,
+            lockedAt: null,
+            pendingKey: null,
+            finishedAt: new Date(),
+          },
+        });
+      }
+      // Back off on the database clock, the same clock that decides when the job is due.
+      const backoffMs = BACKOFF_BASE_MS * 2 ** (job.attempts - 1);
+      await db.$executeRaw`
+        UPDATE jobs SET status = 'queued', last_error = ${message}, locked_at = NULL,
+                        run_after = now() + ${`${backoffMs} milliseconds`}::interval,
+                        updated_at = now()
+        WHERE id = ${job.id}::uuid`;
+      return db.job.findUniqueOrThrow({ where: { id: job.id } });
     }
   }
 }
