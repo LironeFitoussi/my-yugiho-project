@@ -12,6 +12,6 @@ import { PrismaCatalogRepository } from './prisma-catalog.repository.js';
     { provide: CATALOG_SOURCE, useFactory: () => new YgoprodeckClient() },
     CatalogJobs,
   ],
-  exports: [CatalogRepository],
+  exports: [CatalogRepository, CATALOG_SOURCE],
 })
 export class CatalogModule {}

@@ -37,6 +37,7 @@ export default defineConfig({
         SUPABASE_JWT_SECRET: E2E_JWT_SECRET,
         // Never reach the real catalog source from e2e.
         CATALOG_DAILY_SYNC: 'off',
+        PRICE_DAILY_SYNC: 'off',
         WEB_ORIGIN: `http://localhost:${WEB_PORT}`,
       },
       reuseExistingServer: false,

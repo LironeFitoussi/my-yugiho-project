@@ -18,6 +18,7 @@ import {
   type TrackedSetSummary,
 } from '@ygo/shared';
 import { CatalogRepository } from '../catalog/catalog.repository.js';
+import { PricesService } from '../prices/prices.service.js';
 import { CollectionRepository } from './collection.repository.js';
 
 @Injectable()
@@ -25,6 +26,7 @@ export class CollectionService {
   constructor(
     private readonly catalog: CatalogRepository,
     private readonly collection: CollectionRepository,
+    private readonly prices: PricesService,
   ) {}
 
   async trackedSets(userId: string): Promise<ListResponse<TrackedSetSummary>> {
@@ -128,16 +130,16 @@ export class CollectionService {
   async cardDetail(userId: string, printingId: string): Promise<CardDetail> {
     const detail = await this.catalog.getPrinting(printingId);
     if (!detail) throw new NotFoundException('Printing not found');
-    const [siblings, inventory] = await Promise.all([
+    const [siblings, inventory, price] = await Promise.all([
       this.catalog.listPrintingsByCard(detail.card.id),
       this.collection.listLots(userId, [printingId]),
+      this.prices.printingPrice(printingId),
     ]);
     return {
       ...detail,
       alternatePrintings: siblings.filter((p) => p.id !== printingId),
       inventory,
-      // No price source is connected yet, so the honest answer is "unknown".
-      price: { status: 'unknown' },
+      price,
     };
   }
 

@@ -17,6 +17,8 @@ const Env = z
     JOB_WORKER: z.enum(['on', 'off']).default('on'),
     /** Queue a catalog sync once a day (it is skipped when the source has not changed). */
     CATALOG_DAILY_SYNC: z.enum(['on', 'off']).default('on'),
+    /** Queue a price sync once a day. */
+    PRICE_DAILY_SYNC: z.enum(['on', 'off']).default('on'),
   })
   .transform((env) => ({
     ...env,

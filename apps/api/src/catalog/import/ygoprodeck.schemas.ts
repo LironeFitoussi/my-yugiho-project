@@ -22,6 +22,8 @@ export const YgoCardSetEntry = z.looseObject({
   set_name: z.string().min(1),
   set_code: z.string().min(1),
   set_rarity: z.string(),
+  /** USD market price of this printing as a decimal string; "0" means unknown. */
+  set_price: z.string().nullish(),
 });
 export type YgoCardSetEntry = z.infer<typeof YgoCardSetEntry>;
 

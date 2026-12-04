@@ -80,6 +80,7 @@ export async function buildApp(
     IMAGE_DIR: join(tmpdir(), `ygo-test-images-${randomUUID()}`),
     JOB_WORKER: 'off',
     CATALOG_DAILY_SYNC: 'off',
+    PRICE_DAILY_SYNC: 'off',
   });
   const moduleRef = await Test.createTestingModule({ imports: [AppModule.forRoot(config)] })
     .overrideProvider(JWT_KEY_SOURCE)

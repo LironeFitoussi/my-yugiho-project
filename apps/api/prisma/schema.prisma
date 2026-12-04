@@ -114,18 +114,19 @@ model CardSet {
 /// (the source does not provide it); the owner records it on the inventory lot.
 model Printing {
   /// Deterministic slug, so re-imports are idempotent and URLs stay stable.
-  id       String         @id
-  cardId   String         @map("card_id") @db.Uuid
-  setId    String         @map("set_id")
-  setCode  String         @map("set_code")
+  id       String             @id
+  cardId   String             @map("card_id") @db.Uuid
+  setId    String             @map("set_id")
+  setCode  String             @map("set_code")
   /// Rarity slug, e.g. "ultra_rare" (see RARITIES in @ygo/shared). Text, not an enum, so a
   /// rarity the app does not know yet is kept rather than guessed.
   rarity   String
   language Language
-  thumbKey String?        @map("thumb_key")
-  fullKey  String?        @map("full_key")
-  card     Card           @relation(fields: [cardId], references: [id])
-  set      CardSet        @relation(fields: [setId], references: [id])
+  prices   PriceObservation[]
+  thumbKey String?            @map("thumb_key")
+  fullKey  String?            @map("full_key")
+  card     Card               @relation(fields: [cardId], references: [id])
+  set      CardSet            @relation(fields: [setId], references: [id])
   lots     InventoryLot[]
 
   @@unique([setId, setCode, rarity, language])
@@ -160,6 +161,29 @@ model CatalogSyncRun {
 
   @@index([source, startedAt])
   @@map("catalog_sync_runs")
+}
+
+/// A market price for one exact printing, as one source reported it. A new row is written only
+/// when the amount changes, so the rows form the price history; `confirmedAt` moves forward
+/// each time the source reports the same amount again. Prices are never deleted.
+model PriceObservation {
+  id          String   @id @default(uuid()) @db.Uuid
+  printingId  String   @map("printing_id")
+  /// e.g. "ygoprodeck". Card-level source prices are not stored: they do not describe a
+  /// specific printing.
+  source      String
+  /// ISO 4217, e.g. "USD".
+  currency    String
+  /// Integer minor units (cents).
+  amountMinor Int      @map("amount_minor")
+  /// When this amount was first seen.
+  observedAt  DateTime @map("observed_at")
+  /// The last time the source reported this same amount.
+  confirmedAt DateTime @map("confirmed_at")
+  printing    Printing @relation(fields: [printingId], references: [id])
+
+  @@index([printingId, source, observedAt])
+  @@map("price_observations")
 }
 
 enum JobStatus {

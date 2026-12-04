@@ -7,7 +7,7 @@ import { openApiSchema } from '../common/zod.js';
 import { JobQueue, type JobRecord } from './job-queue.js';
 
 /** Job types whose status carries no private data, so any signed-in user may follow them. */
-const SHARED_JOB_TYPES = new Set(['catalog.sync', 'catalog.refresh-set']);
+const SHARED_JOB_TYPES = new Set(['catalog.sync', 'catalog.refresh-set', 'prices.sync']);
 
 export function toJobInfo(job: JobRecord): JobInfo {
   return {
