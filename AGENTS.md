@@ -12,7 +12,7 @@ feature. Items it still marks as open must be decided with the user, not assumed
 
 - **Phase 1 (done):** monorepo, React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are placeholders.
 - **Phase 2 (done):** Postgres schema with Prisma 7, row-level security, Supabase Google sign-in, JWT verification in the API, track/untrack and lot quantity endpoints, profile preferences. The database holds a **sample** catalog from the seed.
-- **Next:** import the real catalog from YGOPRODeck (needs network access to db.ygoprodeck.com).
+- **Phase 3 (in progress): real catalog from YGOPRODeck** (decisions in PRD section 21). Done: schema (rarity slugs, edition on lots, sync runs) and the importer (`pnpm catalog:sync`). Next: drop the sample catalog from dev, then the catalog search API and page, then images.
 
 ## Stack
 
@@ -44,6 +44,7 @@ Anthropic API for scanning, MCP server.
 | Build                                    | `pnpm build`                                                          |
 | E2E (after `pnpm build`)                 | `pnpm test:e2e`                                                       |
 | OpenAPI JSON                             | `pnpm --filter @ygo/api openapi` → `apps/api/dist/openapi.json`       |
+| Import catalog from YGOPRODeck           | `pnpm catalog:sync` (`--dry-run`, `--force`, `--set "<set name>"`)    |
 
 Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build`, plus `pnpm test:e2e` for UI changes.
 
@@ -61,15 +62,16 @@ Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck &&
 ## Data model and isolation
 
 - Schema: `apps/api/prisma/schema.prisma`; SQL migrations in `apps/api/prisma/migrations` (the `rls` migration holds the policies). The generated client lives in `apps/api/src/generated` (git-ignored; `prisma generate` runs before build, typecheck and test).
-- **Catalog (global):** `cards` (logical card, never keyed by name), `card_sets` (`list_complete` is false until the full list is imported; the UI then labels it), `printings` (set + set code + rarity + edition + language, deterministic text id).
-- **Private (per user):** `profiles`, `tracked_sets`, `inventory_lots` (printing + condition, quantity > 0). `user_id` is the Supabase auth uid.
+- **Catalog (global):** `cards` (logical card, never keyed by name; `art_passcodes` holds every artwork id, used to match re-imports), `card_sets` (id is a slug of the name; codes are not unique; `list_complete` is true only when the imported set codes match the source's count, otherwise the UI labels the list partial), `printings` (set + set code + rarity slug + language, deterministic text id). Rarities are text slugs with a known-rarity table in `@ygo/shared`; anything else is stored as `unknown` and reported. `catalog_sync_runs` records every import (owner only).
+- **Private (per user):** `profiles`, `tracked_sets`, `inventory_lots` (printing + edition + condition, quantity > 0; edition `unknown` unless the owner says). `user_id` is the Supabase auth uid.
+- **Import:** `apps/api/src/catalog/import` — client (throttled, retried, Zod-validated), pure normalizer, writer (one transaction, diff-based upserts, never deletes). Tests use recorded responses in `apps/api/test/fixtures/ygoprodeck`, never the network.
 - Every private read or write goes through `PrismaService.withUser(userId, fn)`: one transaction with `SET LOCAL ROLE app_user` and `app.user_id` set, so RLS limits it to that user. Repositories also filter on `userId` explicitly. Never query private tables through `prisma.client` directly.
 - Auth: `AuthGuard` is global; mark public routes with `@Public()`. The user comes only from a verified Supabase JWT (JWKS, issuer `<SUPABASE_URL>/auth/v1`, audience `authenticated`).
 - Web: all app routes sit under the `_authed` layout route. `/login` and `/auth/callback` are public. Sign-out or a user change removes every `['me', …]` query.
 
 ## Tests and databases
 
-- API tests run against real Postgres: `TEST_DATABASE_URL`, or the local cluster from `scripts/dev-postgres.sh`. Setup applies migrations without dropping anything; tests isolate themselves with fresh random user ids. Tokens are signed by a local test key.
+- API tests run against real Postgres: `TEST_DATABASE_URL`, or the local cluster from `scripts/dev-postgres.sh` (Linux/WSL only; on Windows run Postgres in Docker and set `TEST_DATABASE_URL` in the shell, since tests do not read `.env`). Setup applies migrations without dropping anything; tests isolate themselves with fresh random user ids. Tokens are signed by a local test key.
 - E2E uses its own database (`E2E_DATABASE_URL`, default local `ygo_e2e`), ports 3101/4174, an API in legacy shared-secret JWT mode, and a web build with `VITE_E2E_AUTH=1`, which swaps in a localStorage auth client. That client is never part of a normal build.
 - Prisma blocks `migrate reset` and other destructive commands when run by an agent. Do not work around it; ask the user.
 
@@ -78,7 +80,7 @@ Before declaring work done: `pnpm format:check && pnpm lint && pnpm typecheck &&
 1. **Completion counts unique logical cards** against the full set list. Duplicates, extra rarities and cards outside the set never raise it.
 2. **Never fabricate data.** Unknown prices are `{ status: 'unknown' }` and are shown as missing, never as 0. Every known price carries source, currency, date and precision. No invented card text, set contents or history points.
 3. **Identity comes from the verified session**, never from a client-supplied user id. Every private query is scoped to that user. Public sharing is read-only and explicit.
-4. **Catalog is global, inventory is private.** Inventory is aggregated per printing + language + condition. Buying a sealed product never adds cards; only an explicit user confirmation does.
+4. **Catalog is global, inventory is private.** Inventory is aggregated per printing (which includes the language) + edition + condition. Buying a sealed product never adds cards; only an explicit user confirmation does.
 5. **Money** is stored in integer minor units with its original currency. Conversions need a dated rate. Box costs split across packs must sum back to the original price.
 6. Multi-record changes (pack opening, bulk confirm, import) are transactional and idempotent.
 7. AI and MCP writes require explicit user confirmation. Rule legality is checked deterministically, never by the model alone.

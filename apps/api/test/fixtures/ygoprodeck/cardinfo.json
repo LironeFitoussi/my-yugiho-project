@@ -1,0 +1,5056 @@
+{
+  "data": [
+    {
+      "id": 85639257,
+      "name": "Aqua Madoor",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A wizard of the waters that conjures a liquid wall to crush any enemies that oppose him.",
+      "race": "Spellcaster",
+      "atk": 1200,
+      "def": 2000,
+      "level": 4,
+      "attribute": "WATER",
+      "archetype": "Madoor",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-027",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E021",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN027",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 85639257
+        }
+      ]
+    },
+    {
+      "id": 53153481,
+      "name": "Armaill",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A strange warrior who manipulates three deadly blades with both hands and his tail.",
+      "race": "Warrior",
+      "atk": 700,
+      "def": 1300,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-079",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E062",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN079",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 53153481
+        }
+      ]
+    },
+    {
+      "id": 9076207,
+      "name": "Armed Ninja",
+      "typeline": ["Warrior", "Flip", "Effect"],
+      "type": "Flip Effect Monster",
+      "humanReadableCardType": "Flip Effect Monster",
+      "frameType": "effect",
+      "desc": "FLIP: Target 1 Spell Card on the field; destroy that target. (If the target is Set, reveal it, and destroy it if it is a Spell Card. Otherwise, return it to its original position.)",
+      "race": "Warrior",
+      "atk": 300,
+      "def": 300,
+      "level": 1,
+      "attribute": "EARTH",
+      "archetype": "Ninja",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-106",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E086",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN106",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 9076207
+        }
+      ]
+    },
+    {
+      "id": 17535588,
+      "name": "Armored Starfish",
+      "typeline": ["Aqua", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A bluish starfish with a solid hide capable of fending off attacks.",
+      "race": "Aqua",
+      "atk": 850,
+      "def": 1400,
+      "level": 4,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-116",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E094",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN116",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 17535588
+        }
+      ]
+    },
+    {
+      "id": 89091579,
+      "name": "Basic Insect",
+      "typeline": ["Insect", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Usually found traveling in swarms, this creature's ideal environment is the forest.",
+      "race": "Insect",
+      "atk": 500,
+      "def": 700,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-008",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E006",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN008",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 89091579
+        }
+      ]
+    },
+    {
+      "id": 46009906,
+      "name": "Beast Fangs",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "A Beast-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-041",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E032",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN041",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 46009906
+        }
+      ]
+    },
+    {
+      "id": 32452818,
+      "name": "Beaver Warrior",
+      "typeline": ["Beast-Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "What this creature lacks in size it makes up for in defense when battling in the prairie.",
+      "race": "Beast-Warrior",
+      "atk": 1200,
+      "def": 1500,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-064",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN064",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 32452818
+        }
+      ]
+    },
+    {
+      "id": 89631139,
+      "name": "Blue-Eyes White Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+      "race": "Dragon",
+      "atk": 3000,
+      "def": 2500,
+      "level": 8,
+      "attribute": "LIGHT",
+      "archetype": "Blue-Eyes",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-001",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E001",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN001",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 89631139
+        },
+        {
+          "id": 89631140
+        },
+        {
+          "id": 89631141
+        },
+        {
+          "id": 89631142
+        },
+        {
+          "id": 89631143
+        },
+        {
+          "id": 89631144
+        },
+        {
+          "id": 89631145
+        },
+        {
+          "id": 89631146
+        }
+      ]
+    },
+    {
+      "id": 91595718,
+      "name": "Book of Secret Arts",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "A Spellcaster-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+      "race": "Equip",
+      "archetype": "Book of",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-043",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E034",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN043",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 91595718
+        }
+      ]
+    },
+    {
+      "id": 91152256,
+      "name": "Celtic Guardian",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "An elf who learned to wield a sword, he baffles enemies with lightning-swift attacks.",
+      "race": "Warrior",
+      "atk": 1400,
+      "def": 1200,
+      "level": 4,
+      "attribute": "EARTH",
+      "archetype": "Celtic Guard",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-007",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E005",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN007",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 91152256
+        },
+        {
+          "id": 91152257
+        },
+        {
+          "id": 91152258
+        }
+      ]
+    },
+    {
+      "id": 37421579,
+      "name": "Charubin the Fire Knight",
+      "typeline": ["Pyro", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Monster Egg\" + \"Hinotama Soul\"",
+      "race": "Pyro",
+      "atk": 1100,
+      "def": 800,
+      "level": 3,
+      "attribute": "FIRE",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-015",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E011",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN015",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 37421579
+        }
+      ]
+    },
+    {
+      "id": 28279543,
+      "name": "Curse of Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A wicked dragon that taps into dark forces to execute a powerful attack.",
+      "race": "Dragon",
+      "atk": 2000,
+      "def": 1500,
+      "level": 5,
+      "attribute": "DARK",
+      "archetype": "Gaia The Fierce Knight",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-066",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E053",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN066",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 28279543
+        }
+      ]
+    },
+    {
+      "id": 4614116,
+      "name": "Dark Energy",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Increase the ATK and DEF of a Fiend-Type monster equipped with this card by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-088",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E068",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN088",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 4614116
+        }
+      ]
+    },
+    {
+      "id": 9159938,
+      "name": "Dark Gray",
+      "typeline": ["Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Entirely gray, this beast has rarely been seen by mortal eyes.",
+      "race": "Beast",
+      "atk": 800,
+      "def": 900,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-011",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E008",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN011",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 9159938
+        }
+      ]
+    },
+    {
+      "id": 53129443,
+      "name": "Dark Hole",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Destroy all monsters on the field.",
+      "race": "Normal",
+      "archetype": "Hole",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-052",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E041",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN052",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_goat": "Forbidden"
+      },
+      "card_images": [
+        {
+          "id": 53129443
+        }
+      ]
+    },
+    {
+      "id": 53375573,
+      "name": "Dark King of the Abyss",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "It's said that this King of the Netherworld once had the power to rule over the dark.",
+      "race": "Fiend",
+      "atk": 1200,
+      "def": 800,
+      "level": 3,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-020",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E016",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN020",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 53375573
+        }
+      ]
+    },
+    {
+      "id": 46986420,
+      "name": "Dark Magician",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "''The ultimate wizard in terms of attack and defense.''",
+      "race": "Spellcaster",
+      "atk": 2500,
+      "def": 2100,
+      "level": 7,
+      "attribute": "DARK",
+      "archetype": "Dark Magician",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-005",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E003",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN005",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 46986420
+        },
+        {
+          "id": 46986414
+        },
+        {
+          "id": 46986415
+        },
+        {
+          "id": 46986416
+        },
+        {
+          "id": 46986417
+        },
+        {
+          "id": 46986418
+        },
+        {
+          "id": 46986419
+        },
+        {
+          "id": 36996508
+        },
+        {
+          "id": 46986421
+        }
+      ]
+    },
+    {
+      "id": 17881964,
+      "name": "Darkfire Dragon",
+      "typeline": ["Dragon", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Firegrass\" + \"Petit Dragon\"",
+      "race": "Dragon",
+      "atk": 1500,
+      "def": 1250,
+      "level": 4,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-019",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E015",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN019",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 17881964
+        }
+      ]
+    },
+    {
+      "id": 43500484,
+      "name": "Darkworld Thorns",
+      "typeline": ["Plant", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A thorny plant found in the darklands that wraps itself around any unwary traveler.",
+      "race": "Plant",
+      "atk": 1200,
+      "def": 900,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-114",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E092",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN114",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 43500484
+        }
+      ]
+    },
+    {
+      "id": 40826495,
+      "name": "Dissolverock",
+      "typeline": ["Rock", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A monster born in the lava pits, it generates intense heat that can melt away its enemies.",
+      "race": "Rock",
+      "atk": 900,
+      "def": 1000,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-031",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E025",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN031",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 40826495
+        }
+      ]
+    },
+    {
+      "id": 50045299,
+      "name": "Dragon Capture Jar",
+      "type": "Trap Card",
+      "humanReadableCardType": "Continuous Trap",
+      "frameType": "trap",
+      "desc": "Change all face-up Dragon-Type monsters on the field to Defense Position, also they cannot change their battle positions.",
+      "race": "Continuous",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-045",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E035",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN045",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 50045299
+        }
+      ]
+    },
+    {
+      "id": 1435851,
+      "name": "Dragon Treasure",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "A Dragon-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-092",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E072",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN092",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 1435851
+        }
+      ]
+    },
+    {
+      "id": 70681994,
+      "name": "Dragoness the Wicked Knight",
+      "typeline": ["Warrior", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Armaill\" + \"One-Eyed Shield Dragon\"",
+      "race": "Warrior",
+      "atk": 1200,
+      "def": 900,
+      "level": 3,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-086",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN086",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 70681994
+        }
+      ]
+    },
+    {
+      "id": 16353197,
+      "name": "Drooling Lizard",
+      "typeline": ["Reptile", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A blood-sucking snake in human form that attacks any living being that passes nearby.",
+      "race": "Reptile",
+      "atk": 900,
+      "def": 800,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-115",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E093",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN115",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 16353197
+        }
+      ]
+    },
+    {
+      "id": 37820550,
+      "name": "Electro-Whip",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Increase the ATK and DEF of a Thunder-Type monster equipped with this card by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-093",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E073",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN093",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN093",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 37820550
+        }
+      ]
+    },
+    {
+      "id": 75376965,
+      "name": "Enchanting Mermaid",
+      "typeline": ["Fish", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A beautiful mermaid that lures voyagers to a watery grave.",
+      "race": "Fish",
+      "atk": 1200,
+      "def": 900,
+      "level": 3,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-084",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E066",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN084",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 75376965
+        }
+      ]
+    },
+    {
+      "id": 33396948,
+      "name": "Exodia the Forbidden One",
+      "typeline": ["Spellcaster", "Effect"],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "If you have \"Right Leg of the Forbidden One\", \"Left Leg of the Forbidden One\", \"Right Arm of the Forbidden One\" and \"Left Arm of the Forbidden One\" in addition to this card in your hand, you win the Duel.",
+      "race": "Spellcaster",
+      "atk": 1000,
+      "def": 1000,
+      "level": 3,
+      "attribute": "DARK",
+      "archetype": "Exodia",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-124",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E101",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN124",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 33396948
+        }
+      ]
+    },
+    {
+      "id": 2863439,
+      "name": "Fiend Reflection #2",
+      "typeline": ["Winged Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A bird-beast that summons reinforcements with a hand mirror.",
+      "race": "Winged Beast",
+      "atk": 1100,
+      "def": 1400,
+      "level": 4,
+      "attribute": "LIGHT",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-021",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E017",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN021",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 2863439
+        }
+      ]
+    },
+    {
+      "id": 73134082,
+      "name": "Final Flame",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Inflict 600 points of damage to your opponent's Life Points.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-100",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E080",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN100",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 73134082
+        },
+        {
+          "id": 73134081
+        }
+      ]
+    },
+    {
+      "id": 53293545,
+      "name": "Firegrass",
+      "typeline": ["Plant", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A fire-breathing plant found growing near volcanoes.",
+      "race": "Plant",
+      "atk": 700,
+      "def": 600,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-018",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E014",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN018",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 53293545
+        }
+      ]
+    },
+    {
+      "id": 71407486,
+      "name": "Fireyarou",
+      "typeline": ["Pyro", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A malevolent creature wrapped in flames that attacks enemies with intense fire.",
+      "race": "Pyro",
+      "atk": 1300,
+      "def": 1000,
+      "level": 4,
+      "attribute": "FIRE",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-085",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E067",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN085",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 71407486
+        }
+      ]
+    },
+    {
+      "id": 66788016,
+      "name": "Fissure",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-057",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E045",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN057",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 66788016
+        }
+      ]
+    },
+    {
+      "id": 58528964,
+      "name": "Flame Ghost",
+      "typeline": ["Zombie", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Skull Servant\" + \"Dissolverock\"",
+      "race": "Zombie",
+      "atk": 1000,
+      "def": 800,
+      "level": 3,
+      "attribute": "DARK",
+      "archetype": "Skull Servant",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-029",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E023",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN029",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 58528964
+        }
+      ]
+    },
+    {
+      "id": 34460851,
+      "name": "Flame Manipulator",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This Spellcaster attacks enemies with fire-related spells such as \"Sea of Flames\" and \"Wall of Fire\".",
+      "race": "Spellcaster",
+      "atk": 900,
+      "def": 1000,
+      "level": 3,
+      "attribute": "FIRE",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-016",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E012",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN016",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 34460851
+        }
+      ]
+    },
+    {
+      "id": 45231178,
+      "name": "Flame Swordsman",
+      "typeline": ["Warrior", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\"",
+      "race": "Warrior",
+      "atk": 1800,
+      "def": 1600,
+      "level": 5,
+      "attribute": "FIRE",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-003",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN003",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 45231178
+        },
+        {
+          "id": 45231177
+        }
+      ]
+    },
+    {
+      "id": 95952802,
+      "name": "Flower Wolf",
+      "typeline": ["Beast", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Silver Fang\" + \"Darkworld Thorns\"",
+      "race": "Beast",
+      "atk": 1800,
+      "def": 1400,
+      "level": 5,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-107",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E087",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN107",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 95952802
+        }
+      ]
+    },
+    {
+      "id": 98252586,
+      "name": "Follow Wind",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Increase the ATK and DEF of a Winged Beast-Type monster equipped with this card by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-098",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E078",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN098",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN098",
+          "set_rarity": "Super Short Print",
+          "set_rarity_code": "(SSP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 98252586
+        }
+      ]
+    },
+    {
+      "id": 87430998,
+      "name": "Forest",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Insect, Beast, Plant, and Beast-Warrior monsters on the field gain 200 ATK/DEF.",
+      "race": "Field",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-046",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E036",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN046",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 87430998
+        }
+      ]
+    },
+    {
+      "id": 98818516,
+      "name": "Frenzied Panda",
+      "typeline": ["Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A savage beast that carries a big bamboo stick for beating down its enemies.",
+      "race": "Beast",
+      "atk": 1200,
+      "def": 1000,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-081",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN081",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 98818516
+        }
+      ]
+    },
+    {
+      "id": 1641882,
+      "name": "Fusionist",
+      "typeline": ["Beast", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Petit Angel\" + \"Mystical Sheep #2\"",
+      "race": "Beast",
+      "atk": 900,
+      "def": 700,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-022",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN022",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 1641882
+        }
+      ]
+    },
+    {
+      "id": 66889139,
+      "name": "Gaia the Dragon Champion",
+      "typeline": ["Dragon", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Gaia The Fierce Knight\" + \"Curse of Dragon\"",
+      "race": "Dragon",
+      "atk": 2600,
+      "def": 2100,
+      "level": 7,
+      "attribute": "WIND",
+      "archetype": "Gaia The Fierce Knight",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-125",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E102",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN125",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 66889139
+        }
+      ]
+    },
+    {
+      "id": 6368038,
+      "name": "Gaia The Fierce Knight",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "''A knight whose horse travels faster than the wind. His battle-charge is a force to be reckoned with.''",
+      "race": "Warrior",
+      "atk": 2300,
+      "def": 2100,
+      "level": 7,
+      "attribute": "EARTH",
+      "archetype": "Gaia The Fierce Knight",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-006",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E004",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN006",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 6368038
+        },
+        {
+          "id": 6368039
+        }
+      ]
+    },
+    {
+      "id": 13039848,
+      "name": "Giant Soldier of Stone",
+      "typeline": ["Rock", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A giant warrior made of stone. A punch from this creature has earth-shaking results.",
+      "race": "Rock",
+      "atk": 1300,
+      "def": 2000,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-068",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E054",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN068",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 13039848
+        }
+      ]
+    },
+    {
+      "id": 11868825,
+      "name": "Goblin's Secret Remedy",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Increase your Life Points by 600 points.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-099",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E079",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN099",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 11868825
+        }
+      ]
+    },
+    {
+      "id": 82542267,
+      "name": "Gravedigger Ghoul",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Select up to 2 Monster Card(s) from your opponent's Graveyard. Remove the selected card(s) from play.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-065",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E052",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN065",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 82542267
+        }
+      ]
+    },
+    {
+      "id": 22910685,
+      "name": "Green Phantom King",
+      "typeline": ["Plant", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This youthful king of the forests lives in a green world, abundant with trees and wildlife.",
+      "race": "Plant",
+      "atk": 500,
+      "def": 1600,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-034",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E028",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN034",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 22910685
+        }
+      ]
+    },
+    {
+      "id": 7089711,
+      "name": "Hane-Hane",
+      "typeline": ["Beast", "Flip", "Effect"],
+      "type": "Flip Effect Monster",
+      "humanReadableCardType": "Flip Effect Monster",
+      "frameType": "effect",
+      "desc": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+      "race": "Beast",
+      "atk": 450,
+      "def": 500,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-110",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN110",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 7089711
+        }
+      ]
+    },
+    {
+      "id": 20060230,
+      "name": "Hard Armor",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A living suit of armor that attacks enemies with a bone-jarring tackle.",
+      "race": "Warrior",
+      "atk": 300,
+      "def": 1200,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-074",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E059",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN074",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 20060230
+        }
+      ]
+    },
+    {
+      "id": 46130346,
+      "name": "Hinotama",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Inflict 500 damage to your opponent.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-056",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN056",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 46130346
+        }
+      ]
+    },
+    {
+      "id": 96851799,
+      "name": "Hinotama Soul",
+      "typeline": ["Pyro", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "An intensely hot flame creature that rams anything standing in its way.",
+      "race": "Pyro",
+      "atk": 600,
+      "def": 500,
+      "level": 2,
+      "attribute": "FIRE",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-026",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E020",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN026",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 96851799
+        }
+      ]
+    },
+    {
+      "id": 76184692,
+      "name": "Hitotsu-Me Giant",
+      "typeline": ["Beast-Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A one-eyed behemoth with thick, powerful arms made for delivering punishing blows.",
+      "race": "Beast-Warrior",
+      "atk": 1200,
+      "def": 1000,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-002",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN002",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 76184692
+        }
+      ]
+    },
+    {
+      "id": 15401633,
+      "name": "Kagemusha of the Blue Flame",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Serving as a double for the Ruler of the Blue Flame, he's a master swordsman that wields a fine blade.",
+      "race": "Warrior",
+      "atk": 800,
+      "def": 400,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-028",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E022",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN028",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 15401633
+        }
+      ]
+    },
+    {
+      "id": 54541900,
+      "name": "Karbonala Warrior",
+      "typeline": ["Warrior", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"M-Warrior #1\" + \"M-Warrior #2\"",
+      "race": "Warrior",
+      "atk": 1500,
+      "def": 1200,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-067",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN067",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 54541900
+        }
+      ]
+    },
+    {
+      "id": 84686841,
+      "name": "King Fog",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A fiend that dwells in a blinding curtain of smoke.",
+      "race": "Fiend",
+      "atk": 1000,
+      "def": 900,
+      "level": 3,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-036",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E030",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN036",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 84686841
+        }
+      ]
+    },
+    {
+      "id": 56283725,
+      "name": "Kumootoko",
+      "typeline": ["Insect", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A massive, intelligent spider that traps enemies with webbing.",
+      "race": "Insect",
+      "atk": 700,
+      "def": 1400,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-082",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E064",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN082",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 56283725
+        }
+      ]
+    },
+    {
+      "id": 85705804,
+      "name": "Kurama",
+      "typeline": ["Winged Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A vicious bird that attacks from the skies with its whip-like tail.",
+      "race": "Winged Beast",
+      "atk": 800,
+      "def": 800,
+      "level": 3,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-039",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN039",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 85705804
+        }
+      ]
+    },
+    {
+      "id": 94675535,
+      "name": "Larvas",
+      "typeline": ["Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A fast-moving, bird-like creature that strangles opposing monsters with its long, thin arms.",
+      "race": "Beast",
+      "atk": 800,
+      "def": 1000,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-073",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN073",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 94675535
+        }
+      ]
+    },
+    {
+      "id": 77007920,
+      "name": "Laser Cannon Armor",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to an Insect monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-089",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E069",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN089",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 77007920
+        }
+      ]
+    },
+    {
+      "id": 7902349,
+      "name": "Left Arm of the Forbidden One",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A forbidden left arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+      "race": "Spellcaster",
+      "atk": 200,
+      "def": 300,
+      "level": 1,
+      "attribute": "DARK",
+      "archetype": "Exodia",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-123",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E100",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN123",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 7902349
+        }
+      ]
+    },
+    {
+      "id": 44519536,
+      "name": "Left Leg of the Forbidden One",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A forbidden left leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+      "race": "Spellcaster",
+      "atk": 200,
+      "def": 300,
+      "level": 1,
+      "attribute": "DARK",
+      "archetype": "Exodia",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-121",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E098",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN121",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 44519536
+        }
+      ]
+    },
+    {
+      "id": 61854111,
+      "name": "Legendary Sword",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to a Warrior monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-040",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E031",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN040",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 61854111
+        }
+      ]
+    },
+    {
+      "id": 55444629,
+      "name": "Lesser Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A minor dragon incapable of breathing fire.",
+      "race": "Dragon",
+      "atk": 1200,
+      "def": 1000,
+      "level": 4,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-113",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E091",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN113",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 55444629
+        }
+      ]
+    },
+    {
+      "id": 56342351,
+      "name": "M-Warrior #1",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Specializing in combination attacks, this warrior uses magnetism to block an enemy's escape.",
+      "race": "Warrior",
+      "atk": 1000,
+      "def": 500,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-076",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN076",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 56342351
+        }
+      ]
+    },
+    {
+      "id": 92731455,
+      "name": "M-Warrior #2",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Specializing in combination attacks, this warrior is equipped with a tough, magnetically coated armor.",
+      "race": "Warrior",
+      "atk": 500,
+      "def": 1000,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-077",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN077",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 92731455
+        }
+      ]
+    },
+    {
+      "id": 25769732,
+      "name": "Machine Conversion Factory",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to a Machine monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-096",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E076",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN096",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 25769732
+        }
+      ]
+    },
+    {
+      "id": 40374923,
+      "name": "Mammoth Graveyard",
+      "typeline": ["Dinosaur", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A mammoth that protects the graves of its pack and is absolutely merciless when facing grave-robbers.",
+      "race": "Dinosaur",
+      "atk": 1200,
+      "def": 800,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-009",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN009",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 40374923
+        }
+      ]
+    },
+    {
+      "id": 93553943,
+      "name": "Man Eater",
+      "typeline": ["Plant", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Man-eating plant with poison feelers for attacking enemies.",
+      "race": "Plant",
+      "atk": 800,
+      "def": 600,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-075",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E060",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN075",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 93553943
+        }
+      ]
+    },
+    {
+      "id": 54652250,
+      "name": "Man-Eater Bug",
+      "typeline": ["Insect", "Flip", "Effect"],
+      "type": "Flip Effect Monster",
+      "humanReadableCardType": "Flip Effect Monster",
+      "frameType": "effect",
+      "desc": "FLIP: Target 1 monster on the field; destroy it.",
+      "race": "Insect",
+      "atk": 450,
+      "def": 600,
+      "level": 2,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-108",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E088",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN108",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 54652250
+        }
+      ]
+    },
+    {
+      "id": 44287299,
+      "name": "Masaki the Legendary Swordsman",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Legendary swordmaster Masaki is a veteran of over 100 battles.",
+      "race": "Warrior",
+      "atk": 1100,
+      "def": 1100,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-038",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN038",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 44287299
+        }
+      ]
+    },
+    {
+      "id": 76211194,
+      "name": "Meda Bat",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "An eyeball fiend created by a servant of the wicked, it uses \"Dark Blasts\" to blow away its enemies.",
+      "race": "Fiend",
+      "atk": 800,
+      "def": 400,
+      "level": 2,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-083",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E065",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN083",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 76211194
+        }
+      ]
+    },
+    {
+      "id": 9293977,
+      "name": "Metal Dragon",
+      "typeline": ["Machine", "Fusion"],
+      "type": "Fusion Monster",
+      "humanReadableCardType": "Fusion Monster",
+      "frameType": "fusion",
+      "desc": "\"Steel Ogre Grotto #1\" + \"Lesser Dragon\"",
+      "race": "Machine",
+      "atk": 1850,
+      "def": 1700,
+      "level": 6,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-102",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E082",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN102",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 9293977
+        }
+      ]
+    },
+    {
+      "id": 33178416,
+      "name": "Misairuzame",
+      "typeline": ["Fish", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A missile-launching fish protected by deadly spikes.",
+      "race": "Fish",
+      "atk": 1400,
+      "def": 1600,
+      "level": 5,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-111",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E089",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN111",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 33178416
+        }
+      ]
+    },
+    {
+      "id": 36121917,
+      "name": "Monster Egg",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A warrior hidden within an egg that attacks enemies by flinging eggshells.",
+      "race": "Warrior",
+      "atk": 600,
+      "def": 900,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-017",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E013",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN017",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 36121917
+        }
+      ]
+    },
+    {
+      "id": 83764719,
+      "name": "Monster Reborn",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Target 1 monster in either GY; Special Summon it.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-118",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E096",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN118",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Forbidden"
+      },
+      "card_images": [
+        {
+          "id": 83764719
+        },
+        {
+          "id": 83764718
+        }
+      ]
+    },
+    {
+      "id": 50913601,
+      "name": "Mountain",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Dragon, Winged Beast, and Thunder monsters on the field gain 200 ATK/DEF.",
+      "race": "Field",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-048",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN048",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 50913601
+        }
+      ]
+    },
+    {
+      "id": 15025844,
+      "name": "Mystical Elf",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A delicate elf that lacks offense, but has a terrific defense backed by mystical power.",
+      "race": "Spellcaster",
+      "atk": 800,
+      "def": 2000,
+      "level": 4,
+      "attribute": "LIGHT",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-062",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E050",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN062",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 15025844
+        }
+      ]
+    },
+    {
+      "id": 36607978,
+      "name": "Mystical Moon",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to a Beast-Warrior-Type monster. It gains 300 ATK and DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-094",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E074",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN094",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 36607978
+        }
+      ]
+    },
+    {
+      "id": 83464209,
+      "name": "Mystical Sheep #2",
+      "typeline": ["Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A monstrous sheep with a long tail for hypnotizing enemies.",
+      "race": "Beast",
+      "atk": 800,
+      "def": 1000,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-037",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN037",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 83464209
+        }
+      ]
+    },
+    {
+      "id": 90963488,
+      "name": "Nemuriko",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A child-like creature that controls a sleep fiend to beckon enemies into eternal slumber.",
+      "race": "Spellcaster",
+      "atk": 800,
+      "def": 700,
+      "level": 3,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-013",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E009",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN013",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 90963488
+        }
+      ]
+    },
+    {
+      "id": 33064647,
+      "name": "One-Eyed Shield Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This dragon wears a shield not only for its own protection, but also for ramming its enemies.",
+      "race": "Dragon",
+      "atk": 700,
+      "def": 1300,
+      "level": 3,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-087",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN087",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 33064647
+        }
+      ]
+    },
+    {
+      "id": 38142739,
+      "name": "Petit Angel",
+      "typeline": ["Fairy", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A quick-moving and tiny fairy that's very difficult to hit.",
+      "race": "Fairy",
+      "atk": 600,
+      "def": 900,
+      "level": 3,
+      "attribute": "LIGHT",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-025",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN025",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 38142739
+        }
+      ]
+    },
+    {
+      "id": 75356564,
+      "name": "Petit Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A very small dragon known for its vicious attacks.",
+      "race": "Dragon",
+      "atk": 600,
+      "def": 700,
+      "level": 2,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-024",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E019",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN024",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 75356564
+        }
+      ]
+    },
+    {
+      "id": 24094653,
+      "name": "Polymerization",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-059",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E047",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN059",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 24094653
+        },
+        {
+          "id": 27847700
+        }
+      ]
+    },
+    {
+      "id": 55144522,
+      "name": "Pot of Greed",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Draw 2 cards.",
+      "race": "Normal",
+      "archetype": "Greed",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-119",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN119",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Forbidden",
+        "ban_ocg": "Forbidden",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 55144522
+        }
+      ]
+    },
+    {
+      "id": 77027445,
+      "name": "Power of Kaishin",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to an Aqua monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-044",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN044",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 77027445
+        }
+      ]
+    },
+    {
+      "id": 12580477,
+      "name": "Raigeki",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Destroy all monsters your opponent controls.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-053",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E042",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN053",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_goat": "Forbidden"
+      },
+      "card_images": [
+        {
+          "id": 12580477
+        }
+      ]
+    },
+    {
+      "id": 51267887,
+      "name": "Raise Body Heat",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to a Dinosaur monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-097",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E077",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN097",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN097",
+          "set_rarity": "Super Short Print",
+          "set_rarity_code": "(SSP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 51267887
+        }
+      ]
+    },
+    {
+      "id": 85309439,
+      "name": "Ray & Temperature",
+      "typeline": ["Fairy", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "The Sun and the North Wind join hands to deliver a devastating combination of heat and gale-force winds.",
+      "race": "Fairy",
+      "atk": 1000,
+      "def": 1000,
+      "level": 3,
+      "attribute": "LIGHT",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-035",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E029",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN035",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 85309439
+        }
+      ]
+    },
+    {
+      "id": 33066139,
+      "name": "Reaper of the Cards",
+      "typeline": ["Fiend", "Flip", "Effect"],
+      "type": "Flip Effect Monster",
+      "humanReadableCardType": "Flip Effect Monster",
+      "frameType": "effect",
+      "desc": "FLIP: Select 1 Trap Card on the field and destroy it. If the selected card is Set, pick up and see the card. If it is a Trap Card, it is destroyed. If it is a Spell Card, return it to its original position.",
+      "race": "Fiend",
+      "atk": 1380,
+      "def": 1930,
+      "level": 5,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-071",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E057",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN071",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 33066139
+        }
+      ]
+    },
+    {
+      "id": 38199696,
+      "name": "Red Medicine",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Increase your Life Points by 500 points.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-054",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E043",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN054",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 38199696
+        }
+      ]
+    },
+    {
+      "id": 74677427,
+      "name": "Red-Eyes Black Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "''A ferocious dragon with a deadly attack.''",
+      "race": "Dragon",
+      "atk": 2400,
+      "def": 2000,
+      "level": 7,
+      "attribute": "DARK",
+      "archetype": "Red-Eyes",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-070",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E056",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN070",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 74677427
+        },
+        {
+          "id": 74677422
+        },
+        {
+          "id": 74677423
+        },
+        {
+          "id": 74677424
+        },
+        {
+          "id": 74677425
+        },
+        {
+          "id": 74677426
+        }
+      ]
+    },
+    {
+      "id": 51482758,
+      "name": "Remove Trap",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Select 1 face-up Trap Card on the field and destroy it.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-060",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E048",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN060",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 51482758
+        }
+      ]
+    },
+    {
+      "id": 70903634,
+      "name": "Right Arm of the Forbidden One",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A forbidden right arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+      "race": "Spellcaster",
+      "atk": 200,
+      "def": 300,
+      "level": 1,
+      "attribute": "DARK",
+      "archetype": "Exodia",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-122",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E099",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN122",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 70903634
+        }
+      ]
+    },
+    {
+      "id": 8124921,
+      "name": "Right Leg of the Forbidden One",
+      "typeline": ["Spellcaster", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A forbidden right leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+      "race": "Spellcaster",
+      "atk": 200,
+      "def": 300,
+      "level": 1,
+      "attribute": "DARK",
+      "archetype": "Exodia",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-120",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E097",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN120",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_tcg": "Limited",
+        "ban_ocg": "Limited",
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 8124921
+        }
+      ]
+    },
+    {
+      "id": 39004808,
+      "name": "Root Water",
+      "typeline": ["Fish", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "An amphibian capable of calling up a massive tidal wave from the dark seas to wipe out enemy monsters.",
+      "race": "Fish",
+      "atk": 900,
+      "def": 800,
+      "level": 3,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-032",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E026",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN032",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 39004808
+        }
+      ]
+    },
+    {
+      "id": 73051941,
+      "name": "Sand Stone",
+      "typeline": ["Rock", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Appears from underground and attacks with long, snake-like tentacles.",
+      "race": "Rock",
+      "atk": 1300,
+      "def": 1600,
+      "level": 5,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-109",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN109",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 73051941
+        }
+      ]
+    },
+    {
+      "id": 1557499,
+      "name": "Silver Bow and Arrow",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "A Fairy-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-091",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E071",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN091",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 1557499
+        }
+      ]
+    },
+    {
+      "id": 90357090,
+      "name": "Silver Fang",
+      "typeline": ["Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A snow wolf that's beautiful to the eye, but absolutely vicious in battle.",
+      "race": "Beast",
+      "atk": 1200,
+      "def": 800,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-010",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E007",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN010",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 90357090
+        }
+      ]
+    },
+    {
+      "id": 10202894,
+      "name": "Skull Red Bird",
+      "typeline": ["Winged Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This monster swoops down and attacks with a rain of knives stored in its wings.",
+      "race": "Winged Beast",
+      "atk": 1550,
+      "def": 1200,
+      "level": 4,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-105",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E085",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN105",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 10202894
+        }
+      ]
+    },
+    {
+      "id": 32274490,
+      "name": "Skull Servant",
+      "typeline": ["Zombie", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A skeletal ghost that isn't strong but can mean trouble in large numbers.",
+      "race": "Zombie",
+      "atk": 300,
+      "def": 200,
+      "level": 1,
+      "attribute": "DARK",
+      "archetype": "Skull Servant",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-004",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E002",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN004",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 32274490
+        }
+      ]
+    },
+    {
+      "id": 86318356,
+      "name": "Sogen",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Warrior and Beast-Warrior monsters on the field gain 200 ATK/DEF.",
+      "race": "Field",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-049",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E038",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN049",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 86318356
+        }
+      ]
+    },
+    {
+      "id": 76103675,
+      "name": "Sparks",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Inflict 200 points of damage to your opponent's Life Points.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-055",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E044",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN055",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 76103675
+        }
+      ]
+    },
+    {
+      "id": 85326399,
+      "name": "Spike Seadra",
+      "typeline": ["Sea Serpent", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Using the spikes sprouting from its body, this creature stabs its opponents and floods them with electricity.",
+      "race": "Sea Serpent",
+      "atk": 1600,
+      "def": 1300,
+      "level": 5,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-103",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E083",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN103",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 85326399
+        }
+      ]
+    },
+    {
+      "id": 80770678,
+      "name": "Spirit of the Harp",
+      "typeline": ["Fairy", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A spirit that soothes the soul with the music of its heavenly harp.",
+      "race": "Fairy",
+      "atk": 800,
+      "def": 2000,
+      "level": 4,
+      "attribute": "LIGHT",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-078",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E061",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN078",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 80770678
+        }
+      ]
+    },
+    {
+      "id": 29172562,
+      "name": "Steel Ogre Grotto #1",
+      "typeline": ["Machine", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A steel idol worshipped in the Land of Machines.",
+      "race": "Machine",
+      "atk": 1400,
+      "def": 1800,
+      "level": 5,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-112",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E090",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN112",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 29172562
+        }
+      ]
+    },
+    {
+      "id": 63102017,
+      "name": "Stop Defense",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "Select 1 Defense Position monster on your opponent's side of the field and change it to Attack Position.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-095",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E075",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN095",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 63102017
+        }
+      ]
+    },
+    {
+      "id": 55291359,
+      "name": "Succubus Knight",
+      "typeline": ["Warrior", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A warrior wizard adept in casting bone-chilling spells.",
+      "race": "Warrior",
+      "atk": 1650,
+      "def": 1300,
+      "level": 5,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-117",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E095",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN117",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 55291359
+        }
+      ]
+    },
+    {
+      "id": 72302403,
+      "name": "Swords of Revealing Light",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-101",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E081",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN101",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "banlist_info": {
+        "ban_goat": "Limited"
+      },
+      "card_images": [
+        {
+          "id": 72302403
+        }
+      ]
+    },
+    {
+      "id": 63308047,
+      "name": "Terra the Terrible",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Known as a swamp dweller, this creature is a minion of the dark forces.",
+      "race": "Fiend",
+      "atk": 1200,
+      "def": 1300,
+      "level": 4,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-080",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E063",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN080",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 63308047
+        }
+      ]
+    },
+    {
+      "id": 32864,
+      "name": "The 13th Grave",
+      "typeline": ["Zombie", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A zombie that suddenly appeared from plot #13 - an empty grave.",
+      "race": "Zombie",
+      "atk": 1200,
+      "def": 900,
+      "level": 3,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-014",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E010",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN014",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 32864
+        }
+      ]
+    },
+    {
+      "id": 18710707,
+      "name": "The Furious Sea King",
+      "typeline": ["Aqua", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Grand King of the Seven Seas, he's able to summon massive tidal waves to drown the enemy.",
+      "race": "Aqua",
+      "atk": 800,
+      "def": 700,
+      "level": 3,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-033",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E027",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN033",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 18710707
+        }
+      ]
+    },
+    {
+      "id": 4206964,
+      "name": "Trap Hole",
+      "type": "Trap Card",
+      "humanReadableCardType": "Normal Trap",
+      "frameType": "trap",
+      "desc": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+      "race": "Normal",
+      "archetype": "Hole",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-058",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E046",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN058",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 4206964
+        }
+      ]
+    },
+    {
+      "id": 39111158,
+      "name": "Tri-Horned Dragon",
+      "typeline": ["Dragon", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "An unworthy dragon with three sharp horns sprouting from its head.",
+      "race": "Dragon",
+      "atk": 2850,
+      "def": 2350,
+      "level": 8,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-000",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E000",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN000",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 39111158
+        }
+      ]
+    },
+    {
+      "id": 77827521,
+      "name": "Trial of Nightmare",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This fiend passes judgment on enemies that are locked in coffins.",
+      "race": "Fiend",
+      "atk": 1300,
+      "def": 900,
+      "level": 4,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-012",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN012",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 77827521
+        }
+      ]
+    },
+    {
+      "id": 45042329,
+      "name": "Tripwire Beast",
+      "typeline": ["Thunder", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "This creature attacks with electromagnetic waves.",
+      "race": "Thunder",
+      "atk": 1200,
+      "def": 1300,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-104",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E084",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN104",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 45042329
+        }
+      ]
+    },
+    {
+      "id": 37313348,
+      "name": "Turtle Tiger",
+      "typeline": ["Aqua", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A tiger encased in a protective shell that attacks with razor-sharp fangs.",
+      "race": "Aqua",
+      "atk": 1000,
+      "def": 1500,
+      "level": 4,
+      "attribute": "WATER",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-023",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E018",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN023",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 37313348
+        }
+      ]
+    },
+    {
+      "id": 57305373,
+      "name": "Two-Mouth Darkruler",
+      "typeline": ["Dinosaur", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "A dinosaur with two deadly jaws, it stores electricity in its horn and releases high voltage bolts from the mouth on its back.",
+      "race": "Dinosaur",
+      "atk": 900,
+      "def": 700,
+      "level": 3,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-030",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E024",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN030",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 57305373
+        }
+      ]
+    },
+    {
+      "id": 83887306,
+      "name": "Two-Pronged Attack",
+      "type": "Trap Card",
+      "humanReadableCardType": "Normal Trap",
+      "frameType": "trap",
+      "desc": "Select and destroy 2 of your monsters and 1 of your opponent's monsters.",
+      "race": "Normal",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-061",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E049",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN061",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 83887306
+        }
+      ]
+    },
+    {
+      "id": 72842870,
+      "name": "Tyhone",
+      "typeline": ["Winged Beast", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Capable of firing cannonballs from its mouth for long-range attacks, this creature is particularly effective in mountain battles.",
+      "race": "Winged Beast",
+      "atk": 1200,
+      "def": 1400,
+      "level": 4,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-063",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E051",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN063",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 72842870
+        }
+      ]
+    },
+    {
+      "id": 22702055,
+      "name": "Umi",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Fish, Sea Serpent, Thunder, and Aqua monsters on the field gain 200 ATK/DEF, also all Machine and Pyro monsters on the field lose 200 ATK/DEF.",
+      "race": "Field",
+      "archetype": "Umi",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-050",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E039",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN050",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 22702055
+        }
+      ]
+    },
+    {
+      "id": 1784619,
+      "name": "Uraby",
+      "typeline": ["Dinosaur", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Fast on its feet, this dinosaur rips enemies to shreds with its sharp claws.",
+      "race": "Dinosaur",
+      "atk": 1500,
+      "def": 800,
+      "level": 4,
+      "attribute": "EARTH",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-069",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E055",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN069",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 1784619
+        }
+      ]
+    },
+    {
+      "id": 39774685,
+      "name": "Vile Germs",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "A Plant-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-090",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E070",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN090",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 39774685
+        }
+      ]
+    },
+    {
+      "id": 15052462,
+      "name": "Violet Crystal",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "(This card is not treated as a \"Crystal\" card.)\r\nEquip only to a Zombie monster. It gains 300 ATK/DEF.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-042",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E033",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN042",
+          "set_rarity": "Short Print",
+          "set_rarity_code": "(SP)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 15052462
+        }
+      ]
+    },
+    {
+      "id": 23424603,
+      "name": "Wasteland",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Dinosaur, Zombie, and Rock monsters on the field gain 200 ATK/DEF.",
+      "race": "Field",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-047",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E037",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN047",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 23424603
+        }
+      ]
+    },
+    {
+      "id": 36304921,
+      "name": "Witty Phantom",
+      "typeline": ["Fiend", "Normal"],
+      "type": "Normal Monster",
+      "humanReadableCardType": "Normal Monster",
+      "frameType": "normal",
+      "desc": "Dressed in a night-black tuxedo, this creature presides over the darkness.",
+      "race": "Fiend",
+      "atk": 1400,
+      "def": 1300,
+      "level": 4,
+      "attribute": "DARK",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-072",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E058",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN072",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 36304921
+        }
+      ]
+    },
+    {
+      "id": 59197169,
+      "name": "Yami",
+      "type": "Spell Card",
+      "humanReadableCardType": "Field Spell",
+      "frameType": "spell",
+      "desc": "All Fiend and Spellcaster monsters on the field gain 200 ATK/DEF, also all Fairy monsters on the field lose 200 ATK/DEF.",
+      "race": "Field",
+      "card_sets": [
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-051",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-E040",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legend of Blue Eyes White Dragon",
+          "set_code": "LOB-EN051",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 59197169
+        }
+      ]
+    },
+    {
+      "id": 4731783,
+      "name": "A Bao A Qu, the Lightless Shadow",
+      "typeline": ["Fiend", "Link", "Effect"],
+      "type": "Link Monster",
+      "humanReadableCardType": "Link Effect Monster",
+      "frameType": "link",
+      "desc": "2+ monsters, including a Fiend monster\r\nDuring the Main Phase (Quick Effect): You can discard 1 card, then activate 1 of these effects;\r\n● Destroy 1 card on the field.\r\n● Banish this card (until the End Phase), and if you do, Special Summon 1 LIGHT or DARK monster from your GY.\r\nDuring your Standby Phase: You can draw cards equal to the number of different Monster Types in your GY, then place cards from your hand on the bottom of the Deck in any order, equal to the number of cards you drew. You can only use each effect of \"A Bao A Qu, the Lightless Shadow\" once per turn.",
+      "race": "Fiend",
+      "atk": 2800,
+      "def": null,
+      "level": null,
+      "attribute": "DARK",
+      "linkval": 4,
+      "linkmarkers": ["Left", "Right", "Bottom-Left", "Bottom-Right"],
+      "card_sets": [
+        {
+          "set_name": "Magnificent Monsters",
+          "set_code": "MAMO-EN038",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Magnificent Monsters",
+          "set_code": "MAMO-EN038",
+          "set_rarity": "Starlight Rare",
+          "set_rarity_code": "(StR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 4731783
+        }
+      ]
+    },
+    {
+      "id": 15308295,
+      "name": "Abyss Actor - Comic Relief",
+      "typeline": ["Fiend", "Pendulum", "Effect"],
+      "type": "Pendulum Effect Monster",
+      "humanReadableCardType": "Pendulum Effect Monster",
+      "frameType": "effect_pendulum",
+      "desc": "[ Pendulum Effect ] \nYou can target 1 \"Abyss Actor\" Pendulum Monster you control and 1 monster your opponent controls; switch control of both monsters, then destroy this card. You can only use this effect of \"Abyss Actor - Comic Relief\" once per turn.\n\n[ Monster Effect ] \nYou take no battle damage from attacks involving this card. Once per turn, during your Standby Phase: Give control of this card to your opponent. Once per turn, if control of this face-up card changes: Activate this effect; the owner of this card can destroy 1 Set \"Abyss Script\" Spell in their Spell & Trap Zone.",
+      "race": "Fiend",
+      "pend_desc": "You can target 1 \"Abyss Actor\" Pendulum Monster you control and 1 monster your opponent controls; switch control of both monsters, then destroy this card. You can only use this effect of \"Abyss Actor - Comic Relief\" once per turn.",
+      "monster_desc": "You take no battle damage from attacks involving this card. Once per turn, during your Standby Phase: Give control of this card to your opponent. Once per turn, if control of this face-up card changes: Activate this effect; the owner of this card can destroy 1 Set \"Abyss Script\" Spell in their Spell & Trap Zone.",
+      "atk": 1000,
+      "def": 2000,
+      "level": 3,
+      "attribute": "DARK",
+      "archetype": "Abyss Actor",
+      "scale": 8,
+      "card_sets": [
+        {
+          "set_name": "Legendary Duelists: Season 2",
+          "set_code": "LDS2-EN061",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        },
+        {
+          "set_name": "Legendary Duelists: White Dragon Abyss",
+          "set_code": "LED3-EN046",
+          "set_rarity": "Rare",
+          "set_rarity_code": "(R)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 15308295
+        }
+      ]
+    },
+    {
+      "id": 300302022,
+      "name": "Ancient Fusion",
+      "type": "Skill Card",
+      "humanReadableCardType": "Skill - Dr. Vellian C",
+      "frameType": "skill",
+      "desc": "Once per Duel, you can discard 1 card to Fusion Summon 1 \"Ancient Gear\" Fusion Monster from your Extra Deck, using monsters from your field as Fusion Material. If 1 of those materials is an \"Ancient Gear Golem\" monster, you can also use monsters from your hand and/or Deck as the other material. Your opponent takes no damage for the rest of this turn. Any battle damage your opponent takes from that Fusion Monster is halved.",
+      "race": "Dr. Vellian C",
+      "archetype": "Fusion",
+      "card_sets": [
+        {
+          "set_name": "Speed Duel GX: Duel Academy Box",
+          "set_code": "SGX1-ENS04",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 300302022
+        }
+      ]
+    },
+    {
+      "id": 44052075,
+      "name": "Ancient Gear Token",
+      "type": "Token",
+      "humanReadableCardType": "Token",
+      "frameType": "token",
+      "desc": "This card can be used as an \"Ancient Gear Token\".\r\n\r\n\r\n*If used for another Token, apply that Token's Type/Attribute/Level/ATK/DEF.",
+      "race": "Machine",
+      "archetype": "Ancient Gear",
+      "card_sets": [
+        {
+          "set_name": "Machine Reactor Structure Deck",
+          "set_code": "SR03-ENTKN",
+          "set_rarity": "Common",
+          "set_rarity_code": "(C)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 44052075
+        }
+      ]
+    },
+    {
+      "id": 45236142,
+      "name": "Advanced Crystal Beast Cobalt Eagle",
+      "typeline": ["Winged Beast", "Effect"],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "If \"Advanced Dark\" is not in a Field Zone, send this monster to the GY. You can send this card from your hand or field to the GY; add 1 \"Advanced Dark\" from your Deck to your hand. Once per turn: You can target 1 \"Advanced Crystal Beast\" card you control; return it to the hand or place it on top of the Deck. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+      "race": "Winged Beast",
+      "atk": 1400,
+      "def": 800,
+      "level": 4,
+      "attribute": "WIND",
+      "archetype": "Advanced Crystal Beast",
+      "card_sets": [
+        {
+          "set_name": "Battles of Legend: Crystal Revenge",
+          "set_code": "BLCR-EN015",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Battles of Legend: Crystal Revenge",
+          "set_code": "BLCR-EN016",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 45236142
+        }
+      ]
+    },
+    {
+      "id": 71620241,
+      "name": "Advanced Crystal Beast Sapphire Pegasus",
+      "typeline": ["Beast", "Effect"],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "If \"Advanced Dark\" is not in a Field Zone, send this monster to the GY. If this card is Summoned: You can place 1 of your \"Advanced Crystal Beast\" monsters that is banished, or in your hand, Deck, or GY, face-up in your Spell & Trap Zone as a Continuous Spell. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+      "race": "Beast",
+      "atk": 1800,
+      "def": 1200,
+      "level": 4,
+      "attribute": "WIND",
+      "archetype": "Advanced Crystal Beast",
+      "card_sets": [
+        {
+          "set_name": "Battles of Legend: Crystal Revenge",
+          "set_code": "BLCR-EN015",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        },
+        {
+          "set_name": "Battles of Legend: Crystal Revenge",
+          "set_code": "BLCR-EN016",
+          "set_rarity": "Secret Rare",
+          "set_rarity_code": "(ScR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 71620241
+        }
+      ]
+    },
+    {
+      "id": 50933533,
+      "name": "Ancient Gear Gadjiltron Dragon",
+      "typeline": ["Machine", "Effect"],
+      "type": "Effect Monster",
+      "humanReadableCardType": "Effect Monster",
+      "frameType": "effect",
+      "desc": "If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. This card gains the appropriate effects if you Normal Summon it by Tributing these monsters.\n● Green Gadget: If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. \n● Red Gadget: If this card inflicts battle damage to your opponent: Inflict 400 damage to your opponent. \n● Yellow Gadget: If this card destroys an opponent's monster by battle: Inflict 600 damage to your opponent.",
+      "race": "Machine",
+      "atk": 3000,
+      "def": 2000,
+      "level": 8,
+      "attribute": "EARTH",
+      "archetype": "Ancient Gear",
+      "card_sets": [
+        {
+          "set_name": "World Championship 2010 Card Pack",
+          "set_code": "WCPP-EN018",
+          "set_rarity": "Reprint",
+          "set_rarity_code": ""
+        }
+      ],
+      "card_images": [
+        {
+          "id": 50933533
+        }
+      ]
+    },
+    {
+      "id": 98864751,
+      "name": "Air Cracking Storm",
+      "type": "Spell Card",
+      "humanReadableCardType": "Equip Spell",
+      "frameType": "spell",
+      "desc": "Equip only to a Machine monster. When that attacking monster destroys your opponent's monster by battle: You can activate this effect; it can make a second attack during this Battle Phase. Your other monsters cannot attack the turn you activate this effect.",
+      "race": "Equip",
+      "card_sets": [
+        {
+          "set_name": "Star Pack VRAINS",
+          "set_code": "SP18-EN042",
+          "set_rarity": "Starfoil",
+          "set_rarity_code": ""
+        }
+      ],
+      "card_images": [
+        {
+          "id": 98864751
+        }
+      ]
+    },
+    {
+      "id": 45037489,
+      "name": "Chevalier de Fleur",
+      "typeline": ["Warrior", "Synchro", "Effect"],
+      "type": "Synchro Monster",
+      "humanReadableCardType": "Synchro Effect Monster",
+      "frameType": "synchro",
+      "desc": "\"Fleur Synchron\" + 1 or more non-Tuner monsters\nOnce during each of your turns, when your opponent activates a Spell/Trap Card, you can negate the activation and destroy that card.",
+      "race": "Warrior",
+      "atk": 2700,
+      "def": 2300,
+      "level": 8,
+      "attribute": "WIND",
+      "card_sets": [
+        {
+          "set_name": "Yu-Gi-Oh! 5D's Tag Force 5 promotional cards",
+          "set_code": "TF05-EN002",
+          "set_rarity": "Super Rare",
+          "set_rarity_code": "(SR)"
+        },
+        {
+          "set_name": "Yu-Gi-Oh! 5D's Tag Force 5 Promotional Cards",
+          "set_code": "TF05-EN002",
+          "set_rarity": "Ultra Rare",
+          "set_rarity_code": "(UR)"
+        }
+      ],
+      "card_images": [
+        {
+          "id": 45037489
+        }
+      ]
+    },
+    {
+      "id": 149694341,
+      "name": "???",
+      "type": "Spell Card",
+      "humanReadableCardType": "Normal Spell",
+      "frameType": "spell",
+      "desc": "This card is used as a placeholder in tournament deck profiles. The card(s) were intentionally left unrevealed by the player.",
+      "race": "Normal",
+      "card_images": [
+        {
+          "id": 149694341
+        },
+        {
+          "id": 149694343
+        },
+        {
+          "id": 149694344
+        },
+        {
+          "id": 149694345
+        },
+        {
+          "id": 149694346
+        },
+        {
+          "id": 149694347
+        },
+        {
+          "id": 149694342
+        },
+        {
+          "id": 149694348
+        },
+        {
+          "id": 149694349
+        }
+      ]
+    }
+  ]
+}

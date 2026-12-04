@@ -13,7 +13,8 @@
     "generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "catalog:sync": "tsx --conditions=@ygo/source --env-file-if-exists=../../.env src/catalog/import/cli.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",

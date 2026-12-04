@@ -1,0 +1,181 @@
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { INestApplication } from '@nestjs/common';
+import request from 'supertest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { SetDetail } from '@ygo/shared';
+import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
+import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
+import { setSlug } from '../src/catalog/import/normalize.js';
+import { YgoCardInfo, YgoSet, type YgoCard } from '../src/catalog/import/ygoprodeck.schemas.js';
+import type { PrismaClient } from '../src/generated/prisma/client.js';
+import { buildApp, newUserId, ownerClient, tokenFor } from './helpers.js';
+
+/** Recorded YGOPRODeck responses: all of LOB plus edge cases. */
+const fixture = (name: string) =>
+  JSON.parse(readFileSync(new URL(`./fixtures/ygoprodeck/${name}`, import.meta.url), 'utf8'));
+const SETS = YgoSet.array().parse(fixture('cardsets.json'));
+const CARDS = YgoCardInfo.parse(fixture('cardinfo.json')).data;
+const LOB = 'legend-of-blue-eyes-white-dragon';
+
+/** A source serving the fixture, like the per-set endpoint does when asked for one set. */
+class FixtureSource implements CatalogSource {
+  constructor(
+    // The test database persists between runs, so every run uses fresh source versions.
+    public version = `fixture-${randomUUID()}`,
+    private readonly data: { sets: YgoSet[]; cards: YgoCard[] } = { sets: SETS, cards: CARDS },
+    private readonly failCards = false,
+  ) {}
+  async databaseVersion() {
+    return this.version;
+  }
+  async sets() {
+    return this.data.sets;
+  }
+  async cards(setName?: string) {
+    if (this.failCards) throw new Error('source unavailable');
+    if (setName === undefined) return this.data.cards;
+    return this.data.cards.filter((c) =>
+      (c.card_sets ?? []).some((s) => setSlug(s.set_name) === setSlug(setName)),
+    );
+  }
+}
+
+let db: PrismaClient;
+let app: INestApplication;
+let http: ReturnType<typeof request>;
+const source = new FixtureSource();
+
+beforeAll(async () => {
+  db = ownerClient();
+  app = await buildApp();
+  http = request(app.getHttpServer());
+  const first = await syncCatalog(db, source, { force: true });
+  expect(first.status).toBe('succeeded');
+});
+
+afterAll(async () => {
+  await app.close();
+  await db.$disconnect();
+});
+
+const countLobCards = async () =>
+  (
+    await db.$queryRaw<Array<{ n: number }>>`
+      SELECT COUNT(DISTINCT card_id)::int AS n FROM printings WHERE set_id = ${LOB}`
+  )[0]!.n;
+
+describe('catalog import', () => {
+  it('imports the full LOB list, so completion counts against all 126 cards', async () => {
+    const auth = `Bearer ${await tokenFor(newUserId())}`;
+    const res = await http.get(`/sets/${LOB}`).set('Authorization', auth).expect(200);
+    const detail = SetDetail.parse(res.body);
+    expect(detail.set).toMatchObject({
+      name: 'Legend of Blue Eyes White Dragon',
+      code: 'LOB',
+      releaseYear: 2002,
+      totalCards: 126,
+      listComplete: true,
+      source: 'ygoprodeck',
+    });
+    expect(detail.rarities).toEqual([
+      'common',
+      'short_print',
+      'super_short_print',
+      'rare',
+      'super_rare',
+      'ultra_rare',
+      'secret_rare',
+    ]);
+  });
+
+  it('stores card details as the source states them', async () => {
+    const link = await db.card.findUnique({ where: { passcode: '04731783' } });
+    expect(link).toMatchObject({ kind: 'monster', subtype: 'Link', linkRating: 4, def: null });
+    expect(await db.card.findUnique({ where: { passcode: '300302022' } })).toMatchObject({
+      kind: 'skill',
+    });
+    expect(await db.card.findUnique({ where: { passcode: '44052075' } })).toMatchObject({
+      kind: 'token',
+    });
+  });
+
+  it('records the run with its issues', async () => {
+    const run = await db.catalogSyncRun.findFirst({
+      where: { sourceVersion: source.version, status: 'succeeded' },
+    });
+    const report = run?.report as {
+      issues: { ambiguousPrintings: unknown[]; unmappedRarities: Record<string, number> };
+    };
+    expect(report.issues.ambiguousPrintings).toHaveLength(2);
+    expect(report.issues.unmappedRarities).toEqual({ Reprint: 1 });
+    expect(await db.printing.count({ where: { setCode: { startsWith: 'BLCR-EN01' } } })).toBe(0);
+  });
+
+  it('skips an unchanged source and changes nothing when forced', async () => {
+    expect((await syncCatalog(db, source)).status).toBe('skipped');
+    const forced = await syncCatalog(db, source, { force: true });
+    if (forced.status !== 'succeeded') throw new Error('expected a run');
+    expect(forced.report.cards).toMatchObject({ inserted: 0, updated: 0 });
+    expect(forced.report.sets).toMatchObject({ inserted: 0, updated: 0 });
+    expect(forced.report.printings).toMatchObject({ inserted: 0, updated: 0, missingAtSource: 0 });
+  });
+
+  it('writes nothing on a dry run', async () => {
+    const renamed = CARDS.map((c) => (c.id === 89631139 ? { ...c, name: 'Renamed' } : c));
+    const dry = await syncCatalog(
+      db,
+      new FixtureSource(undefined, { sets: SETS, cards: renamed }),
+      {
+        dryRun: true,
+      },
+    );
+    if (dry.status !== 'succeeded') throw new Error('expected a run');
+    expect(dry.report.cards.updated).toBe(1);
+    expect((await db.card.findUnique({ where: { passcode: '89631139' } }))?.name).toBe(
+      'Blue-Eyes White Dragon',
+    );
+  });
+
+  it('matches a card listed under another artwork id instead of duplicating it', async () => {
+    // The per-set endpoint can return a card under one of its alternate-art ids.
+    const swapped = CARDS.map((c) => (c.id === 89631139 ? { ...c, id: 89631141 } : c));
+    const result = await syncCatalog(
+      db,
+      new FixtureSource(undefined, { sets: SETS, cards: swapped }),
+      { setName: 'Legend of Blue Eyes White Dragon' },
+    );
+    if (result.status !== 'succeeded') throw new Error('expected a run');
+    expect(result.report.cards).toMatchObject({ inserted: 0, matchedByArtwork: 1 });
+    expect(result.report.printings).toMatchObject({ inserted: 0, reassigned: 0 });
+    expect(
+      await db.card.count({ where: { name: 'Blue-Eyes White Dragon', source: 'ygoprodeck' } }),
+    ).toBe(1);
+    expect(await countLobCards()).toBe(126);
+  });
+
+  it('keeps inventory on imported printings across re-imports', async () => {
+    const userId = newUserId();
+    const printing = await db.printing.findFirstOrThrow({ where: { setId: LOB } });
+    await db.inventoryLot.create({
+      data: { userId, printingId: printing.id, condition: 'near_mint', quantity: 2 },
+    });
+    await syncCatalog(db, source, { force: true });
+    expect(await db.inventoryLot.count({ where: { userId, printingId: printing.id } })).toBe(1);
+  });
+
+  it('records a failed run and leaves the catalog untouched', async () => {
+    const before = await db.printing.count();
+    const failing = new FixtureSource(undefined, undefined, true);
+    await expect(syncCatalog(db, failing)).rejects.toThrow('source unavailable');
+    const run = await db.catalogSyncRun.findFirst({ where: { sourceVersion: failing.version } });
+    expect(run).toMatchObject({ status: 'failed', error: 'source unavailable' });
+    expect(await db.printing.count()).toBe(before);
+  });
+
+  it('refuses a set the source does not have', async () => {
+    await expect(syncCatalog(db, source, { setName: 'No Such Set' })).rejects.toThrow(
+      /not found at the source/,
+    );
+  });
+});
