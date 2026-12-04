@@ -1,0 +1,163 @@
+// Single Postgres database. Catalog tables are global; private tables carry user_id and are
+// protected by row-level security (see the "rls" migration).
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CardKind {
+  monster
+  spell
+  trap
+}
+
+enum Rarity {
+  common
+  rare
+  super_rare
+  ultra_rare
+  secret_rare
+  ultimate_rare
+  ghost_rare
+  starlight_rare
+}
+
+enum Edition {
+  first
+  unlimited
+  limited
+}
+
+enum Language {
+  en
+  ja
+  de
+  fr
+  it
+  es
+  pt
+  ko
+}
+
+enum Condition {
+  mint
+  near_mint
+  excellent
+  good
+  light_played
+  played
+  poor
+}
+
+enum CardView {
+  grid
+  table
+  binder
+}
+
+// ---------- Global catalog ----------
+
+/// A logical card. Identified by its own id (and its Konami passcode when known), never by name.
+model Card {
+  id              String     @id @default(uuid()) @db.Uuid
+  passcode        String?    @unique
+  name            String
+  kind            CardKind
+  subtype         String?
+  attribute       String?
+  race            String?
+  level           Int?
+  atk             Int?
+  def             Int?
+  text            String
+  /// Where this record came from, e.g. "ygoprodeck" or "sample".
+  source          String
+  sourceUpdatedAt DateTime   @default(now()) @map("source_updated_at")
+  printings       Printing[]
+
+  @@index([name])
+  @@map("cards")
+}
+
+model CardSet {
+  /// URL slug, e.g. "lob".
+  id           String       @id
+  code         String       @unique
+  name         String
+  releaseDate  DateTime?    @map("release_date") @db.Date
+  boxArtKey    String?      @map("box_art_key")
+  /// True only when the complete set list has been imported. A partial list must be labelled.
+  listComplete Boolean      @default(false) @map("list_complete")
+  source       String
+  printings    Printing[]
+  trackedBy    TrackedSet[]
+
+  @@map("card_sets")
+}
+
+/// One exact physical variant: set + set code + rarity + edition + language.
+model Printing {
+  /// Deterministic slug, so re-imports are idempotent and URLs stay stable.
+  id        String         @id
+  cardId    String         @map("card_id") @db.Uuid
+  setId     String         @map("set_id")
+  setCode   String         @map("set_code")
+  rarity    Rarity
+  edition   Edition?
+  language  Language
+  thumbKey  String?        @map("thumb_key")
+  fullKey   String?        @map("full_key")
+  card      Card           @relation(fields: [cardId], references: [id])
+  set       CardSet        @relation(fields: [setId], references: [id])
+  lots      InventoryLot[]
+
+  @@unique([setId, setCode, rarity, edition, language])
+  @@index([setId])
+  @@index([cardId])
+  @@map("printings")
+}
+
+// ---------- Private, per user (user_id = Supabase auth uid) ----------
+
+model Profile {
+  userId            String   @id @map("user_id") @db.Uuid
+  displayName       String?  @map("display_name")
+  preferredView     CardView @default(grid) @map("preferred_view")
+  preferredCurrency String   @default("USD") @map("preferred_currency")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("profiles")
+}
+
+model TrackedSet {
+  userId    String   @map("user_id") @db.Uuid
+  setId     String   @map("set_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  set       CardSet  @relation(fields: [setId], references: [id])
+
+  @@id([userId, setId])
+  @@map("tracked_sets")
+}
+
+/// A stack of identical copies: same printing and condition. Quantity is always above zero.
+model InventoryLot {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  printingId String    @map("printing_id")
+  condition  Condition
+  quantity   Int
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  printing   Printing  @relation(fields: [printingId], references: [id])
+
+  @@unique([userId, printingId, condition])
+  @@index([userId, printingId])
+  @@map("inventory_lots")
+}

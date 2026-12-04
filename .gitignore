@@ -3,6 +3,7 @@ node_modules/
 
 # env files
 .env*
+!.env.example
 
 # build output
 dist/
@@ -16,3 +17,8 @@ coverage/
 # claude code (personal settings)
 .claude/settings.local.json
 .claude/worktrees/
+
+# test output
+playwright-report/
+test-results/
+dist-e2e/
