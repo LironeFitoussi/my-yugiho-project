@@ -87,24 +87,26 @@ model Card {
 
 model CardSet {
   /// URL slug derived from the set name, e.g. "legend-of-blue-eyes-white-dragon".
-  id                String       @id
+  id                String        @id
   /// Set code prefix, e.g. "LOB". Not unique: several products share a prefix.
   code              String
   name              String
   /// The set's name at the source; the key that re-imports match on.
-  sourceName        String       @unique @map("source_name")
-  releaseDate       DateTime?    @map("release_date") @db.Date
-  boxArtKey         String?      @map("box_art_key")
+  sourceName        String        @unique @map("source_name")
+  releaseDate       DateTime?     @map("release_date") @db.Date
+  boxArtKey         String?       @map("box_art_key")
   /// Where the set's box art comes from (a YGOPRODeck image URL). The API mirrors it on first
   /// request and serves its own copy; browsers never load it from the source.
-  boxArtSource      String?      @map("box_art_source")
+  boxArtSource      String?       @map("box_art_source")
   /// Number of printings (distinct set codes) the source says the set has, when known.
-  expectedPrintings Int?         @map("expected_printings")
+  expectedPrintings Int?          @map("expected_printings")
   /// True only when the complete set list has been imported. A partial list must be labelled.
-  listComplete      Boolean      @default(false) @map("list_complete")
+  listComplete      Boolean       @default(false) @map("list_complete")
   source            String
   printings         Printing[]
   trackedBy         TrackedSet[]
+  purchases         Purchase[]
+  openings          PackOpening[]
 
   @@index([code])
   @@map("card_sets")
@@ -114,20 +116,21 @@ model CardSet {
 /// (the source does not provide it); the owner records it on the inventory lot.
 model Printing {
   /// Deterministic slug, so re-imports are idempotent and URLs stay stable.
-  id       String             @id
-  cardId   String             @map("card_id") @db.Uuid
-  setId    String             @map("set_id")
-  setCode  String             @map("set_code")
+  id           String             @id
+  cardId       String             @map("card_id") @db.Uuid
+  setId        String             @map("set_id")
+  setCode      String             @map("set_code")
   /// Rarity slug, e.g. "ultra_rare" (see RARITIES in @ygo/shared). Text, not an enum, so a
   /// rarity the app does not know yet is kept rather than guessed.
-  rarity   String
-  language Language
-  prices   PriceObservation[]
-  thumbKey String?            @map("thumb_key")
-  fullKey  String?            @map("full_key")
-  card     Card               @relation(fields: [cardId], references: [id])
-  set      CardSet            @relation(fields: [setId], references: [id])
-  lots     InventoryLot[]
+  rarity       String
+  language     Language
+  prices       PriceObservation[]
+  openingCards PackOpeningCard[]
+  thumbKey     String?            @map("thumb_key")
+  fullKey      String?            @map("full_key")
+  card         Card               @relation(fields: [cardId], references: [id])
+  set          CardSet            @relation(fields: [setId], references: [id])
+  lots         InventoryLot[]
 
   @@unique([setId, setCode, rarity, language])
   @@index([setId])
@@ -259,4 +262,73 @@ model InventoryLot {
   @@unique([userId, printingId, edition, condition])
   @@index([userId, printingId])
   @@map("inventory_lots")
+}
+
+enum Currency {
+  USD
+  EUR
+  ILS
+}
+
+/// A sealed product the user bought (a booster box, a single pack). Buying never adds cards;
+/// only a recorded opening does. Price may be unknown (both amount and currency null).
+model Purchase {
+  id          String        @id @default(uuid()) @db.Uuid
+  userId      String        @map("user_id") @db.Uuid
+  description String
+  setId       String?       @map("set_id")
+  /// How many packs it holds; its price is split across them, in minor units, exactly.
+  packCount   Int           @map("pack_count")
+  totalMinor  Int?          @map("total_minor")
+  currency    Currency?
+  purchasedOn DateTime      @map("purchased_on") @db.Date
+  createdAt   DateTime      @default(now()) @map("created_at")
+  set         CardSet?      @relation(fields: [setId], references: [id])
+  openings    PackOpening[]
+
+  @@index([userId, purchasedOn])
+  @@map("purchases")
+}
+
+/// One opened pack. Recording it adds its cards to the inventory in the same transaction;
+/// the client's idempotency key makes a retried request a no-op.
+model PackOpening {
+  id             String            @id @default(uuid()) @db.Uuid
+  userId         String            @map("user_id") @db.Uuid
+  idempotencyKey String            @map("idempotency_key")
+  setId          String            @map("set_id")
+  openedOn       DateTime          @map("opened_on") @db.Date
+  /// Set when the pack came from a purchase: its share of that purchase's price.
+  purchaseId     String?           @map("purchase_id") @db.Uuid
+  packIndex      Int?              @map("pack_index")
+  /// Cost of this pack in minor units; null when unknown.
+  costMinor      Int?              @map("cost_minor")
+  currency       Currency?
+  /// Cards actually in the pack (may exceed the cards listed below).
+  cardCount      Int               @map("card_count")
+  note           String?
+  createdAt      DateTime          @default(now()) @map("created_at")
+  set            CardSet           @relation(fields: [setId], references: [id])
+  purchase       Purchase?         @relation(fields: [purchaseId], references: [id])
+  cards          PackOpeningCard[]
+
+  @@unique([userId, idempotencyKey])
+  @@unique([purchaseId, packIndex])
+  @@index([userId, openedOn])
+  @@map("pack_openings")
+}
+
+/// Cards received in an opening, per printing, edition and condition.
+model PackOpeningCard {
+  openingId  String      @map("opening_id") @db.Uuid
+  userId     String      @map("user_id") @db.Uuid
+  printingId String      @map("printing_id")
+  edition    Edition
+  condition  Condition
+  quantity   Int
+  opening    PackOpening @relation(fields: [openingId], references: [id], onDelete: Cascade)
+  printing   Printing    @relation(fields: [printingId], references: [id])
+
+  @@id([openingId, printingId, edition, condition])
+  @@map("pack_opening_cards")
 }

@@ -7,6 +7,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
 import { ImagesModule } from './images/images.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
+import { JournalModule } from './journal/journal.module.js';
 import { ProfileModule } from './profile/profile.module.js';
 
 @Module({})
@@ -21,6 +22,7 @@ export class AppModule {
         JobsModule,
         CollectionModule,
         ImagesModule,
+        JournalModule,
         ProfileModule,
       ],
       controllers: [HealthController],
