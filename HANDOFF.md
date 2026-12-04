@@ -6,22 +6,22 @@ live in the Notion PRD ("Yu-Gi-Oh! Collection App – PRD ויומן החלטו�
 
 ## Where things stand
 
-- **Branch:** `claude/zen-meitner-hir6kf` (not merged, no pull request open).
+- **Branch:** `master` (the cloud branch was merged in PR #5).
 - **Phase 1 (done):** pnpm monorepo (`apps/api` NestJS, `apps/web` React + Vite,
   `packages/shared` Zod contract). Collections, Set (grid / table / binder) and Card pages.
   Other routes (`/scan`, `/openings`, `/decks`, `/valuation`) are placeholders.
 - **Phase 2 (done):** Postgres schema with Prisma 7 and row-level security, Supabase Google
   sign-in, JWT verification in the API, track/untrack sets, set lot quantities, profile view
-  preference. The database holds a hand-written **sample** catalog (3 sets, labelled "(sample)").
-- **Checks at handoff:** format, lint, typecheck and build pass; 48 unit/integration tests and
-  14 e2e tests (desktop + mobile) pass locally in the cloud container.
+  preference.
+- **Phase 3 (in progress):** the real catalog comes from YGOPRODeck with `pnpm catalog:sync`
+  (see AGENTS.md). The hand-written sample catalog is now only for tests and e2e.
+- **Windows:** local dev, tests and e2e work on Windows (fixed 2026-12-04).
 
 ## Not yet verified
 
 - **Real Google sign-in has never run end to end.** The cloud container had no network access
   to Supabase, so tests use tokens signed locally in Supabase's format. Your first sign-in on
   the PC is the real test.
-- The CI workflow (`.github/workflows/ci.yml`) has not run on GitHub yet.
 - Nothing has been migrated to the Supabase database yet.
 
 ## 1. Get the code
@@ -34,10 +34,6 @@ git clone https://github.com/LironeFitoussi/my-yugiho-project.git
 
 ```bash
 cd my-yugiho-project
-```
-
-```bash
-git checkout claude/zen-meitner-hir6kf
 ```
 
 ```bash
@@ -105,7 +101,7 @@ Fill it in. Never commit it (it is git-ignored).
 | `DIRECT_URL`             | Same as `DATABASE_URL` locally (used for migrations)                         |
 | `SUPABASE_URL`           | `https://<project-ref>.supabase.co` — the API checks tokens against its JWKS |
 | `SUPABASE_JWT_SECRET`    | Leave **empty**. Only for projects still on legacy HS256 JWT signing         |
-| `SEED_USER_IDS`          | Your Supabase user id after first sign-in (comma-separated for several)      |
+| `SEED_USER_IDS`          | Only for the sample seed (tests/e2e databases); leave empty for dev          |
 | `TEST_DATABASE_URL`      | Tests URL from step 2 — see the note below                                   |
 | `E2E_DATABASE_URL`       | Optional; defaults to the E2E URL above                                      |
 | `VITE_API_URL`           | `http://localhost:3001`                                                      |
@@ -129,16 +125,18 @@ pnpm --filter @ygo/api db:deploy
 pnpm dev
 ```
 
-Open http://localhost:5173 and sign in with Google. Then copy your user id from Supabase →
-Authentication → Users, put it in `.env` as `SEED_USER_IDS`, and seed sample cards for your
-account (the seed reads `.env`, so this works in any shell):
+Import the real catalog into your dev database (about 15k cards; takes a few seconds and
+reads `.env`):
 
 ```bash
-pnpm --filter @ygo/api db:seed
+pnpm catalog:sync
 ```
 
-Reload the app. You should see the sample sets with some owned cards. API docs are at
-http://localhost:3001/docs.
+Open http://localhost:5173 and sign in with Google, then track sets from a set page. The sample
+seed (`db:seed`) is for tests and e2e only and refuses to run on a database with the imported
+catalog.
+
+API docs are at http://localhost:3001/docs.
 
 If sign-in fails, check: the redirect URL in step 3, `SUPABASE_URL` matching `VITE_SUPABASE_URL`,
 and the API log (a 401 means token verification failed).

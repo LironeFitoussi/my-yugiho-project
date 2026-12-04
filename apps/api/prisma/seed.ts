@@ -101,8 +101,19 @@ if (isMain) {
     .filter(Boolean);
   const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
   try {
-    await seed(db, userIds);
-    console.log(`Seeded the sample catalog and ${userIds.length} user(s).`);
+    // The sample catalog is for tests and e2e. Mixed into a database that holds the real
+    // catalog it would show "(sample)" sets and invented ownership next to real data.
+    const imported = await db.card.count({ where: { source: { not: 'sample' } } });
+    if (imported > 0 && process.env.SEED_ALLOW_WITH_CATALOG !== '1') {
+      console.error(
+        'This database already holds the imported catalog; not adding the sample catalog. ' +
+          'Set SEED_ALLOW_WITH_CATALOG=1 to do it anyway.',
+      );
+      process.exitCode = 1;
+    } else {
+      await seed(db, userIds);
+      console.log(`Seeded the sample catalog and ${userIds.length} user(s).`);
+    }
   } finally {
     await db.$disconnect();
   }
