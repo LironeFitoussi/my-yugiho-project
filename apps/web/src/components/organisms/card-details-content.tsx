@@ -47,9 +47,12 @@ function PriceWithProvenance({ price }: { price: PriceInfo }) {
 export function CardDetailsContent({
   detail,
   variant,
+  inventoryEditor,
 }: {
   detail: CardDetail;
   variant: 'quick' | 'full';
+  /** Replaces the read-only copies table on the full page with editing controls. */
+  inventoryEditor?: React.ReactNode;
 }) {
   const { card, printing, set, inventory, alternatePrintings, price } = detail;
   const totalOwned = inventory.reduce((sum, lot) => sum + lot.quantity, 0);
@@ -105,7 +108,9 @@ export function CardDetailsContent({
           <h3 id="inventory-heading" className="text-sm font-semibold">
             Your copies
           </h3>
-          {inventory.length === 0 ? (
+          {variant === 'full' && inventoryEditor ? (
+            inventoryEditor
+          ) : inventory.length === 0 ? (
             <p className="text-sm text-muted-foreground">You do not own this printing yet.</p>
           ) : variant === 'quick' ? (
             <p className="text-sm">

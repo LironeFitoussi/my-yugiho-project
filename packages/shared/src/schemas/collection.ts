@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { Card, CardSet, Edition, Printing, Rarity } from './catalog.js';
+import { PageQuery } from './api.js';
+import { Card, CardKind, CardSet, Edition, Printing, Rarity } from './catalog.js';
 
 /** Private, per-user data. */
 
@@ -79,6 +80,30 @@ export const SetCardsQuery = z.object({
   sort: z.enum(['code', 'name']).default('code'),
 });
 export type SetCardsQuery = z.infer<typeof SetCardsQuery>;
+
+/** GET /catalog/sets: browse or search sets by name or code. */
+export const CatalogSetsQuery = PageQuery.extend({
+  q: z.string().trim().max(100).optional(),
+  sort: z.enum(['release', 'name']).default('release'),
+});
+export type CatalogSetsQuery = z.infer<typeof CatalogSetsQuery>;
+
+/**
+ * GET /catalog/printings: search the shared catalog by card name, set code or passcode, with the
+ * signed-in user's ownership available as a filter.
+ */
+export const CatalogPrintingsQuery = PageQuery.extend({
+  q: z.string().trim().max(100).optional(),
+  setId: z.string().max(200).optional(),
+  kind: CardKind.optional(),
+  rarity: Rarity.optional(),
+  ownership: OwnershipFilter.default('all'),
+});
+export type CatalogPrintingsQuery = z.infer<typeof CatalogPrintingsQuery>;
+
+/** A catalog search result: a set card entry plus the name of its set. */
+export const CatalogEntry = SetCardEntry.extend({ setName: z.string() });
+export type CatalogEntry = z.infer<typeof CatalogEntry>;
 
 /** Price provenance. "unknown" is a first-class value: no price is ever invented. */
 export const PriceInfo = z.discriminatedUnion('status', [

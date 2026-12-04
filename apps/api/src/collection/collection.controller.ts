@@ -11,7 +11,12 @@ import {
 } from '@nestjs/swagger';
 import {
   CardDetail,
+  CardSet,
+  CatalogEntry,
+  CatalogPrintingsQuery,
+  CatalogSetsQuery,
   listOf,
+  pageOf,
   SetCardEntry,
   SetCardsQuery,
   SetDetail,
@@ -29,6 +34,8 @@ import { CollectionService } from './collection.service.js';
 // Local aliases for parameter types. Each Zod schema shares its name with its inferred type,
 // and SWC would otherwise drop the value import or emit the schema as decorator metadata.
 type SetCardsQueryParams = z.infer<typeof SetCardsQuery>;
+type CatalogSetsParams = z.infer<typeof CatalogSetsQuery>;
+type CatalogPrintingsParams = z.infer<typeof CatalogPrintingsQuery>;
 type SetLotQuantityInput = z.infer<typeof SetLotQuantityBody>;
 type TrackSetInput = z.infer<typeof TrackSetBody>;
 
@@ -95,6 +102,36 @@ export class CollectionController {
     @Query(new ZodValidationPipe(SetCardsQuery)) query: SetCardsQueryParams,
   ) {
     return this.service.setCards(user.id, setId, query);
+  }
+
+  @Get('catalog/sets')
+  @ApiQuery({ name: 'q', required: false, description: 'Set name contains, or code starts with' })
+  @ApiQuery({ name: 'sort', required: false, enum: ['release', 'name'] })
+  @ApiQuery({ name: 'page', required: false })
+  @ApiQuery({ name: 'pageSize', required: false })
+  @ApiOkResponse({ schema: openApiSchema(pageOf(CardSet)) })
+  catalogSets(@Query(new ZodValidationPipe(CatalogSetsQuery)) query: CatalogSetsParams) {
+    return this.service.catalogSets(query);
+  }
+
+  @Get('catalog/printings')
+  @ApiQuery({
+    name: 'q',
+    required: false,
+    description: 'Card name contains, set code starts with, or passcode',
+  })
+  @ApiQuery({ name: 'setId', required: false })
+  @ApiQuery({ name: 'kind', required: false, enum: ['monster', 'spell', 'trap', 'skill', 'token'] })
+  @ApiQuery({ name: 'rarity', required: false, description: 'Rarity slug, e.g. ultra_rare' })
+  @ApiQuery({ name: 'ownership', required: false, enum: ['all', 'owned', 'missing'] })
+  @ApiQuery({ name: 'page', required: false })
+  @ApiQuery({ name: 'pageSize', required: false })
+  @ApiOkResponse({ schema: openApiSchema(pageOf(CatalogEntry)) })
+  catalogPrintings(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query(new ZodValidationPipe(CatalogPrintingsQuery)) query: CatalogPrintingsParams,
+  ) {
+    return this.service.catalogPrintings(user.id, query);
   }
 
   @Get('printings/:printingId')

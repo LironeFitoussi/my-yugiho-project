@@ -3,9 +3,11 @@ import { PageHeader } from '@/components/molecules/page-header';
 import { SetListNotice } from '@/components/molecules/set-list-notice';
 import { ErrorState } from '@/components/molecules/state-views';
 import { CardDetailsContent } from '@/components/organisms/card-details-content';
+import { InventoryEditor } from '@/components/organisms/inventory-editor';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NotFound } from '@/components/molecules/not-found';
 import { ApiRequestError } from '@/lib/api/client';
+import { useSetLotQuantity } from '@/features/collection/hooks/use-set-lot-quantity';
 import { useCardDetail } from '../hooks/use-card-detail';
 
 /**
@@ -20,6 +22,7 @@ export function CardPage({
   expectedSetId?: string;
 }) {
   const detail = useCardDetail(printingId);
+  const setLot = useSetLotQuantity(printingId, detail.data?.printing.setId ?? expectedSetId ?? '');
 
   if (detail.isPending) {
     return (
@@ -65,7 +68,20 @@ export function CardPage({
         }
       />
       {set.source === 'sample' && <SetListNotice set={set} />}
-      <CardDetailsContent detail={detail.data} variant="full" />
+      <CardDetailsContent
+        detail={detail.data}
+        variant="full"
+        inventoryEditor={
+          <InventoryEditor
+            lots={detail.data.inventory}
+            pending={setLot.isPending}
+            error={setLot.isError ? 'Could not save your copies. Please try again.' : null}
+            onSetQuantity={(edition, condition, quantity) =>
+              setLot.mutate({ edition, condition, quantity })
+            }
+          />
+        }
+      />
     </>
   );
 }

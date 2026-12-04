@@ -3,9 +3,12 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   CardDetail,
+  CardSet,
+  CatalogEntry,
   computeCompletion,
   HealthResponse,
   listOf,
+  pageOf,
   Profile,
   SetCardEntry,
   SetDetail,
@@ -336,9 +339,72 @@ describe('collection writes', () => {
   });
 });
 
+describe('catalog search', () => {
+  it('finds sets by name or code, paginated', async () => {
+    const res = await http
+      .get('/catalog/sets?q=metal raiders&pageSize=5')
+      .set('Authorization', bobAuth)
+      .expect(200);
+    const body = pageOf(CardSet).parse(res.body);
+    expect(body).toMatchObject({ page: 1, pageSize: 5 });
+    expect(body.items.map((s) => s.id)).toContain('mrd');
+    expect(body.items.find((s) => s.id === 'mrd')?.totalCards).toBe(5);
+
+    const byCode = pageOf(CardSet).parse(
+      (await http.get('/catalog/sets?q=SRL').set('Authorization', bobAuth).expect(200)).body,
+    );
+    expect(byCode.items.map((s) => s.id)).toContain('srl');
+  });
+
+  it('searches printings with the signed-in user’s ownership', async () => {
+    const search = async (auth: string, q: string) =>
+      pageOf(CatalogEntry).parse(
+        (await http.get(`/catalog/printings${q}`).set('Authorization', auth).expect(200)).body,
+      );
+    const owned = await search(aliceAuth, '?setId=lob&ownership=owned');
+    expect(owned.items.map((e) => e.printing.setCode).sort()).toEqual([
+      'LOB-001',
+      'LOB-005',
+      'LOB-007',
+      'LOB-073',
+    ]);
+    expect(owned.items.find((e) => e.printing.setCode === 'LOB-001')).toMatchObject({
+      ownedQuantity: 3,
+      setName: 'Legend of Blue Eyes White Dragon (sample)',
+    });
+    // A new user owns nothing; Alice's lots never show up for them.
+    const newcomer = `Bearer ${await tokenFor(newUserId())}`;
+    expect((await search(newcomer, '?setId=lob&ownership=owned')).total).toBe(0);
+    expect((await search(newcomer, '?setId=lob&ownership=missing')).total).toBe(12);
+
+    const byName = await search(newcomer, '?q=pot of greed&setId=mrd');
+    expect(byName.items.map((e) => e.printing.rarity).sort()).toEqual(['rare', 'secret_rare']);
+    expect(byName.items.every((e) => e.ownedQuantity === 0)).toBe(true);
+
+    const byCode = await search(bobAuth, '?q=lob-07&setId=lob');
+    expect(byCode.items.map((e) => e.printing.setCode).sort()).toEqual(['LOB-070', 'LOB-073']);
+
+    const spells = await search(bobAuth, '?setId=srl&kind=spell');
+    expect(spells.items.every((e) => e.card.kind === 'spell')).toBe(true);
+
+    const paged = await search(bobAuth, '?setId=lob&pageSize=5&page=3');
+    expect(paged).toMatchObject({ total: 12, page: 3, pageSize: 5 });
+    expect(paged.items).toHaveLength(2);
+  });
+
+  it('validates catalog queries', async () => {
+    await http.get('/catalog/printings?pageSize=500').set('Authorization', bobAuth).expect(400);
+    await http.get('/catalog/printings?kind=wizard').set('Authorization', bobAuth).expect(400);
+    await http.get('/catalog/sets?sort=random').set('Authorization', bobAuth).expect(400);
+    await http.get('/catalog/sets').expect(401);
+  });
+});
+
 describe('OpenAPI document', () => {
   it('documents every endpoint', () => {
     expect(Object.keys(buildOpenApi(app).paths).sort()).toEqual([
+      '/catalog/printings',
+      '/catalog/sets',
       '/health',
       '/me',
       '/me/inventory/lots',

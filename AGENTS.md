@@ -12,7 +12,7 @@ feature. Items it still marks as open must be decided with the user, not assumed
 
 - **Phase 1 (done):** monorepo, React SPA with Collections, Set (grid, table, binder) and Card pages. Other routes are placeholders.
 - **Phase 2 (done):** Postgres schema with Prisma 7, row-level security, Supabase Google sign-in, JWT verification in the API, track/untrack and lot quantity endpoints, profile preferences. The database holds a **sample** catalog from the seed.
-- **Phase 3 (in progress): real catalog from YGOPRODeck** (decisions in PRD section 21). Done: schema (rarity slugs, edition on lots, sync runs) and the importer (`pnpm catalog:sync`). Next: drop the sample catalog from dev, then the catalog search API and page, then images.
+- **Phase 3 (in progress): real catalog from YGOPRODeck** (decisions in PRD section 21). Done: schema (rarity slugs, edition on lots, sync runs), the importer (`pnpm catalog:sync`), sample data kept to tests/e2e, catalog search (`/catalog/sets`, `/catalog/printings`) and page, and adding copies by edition and condition on the card page. Next: card images (PRD section 4 still requires confirming image usage rights first), then a per-set refresh job and a daily sync.
 
 ## Stack
 

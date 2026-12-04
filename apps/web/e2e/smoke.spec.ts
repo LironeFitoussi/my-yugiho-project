@@ -66,6 +66,27 @@ test.describe('signed in', () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
+  test('the catalog finds cards and sets, and a set opens for tracking', async ({ page }) => {
+    await page.goto('/catalog');
+    await page.getByRole('searchbox', { name: 'Search' }).fill('pot of greed');
+    await expect(page).toHaveURL(/q=pot\+of\+greed|q=pot%20of%20greed/);
+    await page.getByRole('radio', { name: 'Grid view' }).click();
+    await page.getByRole('button', { name: /Pot of Greed, MRD-125, Secret Rare/ }).click();
+    await expect(page.getByRole('dialog').getByText('Pot of Greed').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await page.getByLabel('Show').selectOption('owned');
+    await expect(page.getByText(/^\d+ printings?$/)).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel('Show')).toHaveValue('owned');
+
+    await page.getByRole('radio', { name: 'Sets' }).click();
+    await page.getByRole('searchbox', { name: 'Search' }).fill('spell ruler');
+    await page.getByRole('link', { name: /Spell Ruler \(sample\)/ }).click();
+    await expect(page).toHaveURL(/\/sets\/srl$/);
+    await expect(page.getByRole('heading', { name: 'Spell Ruler (sample)' })).toBeVisible();
+  });
+
   test('unknown routes show a not-found page', async ({ page }) => {
     await page.goto('/sets/mrd/cards/does-not-exist');
     await expect(page.getByText('Page not found')).toBeVisible();
@@ -78,6 +99,31 @@ test('a new user sees an empty collection, not someone else’s', async ({ page 
   await expect(page.getByText('You are not tracking any sets yet')).toBeVisible();
   await page.goto('/sets/lob');
   await expect(page.getByText('0 of 12 · 0.00%')).toBeVisible();
+});
+
+test('a user records copies of a printing by edition and condition', async ({ page }) => {
+  await signIn(page, '44444444-4444-4444-8444-444444444444');
+  await page.goto('/sets/srl/cards/srl-097-super_rare-unlimited-en');
+  const editor = page.getByRole('form', { name: 'Add copies' });
+  await editor.getByLabel('Edition').selectOption('first');
+  await editor.getByLabel('Quantity').fill('2');
+  await editor.getByRole('button', { name: 'Add copies' }).click();
+
+  const row = page.getByRole('row', { name: /1st Edition\s+Near Mint/ });
+  await expect(row).toContainText('2');
+  await page.getByRole('button', { name: 'One more: 1st Edition, Near Mint' }).click();
+  await expect(row).toContainText('3');
+
+  await page.goto('/sets/srl');
+  await expect(page.getByText(/^1 of \d+ · /)).toBeVisible();
+
+  // Back on the card, remove the copies one by one; the lot disappears at zero.
+  await page.goto('/sets/srl/cards/srl-097-super_rare-unlimited-en');
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole('button', { name: 'One fewer: 1st Edition, Near Mint' }).click();
+    await expect(page.getByRole('button', { name: /One (fewer|more)/ }).first()).toBeEnabled();
+  }
+  await expect(page.getByText('You do not own this printing yet.')).toBeVisible();
 });
 
 test('signed-out visitors are sent to login with the page they wanted', async ({ page }) => {

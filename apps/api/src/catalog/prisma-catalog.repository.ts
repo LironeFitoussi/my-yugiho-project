@@ -1,8 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { compareRarity, type CardSet, type Printing, type Rarity } from '@ygo/shared';
+import {
+  compareRarity,
+  type CardSet,
+  type CatalogPrintingsQuery,
+  type CatalogSetsQuery,
+  type Printing,
+  type Rarity,
+} from '@ygo/shared';
 import { PrismaService } from '../database/prisma.service.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import {
   CatalogRepository,
+  type CatalogHit,
+  type Found,
   type PrintingDetail,
   type PrintingWithCard,
 } from './catalog.repository.js';
@@ -76,6 +86,73 @@ export class PrismaCatalogRepository extends CatalogRepository {
       select: { rarity: true },
     });
     return rows.map((r) => r.rarity).sort(compareRarity);
+  }
+
+  async searchSets(query: CatalogSetsQuery): Promise<Found<CardSet>> {
+    const db = this.prisma.client;
+    const where: Prisma.CardSetWhereInput = query.q
+      ? {
+          OR: [
+            { name: { contains: query.q, mode: 'insensitive' } },
+            { code: { startsWith: query.q, mode: 'insensitive' } },
+          ],
+        }
+      : {};
+    const orderBy: Prisma.CardSetOrderByWithRelationInput[] =
+      query.sort === 'name'
+        ? [{ name: 'asc' }]
+        : [{ releaseDate: { sort: 'desc', nulls: 'last' } }, { name: 'asc' }];
+    const [rows, total] = await Promise.all([
+      db.cardSet.findMany({
+        where,
+        orderBy,
+        skip: (query.page - 1) * query.pageSize,
+        take: query.pageSize,
+      }),
+      db.cardSet.count({ where }),
+    ]);
+    const totals = await this.distinctCardCounts(rows.map((r) => r.id));
+    return { items: rows.map((r) => toCardSet(r, totals.get(r.id) ?? 0)), total };
+  }
+
+  searchPrintings(userId: string, query: CatalogPrintingsQuery): Promise<Found<CatalogHit>> {
+    const and: Prisma.PrintingWhereInput[] = [];
+    if (query.setId) and.push({ setId: query.setId });
+    if (query.rarity) and.push({ rarity: query.rarity });
+    if (query.kind) and.push({ card: { kind: query.kind } });
+    if (query.q) {
+      const or: Prisma.PrintingWhereInput[] = [
+        { card: { name: { contains: query.q, mode: 'insensitive' } } },
+        { setCode: { startsWith: query.q, mode: 'insensitive' } },
+      ];
+      if (/^\d{1,10}$/.test(query.q)) {
+        const passcode = query.q.padStart(8, '0');
+        or.push({ card: { passcode } }, { card: { artPasscodes: { has: passcode } } });
+      }
+      and.push({ OR: or });
+    }
+    if (query.ownership === 'owned') and.push({ lots: { some: { userId } } });
+    if (query.ownership === 'missing') and.push({ lots: { none: { userId } } });
+    const where: Prisma.PrintingWhereInput = { AND: and };
+
+    return this.prisma.withUser(userId, async (tx) => {
+      const rows = await tx.printing.findMany({
+        where,
+        include: { card: true, set: { select: { name: true } } },
+        orderBy: [{ card: { name: 'asc' } }, { setCode: 'asc' }, { rarity: 'asc' }],
+        skip: (query.page - 1) * query.pageSize,
+        take: query.pageSize,
+      });
+      const total = await tx.printing.count({ where });
+      return {
+        items: rows.map(({ card, set, ...printing }) => ({
+          printing: toPrinting(printing),
+          card: toCard(card),
+          setName: set.name,
+        })),
+        total,
+      };
+    });
   }
 
   /** Distinct logical cards per set: the denominator of set completion. */

@@ -1,4 +1,4 @@
-import type { SetCardsQuery } from '@ygo/shared';
+import type { CatalogPrintingsQuery, CatalogSetsQuery, SetCardsQuery } from '@ygo/shared';
 
 /**
  * Structured query keys: entity first, then ids, then params. Private keys sit under
@@ -13,5 +13,12 @@ export const queryKeys = {
     setCards: (setId: string, query: SetCardsQuery) =>
       [...queryKeys.me.set(setId), 'cards', query] as const,
     printing: (printingId: string) => [...queryKeys.me.all, 'printings', printingId] as const,
+    /** Catalog search results carry the user's owned quantities, so they are private. */
+    catalogPrintings: (query: CatalogPrintingsQuery) =>
+      [...queryKeys.me.all, 'catalog', 'printings', query] as const,
+  },
+  catalog: {
+    all: ['catalog'] as const,
+    sets: (query: CatalogSetsQuery) => [...queryKeys.catalog.all, 'sets', query] as const,
   },
 };

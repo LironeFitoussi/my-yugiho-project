@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { SetDetail } from '@ygo/shared';
+import { CatalogEntry, pageOf, SetDetail } from '@ygo/shared';
 import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
 import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { setSlug } from '../src/catalog/import/normalize.js';
@@ -171,6 +171,19 @@ describe('catalog import', () => {
     const run = await db.catalogSyncRun.findFirst({ where: { sourceVersion: failing.version } });
     expect(run).toMatchObject({ status: 'failed', error: 'source unavailable' });
     expect(await db.printing.count()).toBe(before);
+  });
+
+  it('finds printings by passcode, including an alternate artwork id', async () => {
+    const auth = `Bearer ${await tokenFor(newUserId())}`;
+    for (const q of ['89631139', '89631141']) {
+      const res = await http
+        .get(`/catalog/printings?q=${q}&setId=${LOB}`)
+        .set('Authorization', auth)
+        .expect(200);
+      const body = pageOf(CatalogEntry).parse(res.body);
+      expect(body.total).toBeGreaterThan(0);
+      expect(body.items.every((e) => e.card.name === 'Blue-Eyes White Dragon')).toBe(true);
+    }
   });
 
   it('refuses a set the source does not have', async () => {

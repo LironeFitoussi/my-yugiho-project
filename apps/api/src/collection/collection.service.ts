@@ -4,6 +4,10 @@ import {
   completionFromCounts,
   type CardDetail,
   type CardSet,
+  type CatalogEntry,
+  type CatalogPrintingsQuery,
+  type CatalogSetsQuery,
+  type PageResponse,
   type Completion,
   type InventoryLot,
   type ListResponse,
@@ -94,6 +98,31 @@ export class CollectionService {
       );
 
     return { items: entries, total: entries.length };
+  }
+
+  async catalogSets(query: CatalogSetsQuery): Promise<PageResponse<CardSet>> {
+    const { items, total } = await this.catalog.searchSets(query);
+    return { items, total, page: query.page, pageSize: query.pageSize };
+  }
+
+  async catalogPrintings(
+    userId: string,
+    query: CatalogPrintingsQuery,
+  ): Promise<PageResponse<CatalogEntry>> {
+    const { items, total } = await this.catalog.searchPrintings(userId, query);
+    const lots = await this.collection.listLots(
+      userId,
+      items.map((i) => i.printing.id),
+    );
+    const owned = new Map<string, number>();
+    for (const lot of lots)
+      owned.set(lot.printingId, (owned.get(lot.printingId) ?? 0) + lot.quantity);
+    return {
+      items: items.map((i) => ({ ...i, ownedQuantity: owned.get(i.printing.id) ?? 0 })),
+      total,
+      page: query.page,
+      pageSize: query.pageSize,
+    };
   }
 
   async cardDetail(userId: string, printingId: string): Promise<CardDetail> {
