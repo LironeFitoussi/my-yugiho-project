@@ -31,3 +31,16 @@ describe('averageMinor', () => {
     expect(averageMinor(3500, 9)).toBe(389);
   });
 });
+
+describe('parseDecimalMinor', () => {
+  it('parses typed amounts exactly', async () => {
+    const { parseDecimalMinor } = await import('./money.js');
+    expect(parseDecimalMinor('35')).toBe(3500);
+    expect(parseDecimalMinor(' 3.5 ')).toBe(350);
+    expect(parseDecimalMinor('0.29')).toBe(29);
+    expect(parseDecimalMinor('0')).toBeNull();
+    expect(parseDecimalMinor('0', { allowZero: true })).toBe(0);
+    expect(parseDecimalMinor('1,5')).toBeNull();
+    expect(parseDecimalMinor('-2')).toBeNull();
+  });
+});

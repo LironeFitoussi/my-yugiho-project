@@ -14,12 +14,14 @@ import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthedCollectionsRouteImport } from './routes/_authed.collections'
 import { Route as AuthedDecksRouteImport } from './routes/_authed.decks'
-import { Route as AuthedOpeningsRouteImport } from './routes/_authed.openings'
 import { Route as AuthedScanRouteImport } from './routes/_authed.scan'
 import { Route as AuthedSettingsRouteImport } from './routes/_authed.settings'
 import { Route as AuthedValuationRouteImport } from './routes/_authed.valuation'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as AuthedCatalogIndexRouteImport } from './routes/_authed.catalog.index'
+import { Route as AuthedOpeningsIndexRouteImport } from './routes/_authed.openings.index'
+import { Route as AuthedOpeningsOpeningIdRouteImport } from './routes/_authed.openings.$openingId'
+import { Route as AuthedOpeningsNewRouteImport } from './routes/_authed.openings.new'
 import { Route as AuthedCatalogCardsPrintingIdRouteImport } from './routes/_authed.catalog.cards.$printingId'
 import { Route as AuthedSetsSetIdIndexRouteImport } from './routes/_authed.sets.$setId.index'
 import { Route as AuthedSetsSetIdCardsPrintingIdRouteImport } from './routes/_authed.sets.$setId.cards.$printingId'
@@ -48,11 +50,6 @@ const AuthedDecksRoute = AuthedDecksRouteImport.update({
   path: '/decks',
   getParentRoute: () => AuthedRoute,
 } as any)
-const AuthedOpeningsRoute = AuthedOpeningsRouteImport.update({
-  id: '/openings',
-  path: '/openings',
-  getParentRoute: () => AuthedRoute,
-} as any)
 const AuthedScanRoute = AuthedScanRouteImport.update({
   id: '/scan',
   path: '/scan',
@@ -78,6 +75,21 @@ const AuthedCatalogIndexRoute = AuthedCatalogIndexRouteImport.update({
   path: '/catalog/',
   getParentRoute: () => AuthedRoute,
 } as any)
+const AuthedOpeningsIndexRoute = AuthedOpeningsIndexRouteImport.update({
+  id: '/openings/',
+  path: '/openings/',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOpeningsOpeningIdRoute = AuthedOpeningsOpeningIdRouteImport.update({
+  id: '/openings/$openingId',
+  path: '/openings/$openingId',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOpeningsNewRoute = AuthedOpeningsNewRouteImport.update({
+  id: '/openings/new',
+  path: '/openings/new',
+  getParentRoute: () => AuthedRoute,
+} as any)
 const AuthedCatalogCardsPrintingIdRoute =
   AuthedCatalogCardsPrintingIdRouteImport.update({
     id: '/catalog/cards/$printingId',
@@ -101,12 +113,14 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/collections': typeof AuthedCollectionsRoute
   '/decks': typeof AuthedDecksRoute
-  '/openings': typeof AuthedOpeningsRoute
   '/scan': typeof AuthedScanRoute
   '/settings': typeof AuthedSettingsRoute
   '/valuation': typeof AuthedValuationRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/openings/$openingId': typeof AuthedOpeningsOpeningIdRoute
+  '/openings/new': typeof AuthedOpeningsNewRoute
   '/catalog/': typeof AuthedCatalogIndexRoute
+  '/openings/': typeof AuthedOpeningsIndexRoute
   '/catalog/cards/$printingId': typeof AuthedCatalogCardsPrintingIdRoute
   '/sets/$setId/': typeof AuthedSetsSetIdIndexRoute
   '/sets/$setId/cards/$printingId': typeof AuthedSetsSetIdCardsPrintingIdRoute
@@ -116,12 +130,14 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/collections': typeof AuthedCollectionsRoute
   '/decks': typeof AuthedDecksRoute
-  '/openings': typeof AuthedOpeningsRoute
   '/scan': typeof AuthedScanRoute
   '/settings': typeof AuthedSettingsRoute
   '/valuation': typeof AuthedValuationRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/openings/$openingId': typeof AuthedOpeningsOpeningIdRoute
+  '/openings/new': typeof AuthedOpeningsNewRoute
   '/catalog': typeof AuthedCatalogIndexRoute
+  '/openings': typeof AuthedOpeningsIndexRoute
   '/catalog/cards/$printingId': typeof AuthedCatalogCardsPrintingIdRoute
   '/sets/$setId': typeof AuthedSetsSetIdIndexRoute
   '/sets/$setId/cards/$printingId': typeof AuthedSetsSetIdCardsPrintingIdRoute
@@ -133,12 +149,14 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/_authed/collections': typeof AuthedCollectionsRoute
   '/_authed/decks': typeof AuthedDecksRoute
-  '/_authed/openings': typeof AuthedOpeningsRoute
   '/_authed/scan': typeof AuthedScanRoute
   '/_authed/settings': typeof AuthedSettingsRoute
   '/_authed/valuation': typeof AuthedValuationRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/_authed/openings/$openingId': typeof AuthedOpeningsOpeningIdRoute
+  '/_authed/openings/new': typeof AuthedOpeningsNewRoute
   '/_authed/catalog/': typeof AuthedCatalogIndexRoute
+  '/_authed/openings/': typeof AuthedOpeningsIndexRoute
   '/_authed/catalog/cards/$printingId': typeof AuthedCatalogCardsPrintingIdRoute
   '/_authed/sets/$setId/': typeof AuthedSetsSetIdIndexRoute
   '/_authed/sets/$setId/cards/$printingId': typeof AuthedSetsSetIdCardsPrintingIdRoute
@@ -150,12 +168,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/collections'
     | '/decks'
-    | '/openings'
     | '/scan'
     | '/settings'
     | '/valuation'
     | '/auth/callback'
+    | '/openings/$openingId'
+    | '/openings/new'
     | '/catalog/'
+    | '/openings/'
     | '/catalog/cards/$printingId'
     | '/sets/$setId/'
     | '/sets/$setId/cards/$printingId'
@@ -165,12 +185,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/collections'
     | '/decks'
-    | '/openings'
     | '/scan'
     | '/settings'
     | '/valuation'
     | '/auth/callback'
+    | '/openings/$openingId'
+    | '/openings/new'
     | '/catalog'
+    | '/openings'
     | '/catalog/cards/$printingId'
     | '/sets/$setId'
     | '/sets/$setId/cards/$printingId'
@@ -181,12 +203,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/_authed/collections'
     | '/_authed/decks'
-    | '/_authed/openings'
     | '/_authed/scan'
     | '/_authed/settings'
     | '/_authed/valuation'
     | '/auth/callback'
+    | '/_authed/openings/$openingId'
+    | '/_authed/openings/new'
     | '/_authed/catalog/'
+    | '/_authed/openings/'
     | '/_authed/catalog/cards/$printingId'
     | '/_authed/sets/$setId/'
     | '/_authed/sets/$setId/cards/$printingId'
@@ -236,13 +260,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedDecksRouteImport
       parentRoute: typeof AuthedRoute
     }
-    '/_authed/openings': {
-      id: '/_authed/openings'
-      path: '/openings'
-      fullPath: '/openings'
-      preLoaderRoute: typeof AuthedOpeningsRouteImport
-      parentRoute: typeof AuthedRoute
-    }
     '/_authed/scan': {
       id: '/_authed/scan'
       path: '/scan'
@@ -278,6 +295,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedCatalogIndexRouteImport
       parentRoute: typeof AuthedRoute
     }
+    '/_authed/openings/': {
+      id: '/_authed/openings/'
+      path: '/openings'
+      fullPath: '/openings/'
+      preLoaderRoute: typeof AuthedOpeningsIndexRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/openings/$openingId': {
+      id: '/_authed/openings/$openingId'
+      path: '/openings/$openingId'
+      fullPath: '/openings/$openingId'
+      preLoaderRoute: typeof AuthedOpeningsOpeningIdRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/openings/new': {
+      id: '/_authed/openings/new'
+      path: '/openings/new'
+      fullPath: '/openings/new'
+      preLoaderRoute: typeof AuthedOpeningsNewRouteImport
+      parentRoute: typeof AuthedRoute
+    }
     '/_authed/catalog/cards/$printingId': {
       id: '/_authed/catalog/cards/$printingId'
       path: '/catalog/cards/$printingId'
@@ -305,11 +343,13 @@ declare module '@tanstack/react-router' {
 interface AuthedRouteChildren {
   AuthedCollectionsRoute: typeof AuthedCollectionsRoute
   AuthedDecksRoute: typeof AuthedDecksRoute
-  AuthedOpeningsRoute: typeof AuthedOpeningsRoute
   AuthedScanRoute: typeof AuthedScanRoute
   AuthedSettingsRoute: typeof AuthedSettingsRoute
   AuthedValuationRoute: typeof AuthedValuationRoute
+  AuthedOpeningsOpeningIdRoute: typeof AuthedOpeningsOpeningIdRoute
+  AuthedOpeningsNewRoute: typeof AuthedOpeningsNewRoute
   AuthedCatalogIndexRoute: typeof AuthedCatalogIndexRoute
+  AuthedOpeningsIndexRoute: typeof AuthedOpeningsIndexRoute
   AuthedCatalogCardsPrintingIdRoute: typeof AuthedCatalogCardsPrintingIdRoute
   AuthedSetsSetIdIndexRoute: typeof AuthedSetsSetIdIndexRoute
   AuthedSetsSetIdCardsPrintingIdRoute: typeof AuthedSetsSetIdCardsPrintingIdRoute
@@ -318,11 +358,13 @@ interface AuthedRouteChildren {
 const AuthedRouteChildren: AuthedRouteChildren = {
   AuthedCollectionsRoute: AuthedCollectionsRoute,
   AuthedDecksRoute: AuthedDecksRoute,
-  AuthedOpeningsRoute: AuthedOpeningsRoute,
   AuthedScanRoute: AuthedScanRoute,
   AuthedSettingsRoute: AuthedSettingsRoute,
   AuthedValuationRoute: AuthedValuationRoute,
+  AuthedOpeningsOpeningIdRoute: AuthedOpeningsOpeningIdRoute,
+  AuthedOpeningsNewRoute: AuthedOpeningsNewRoute,
   AuthedCatalogIndexRoute: AuthedCatalogIndexRoute,
+  AuthedOpeningsIndexRoute: AuthedOpeningsIndexRoute,
   AuthedCatalogCardsPrintingIdRoute: AuthedCatalogCardsPrintingIdRoute,
   AuthedSetsSetIdIndexRoute: AuthedSetsSetIdIndexRoute,
   AuthedSetsSetIdCardsPrintingIdRoute: AuthedSetsSetIdCardsPrintingIdRoute,

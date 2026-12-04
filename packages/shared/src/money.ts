@@ -18,3 +18,18 @@ export function splitMinor(amountMinor: number, parts: number): number[] {
 export function averageMinor(totalMinor: number, count: number): number {
   return Math.round(totalMinor / count);
 }
+
+/**
+ * "74.49" -> 7449: a decimal amount with at most two decimals, parsed as text (never through
+ * floating point). Returns null for anything else, including negatives. `allowZero` accepts
+ * "0" (a free pack); price sources use "0" for "unknown", so they leave it off.
+ */
+export function parseDecimalMinor(
+  value: string | null | undefined,
+  { allowZero = false }: { allowZero?: boolean } = {},
+): number | null {
+  const match = /^(\d{1,9})(?:\.(\d{1,2}))?$/.exec((value ?? '').trim());
+  if (!match) return null;
+  const minor = Number(match[1]) * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+  return minor > 0 || allowZero ? minor : null;
+}

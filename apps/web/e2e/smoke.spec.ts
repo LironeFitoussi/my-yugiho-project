@@ -138,6 +138,43 @@ test('a user records copies of a printing by edition and condition', async ({ pa
   await expect(page.getByText('You do not own this printing yet.')).toBeVisible();
 });
 
+test('a pack from a box gets its share of the price and adds its cards', async ({ page }) => {
+  // A fresh user each run: the e2e database keeps data between runs and projects.
+  await signIn(page, crypto.randomUUID());
+  await page.goto('/openings');
+  await expect(page.getByText('No packs recorded yet')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Add a purchase' }).click();
+  const purchase = page.getByRole('form', { name: 'Add a purchase' });
+  await purchase.getByLabel('What did you buy').fill('Spell Ruler mini box');
+  await purchase.getByLabel('Packs').fill('2');
+  await purchase.getByLabel('Price paid').fill('10.01');
+  await purchase.getByRole('button', { name: 'Save purchase' }).click();
+  await expect(page.getByRole('row', { name: /Spell Ruler mini box.*0 of 2/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Record a pack' }).last().click();
+
+  const form = page.getByRole('form', { name: 'Record a pack' });
+  await expect(form.getByLabel('From a purchase')).toBeChecked();
+  await form.getByRole('searchbox', { name: 'Set' }).fill('spell ruler');
+  await form.getByRole('button', { name: /Spell Ruler \(sample\)/ }).click();
+  await form.getByRole('searchbox', { name: 'Find a card in this set' }).fill('SRL-097');
+  await form.getByRole('button', { name: /^Add .*SRL-097/ }).click();
+  await form.getByLabel(/^Edition of/).selectOption('first');
+  await form.getByRole('button', { name: 'Save pack' }).click();
+
+  // 10.01 over 2 packs: the first pack carries the extra cent, 5.01; 5.01 / 9 cards = 0.56.
+  await expect(page).toHaveURL(/\/openings\/[0-9a-f-]{36}$/);
+  await expect(page.locator('dl').getByText('$5.01')).toBeVisible();
+  await expect(page.locator('dl').getByText('$0.56')).toBeVisible();
+  await expect(page.getByRole('table')).toContainText('1st Edition, Near Mint');
+
+  await page.getByRole('button', { name: 'Remove this opening' }).click();
+  await page.getByRole('button', { name: 'Remove', exact: true }).click();
+  await expect(page).toHaveURL(/\/openings$/);
+  await expect(page.getByText('No packs recorded yet')).toBeVisible();
+  await expect(page.getByRole('row', { name: /Spell Ruler mini box.*0 of 2/ })).toBeVisible();
+});
+
 test('signed-out visitors are sent to login with the page they wanted', async ({ page }) => {
   await page.goto('/sets/mrd?view=binder');
   await expect(page).toHaveURL(/\/login\?redirect=/);
