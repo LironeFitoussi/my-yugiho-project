@@ -17,6 +17,9 @@ export const queryKeys = {
     catalogPrintings: (query: CatalogPrintingsQuery) =>
       [...queryKeys.me.all, 'catalog', 'printings', query] as const,
   },
+  jobs: {
+    detail: (jobId: string) => ['jobs', jobId] as const,
+  },
   catalog: {
     all: ['catalog'] as const,
     sets: (query: CatalogSetsQuery) => [...queryKeys.catalog.all, 'sets', query] as const,

@@ -162,6 +162,40 @@ model CatalogSyncRun {
   @@map("catalog_sync_runs")
 }
 
+enum JobStatus {
+  queued
+  running
+  succeeded
+  failed
+}
+
+/// Durable background job (Postgres-backed queue). Workers claim jobs with SKIP LOCKED, retry
+/// with backoff and recover jobs left running by a crashed worker. Owner only.
+model Job {
+  id          String    @id @default(uuid()) @db.Uuid
+  type        String
+  payload     Json      @default("{}")
+  status      JobStatus @default(queued)
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(3) @map("max_attempts")
+  runAfter    DateTime  @default(now()) @map("run_after")
+  lockedAt    DateTime? @map("locked_at")
+  /// Set while queued or running, cleared when finished: one pending job per key.
+  pendingKey  String?   @unique @map("pending_key")
+  /// Never cleared: one job per scheduled occurrence (e.g. one daily sync per date).
+  scheduleKey String?   @unique @map("schedule_key")
+  /// The user who asked for it (from the verified session), if any.
+  requestedBy String?   @map("requested_by") @db.Uuid
+  result      Json?
+  lastError   String?   @map("last_error")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  finishedAt  DateTime? @map("finished_at")
+
+  @@index([status, runAfter])
+  @@map("jobs")
+}
+
 // ---------- Private, per user (user_id = Supabase auth uid) ----------
 
 model Profile {

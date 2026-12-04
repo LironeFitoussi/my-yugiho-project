@@ -13,6 +13,10 @@ const Env = z
     SUPABASE_JWT_SECRET: z.string().min(32).optional(),
     /** Where mirrored card and set images are stored (local disk store). */
     IMAGE_DIR: z.string().default('storage/images'),
+    /** Run the background job worker in this process. */
+    JOB_WORKER: z.enum(['on', 'off']).default('on'),
+    /** Queue a catalog sync once a day (it is skipped when the source has not changed). */
+    CATALOG_DAILY_SYNC: z.enum(['on', 'off']).default('on'),
   })
   .transform((env) => ({
     ...env,

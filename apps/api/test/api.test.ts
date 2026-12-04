@@ -405,7 +405,9 @@ describe('OpenAPI document', () => {
     expect(Object.keys(buildOpenApi(app).paths).sort()).toEqual([
       '/catalog/printings',
       '/catalog/sets',
+      '/catalog/sets/{setId}/refresh',
       '/health',
+      '/jobs/{jobId}',
       '/me',
       '/me/inventory/lots',
       '/me/preferences',

@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { CardDetail, CatalogEntry, pageOf, SetDetail } from '@ygo/shared';
+import { CardDetail, CatalogEntry, JobInfo, pageOf, SetDetail } from '@ygo/shared';
 import { syncCatalog } from '../src/catalog/import/catalog-sync.js';
 import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { setSlug } from '../src/catalog/import/normalize.js';
 import { YgoCardInfo, YgoSet, type YgoCard } from '../src/catalog/import/ygoprodeck.schemas.js';
 import type { PrismaClient } from '../src/generated/prisma/client.js';
+import { JobWorker } from '../src/jobs/job-worker.js';
 import { buildApp, newUserId, ownerClient, testImageFetch, tokenFor } from './helpers.js';
 
 /** Recorded YGOPRODeck responses: all of LOB plus edge cases. */
@@ -48,7 +49,7 @@ const source = new FixtureSource();
 
 beforeAll(async () => {
   db = ownerClient();
-  app = await buildApp();
+  app = await buildApp({ catalogSource: source });
   http = request(app.getHttpServer());
   const first = await syncCatalog(db, source, { force: true });
   expect(first.status).toBe('succeeded');
@@ -227,6 +228,49 @@ describe('catalog import', () => {
   it('reports a failing image source as a bad gateway', async () => {
     testImageFetch.respond = () => new Response('', { status: 503 });
     await http.get('/images/cards/full/04731783.jpg').expect(502);
+  });
+
+  it('refreshes one set in the background and reports progress', async () => {
+    // Earlier runs may have left a recent refresh, which the cooldown would return.
+    await db.job.deleteMany({
+      where: { type: 'catalog.refresh-set', payload: { path: ['setId'], equals: LOB } },
+    });
+    const asker = `Bearer ${await tokenFor(newUserId())}`;
+    const other = `Bearer ${await tokenFor(newUserId())}`;
+
+    const queued = JobInfo.parse(
+      (await http.post(`/catalog/sets/${LOB}/refresh`).set('Authorization', asker).expect(202))
+        .body,
+    );
+    expect(queued).toMatchObject({ type: 'catalog.refresh-set', status: 'queued' });
+    // Asking again while it waits returns the same job; anyone may follow a catalog job.
+    const again = JobInfo.parse(
+      (await http.post(`/catalog/sets/${LOB}/refresh`).set('Authorization', other).expect(202))
+        .body,
+    );
+    expect(again.id).toBe(queued.id);
+
+    const done = await app.get(JobWorker).runOnce(['catalog.refresh-set']);
+    expect(done).toMatchObject({ id: queued.id, status: 'succeeded' });
+    expect(done?.result).toMatchObject({ status: 'succeeded', printings: { inserted: 0 } });
+    const followed = JobInfo.parse(
+      (await http.get(`/jobs/${queued.id}`).set('Authorization', other).expect(200)).body,
+    );
+    expect(followed.status).toBe('succeeded');
+
+    // Within the cooldown the finished job is returned instead of fetching again.
+    const cooled = JobInfo.parse(
+      (await http.post(`/catalog/sets/${LOB}/refresh`).set('Authorization', asker).expect(202))
+        .body,
+    );
+    expect(cooled).toMatchObject({ id: queued.id, status: 'succeeded' });
+  });
+
+  it('refuses to refresh sets that are not imported', async () => {
+    const auth = `Bearer ${await tokenFor(newUserId())}`;
+    await http.post('/catalog/sets/lob/refresh').set('Authorization', auth).expect(400);
+    await http.post('/catalog/sets/no-such-set/refresh').set('Authorization', auth).expect(404);
+    await http.post(`/catalog/sets/${LOB}/refresh`).expect(401);
   });
 
   it('refuses a set the source does not have', async () => {

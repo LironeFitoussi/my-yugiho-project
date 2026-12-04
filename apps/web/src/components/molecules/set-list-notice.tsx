@@ -7,8 +7,11 @@ import { InfoIcon } from 'lucide-react';
  */
 export function SetListNotice({
   set,
+  action,
 }: {
   set: Pick<CardSet, 'source' | 'listComplete' | 'totalCards'>;
+  /** Optional control shown with the notice (e.g. checking the source again). */
+  action?: React.ReactNode;
 }) {
   const message =
     set.source === 'sample'
@@ -20,7 +23,10 @@ export function SetListNotice({
   return (
     <div className="flex items-start gap-2 rounded-md bg-warning px-3 py-2 text-xs text-warning-foreground">
       <InfoIcon className="mt-px size-4 shrink-0" aria-hidden="true" />
-      <p>{message}</p>
+      <div className="flex flex-col gap-2">
+        <p>{message}</p>
+        {action}
+      </div>
     </div>
   );
 }

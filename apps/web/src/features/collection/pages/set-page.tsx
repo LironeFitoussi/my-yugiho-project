@@ -10,6 +10,7 @@ import { useCallback, useState } from 'react';
 import { ProgressBar } from '@/components/atoms/progress-bar';
 import { PageHeader } from '@/components/molecules/page-header';
 import { SetListNotice } from '@/components/molecules/set-list-notice';
+import { SetRefreshControl } from '@/components/molecules/set-refresh-control';
 import { EmptyState, ErrorState } from '@/components/molecules/state-views';
 import { BinderGrid } from '@/components/organisms/binder-grid';
 import { CardFilters, type CardFilterValues } from '@/components/organisms/card-filters';
@@ -19,6 +20,7 @@ import { CardsTable } from '@/components/organisms/cards-table';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useRefreshSet } from '@/features/catalog/hooks/use-refresh-set';
 import { CardView, useViewPreference } from '@/features/preferences/view-preference';
 import { useSet } from '../hooks/use-set';
 import { useSetCards } from '../hooks/use-set-cards';
@@ -44,6 +46,7 @@ export function SetPage() {
   const set = useSet(setId);
   const cards = useSetCards(setId, filters);
   const track = useTrackSet(setId);
+  const refresh = useRefreshSet(setId);
 
   const updateFilters = useCallback(
     (next: Partial<CardFilterValues>) => {
@@ -126,7 +129,21 @@ export function SetPage() {
           Could not update tracking. Please try again.
         </p>
       )}
-      {set.data && <SetListNotice set={set.data.set} />}
+      {set.data && (
+        <SetListNotice
+          set={set.data.set}
+          action={
+            set.data.set.source === 'ygoprodeck' && !set.data.set.listComplete ? (
+              <SetRefreshControl
+                job={refresh.job}
+                starting={refresh.starting}
+                startFailed={refresh.startFailed}
+                onStart={refresh.start}
+              />
+            ) : undefined
+          }
+        />
+      )}
 
       {set.data ? (
         <ProgressBar

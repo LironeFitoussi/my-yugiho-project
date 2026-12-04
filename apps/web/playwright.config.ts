@@ -35,6 +35,8 @@ export default defineConfig({
         SEED_USER_IDS: E2E_USER_ID,
         SUPABASE_URL: E2E_SUPABASE_URL,
         SUPABASE_JWT_SECRET: E2E_JWT_SECRET,
+        // Never reach the real catalog source from e2e.
+        CATALOG_DAILY_SYNC: 'off',
         WEB_ORIGIN: `http://localhost:${WEB_PORT}`,
       },
       reuseExistingServer: false,

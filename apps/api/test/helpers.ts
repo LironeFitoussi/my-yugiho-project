@@ -10,6 +10,8 @@ import { seed } from '../prisma/seed.js';
 import { configureApp } from '../src/app.factory.js';
 import { AppModule } from '../src/app.module.js';
 import { JWT_KEY_SOURCE } from '../src/auth/jwt-verifier.js';
+import { CATALOG_SOURCE } from '../src/catalog/import/catalog-jobs.js';
+import type { CatalogSource } from '../src/catalog/import/ygoprodeck.client.js';
 import { IMAGE_FETCH } from '../src/images/image-mirror.service.js';
 import { loadConfig } from '../src/config/env.js';
 import { PrismaClient } from '../src/generated/prisma/client.js';
@@ -58,15 +60,32 @@ export const testImageFetch = {
   requests: [] as string[],
 };
 
-export async function buildApp(): Promise<INestApplication> {
+/** Tests never reach the catalog source unless they pass their own. */
+const offlineSource: CatalogSource = {
+  databaseVersion: () => Promise.reject(new Error('catalog source disabled in tests')),
+  sets: () => Promise.reject(new Error('catalog source disabled in tests')),
+  cards: () => Promise.reject(new Error('catalog source disabled in tests')),
+};
+
+/**
+ * The app under test. The job worker and the daily sync are off; tests drive the worker with
+ * `app.get(JobWorker).runOnce()`.
+ */
+export async function buildApp(
+  options: { catalogSource?: CatalogSource } = {},
+): Promise<INestApplication> {
   const config = loadConfig({
     DATABASE_URL: inject('databaseUrl'),
     SUPABASE_URL,
     IMAGE_DIR: join(tmpdir(), `ygo-test-images-${randomUUID()}`),
+    JOB_WORKER: 'off',
+    CATALOG_DAILY_SYNC: 'off',
   });
   const moduleRef = await Test.createTestingModule({ imports: [AppModule.forRoot(config)] })
     .overrideProvider(JWT_KEY_SOURCE)
     .useValue(localJwks)
+    .overrideProvider(CATALOG_SOURCE)
+    .useValue(options.catalogSource ?? offlineSource)
     .overrideProvider(IMAGE_FETCH)
     .useValue(async (input: string | URL | Request) => {
       testImageFetch.requests.push(String(input));
